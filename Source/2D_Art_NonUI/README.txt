@@ -1,0 +1,1 @@
+Add all non UI related 2D assets here.
