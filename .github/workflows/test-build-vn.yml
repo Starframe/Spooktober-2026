@@ -1,10 +1,25 @@
- name: Hello World
+name: Test build Ren Py visual novel
 
- on: 
-  workflow_dispatch:
+on: 
+ push:
 
- jobs:
-   say-hello-inline-bash:
-     runs-on: ubuntu-latest
-     steps:
-       - run: echo "Hello World"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install RenPy
+      uses: PaxlavaGames/renpy-install@main
+      with:
+        version: "8.5.3"
+        download_web: "yes"
+    - name: Build RenPy
+      uses: PaxlavaGames/renpy-web-build@main
+      with:
+       path: ./RenPy_Project/Spooktober_2026
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-build
+        path: ./Builds
