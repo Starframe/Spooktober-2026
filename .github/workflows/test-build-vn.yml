@@ -2,6 +2,11 @@ name: Test build Ren Py visual novel
 
 on: 
  push:
+  branches:
+    - release
+    - release-candidate
+    # remove master when done testing job
+    - master
 
 
 jobs:
