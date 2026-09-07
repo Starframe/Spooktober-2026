@@ -30,4 +30,4 @@ jobs:
         itch_user: Starframe
         itch_game: spooktober-entry-2026
         version: ${{ github.ref_name }}
-        files: './RenPy_Project/Spooktober_2026/web_build'
+        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/web_build'
