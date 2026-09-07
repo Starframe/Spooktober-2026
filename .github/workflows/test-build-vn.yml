@@ -2,7 +2,8 @@ name: Test build Ren Py visual novel
 
 on: 
   push:
-
+    branches:
+      - master
 
 jobs:
   build:
