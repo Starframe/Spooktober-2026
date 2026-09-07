@@ -25,7 +25,7 @@ jobs:
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
       with:
-        name: test-build
+        name: release-build
         path: './web_build'
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
@@ -34,4 +34,4 @@ jobs:
         itch_user: Starframe
         itch_game: spooktober-entry-2026
         version: ${{ github.ref_name }}
-        files: './web_build'
+        files: './web_build/release-build.zip'
