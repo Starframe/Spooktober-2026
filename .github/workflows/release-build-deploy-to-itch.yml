@@ -2,6 +2,8 @@ name: Release build to itch.io
 
 on: 
  push:
+  branches:
+    - release
 
 
 jobs:
