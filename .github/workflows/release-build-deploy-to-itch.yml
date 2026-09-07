@@ -2,10 +2,6 @@ name: Release build to itch.io
 
 on: 
  push:
-  branches:
-    - release
-    # remove master when done testing job
-    - master
 
 
 jobs:
