@@ -30,4 +30,4 @@ jobs:
         itch_user: Starframe
         itch_game: spooktober-entry-2026
         version: ${{ github.ref_name }}
-        files: './web_build/release-build.zip'
+        files: './web_build/release-build'
