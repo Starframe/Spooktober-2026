@@ -1,0 +1,37 @@
+name: Release build to itch.io
+
+on: 
+ push:
+  branches:
+    - release
+    # remove master when done testing job
+    - master
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install RenPy
+      uses: PaxlavaGames/renpy-install@main
+      with:
+        version: "8.5.3"
+        download_web: "yes"
+    - name: Build RenPy
+      uses: PaxlavaGames/renpy-web-build@main
+      with:
+       path: ./RenPy_Project/Spooktober_2026
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-build
+        path: './web_build'
+    - name: Butler to Itch
+      uses: Ayowel/butler-to-itch@v2.0.0
+      with:
+        butler_key: ${{ secrets.BUTLER_CREDENTIALS }}
+        itch_user: Starframe
+        itch_game: spooktober-entry-2026
+        version: ${{ github.ref_name }}
+        files: './web_build'
