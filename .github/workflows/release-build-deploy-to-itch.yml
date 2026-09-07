@@ -23,6 +23,11 @@ jobs:
       with:
         name: release-build
         path: './web_build'
+    - name: Inspect build
+      run: |
+       pwd
+       find ./RenPy_Project/Spooktober_2026 -maxdepth 3 -type f | sort
+
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
