@@ -1,4 +1,4 @@
-﻿label intro_start:
+﻿label start:
     scene bg train # (POTENTIAL PLACEHOLDER) Will finalize more later.
 
     "Another year has flown by."
@@ -17,16 +17,16 @@
 
     "All of a sudden, a commotion erupts."
 
-    menu intro_action_1:    
-    show remy # (POTENTIAL PLACEHOLDER) Will finalize more later.
-
+    menu intro_action_1:
         "Check out what's the cause.":
+            show remy # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Ahh, what the hell."
             remy "Curiosity never killed the cat, amirite?"
             
             jump check_commotion
             
         "Ignore it.":
+            show remy # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Whatever, I know better than to get involved in something that doesn't concern me."
             remy "Gonna keep my head down and mind my own business."
             
@@ -266,40 +266,40 @@ label intro_end:
     crow "And don't worry, I'll be right there with you."
 
     menu intro_end_response:
-    crow "Are you ready, Remy?"
+        crow "Are you ready, Remy?"
 
-    "Yes.":
-        remy "Yeah, okay."
-        remy "This has been one helluva a night already, so what's the worst that could happen?"
-        remy "Lead the way, Crow."
+        "Yes.":
+            remy "Yeah, okay."
+            remy "This has been one helluva a night already, so what's the worst that could happen?"
+            remy "Lead the way, Crow."
+            
+            "A roguish grin forms across Crow's face."
+            
+            crow "As you wish."
+            
+            "We go through the gangway door."
         
-        "A roguish grin forms across Crow's face."
+            jump carriage_1_start
         
-        crow "As you wish."
+        "No.":
+            remy "Hell no, I ain't following some strange bird to wherever."
+            remy "Enjoy your solo party, Crow, I'm out."
+            
+            crow "As you wish."
+            
+            "Crow eyes me with an unreadable expression before taking a bow and disappearing through the gangway door."
         
-        "We go through the gangway door."
-    
-        jump carriage_1_start
-    
-    "No.":
-        remy "Hell no, I ain't following some strange bird to wherever."
-        remy "Enjoy your solo party, Crow, I'm out."
+            jump bad_ending
         
-        crow "As you wish."
+        "Maybe.":
+            remy "I'm not sure about this to be honest."
+            remy "Do I really have to?"
+            
+            crow "No one's forcing you to do anything, Remy, it's your choice."
+            crow "You can always leave if you wish."
+            
+            remy "Fine, I guess."
+            
+            "In silence, we go through the gangway door."
         
-        "Crow eyes me with an unreadable expression before taking a bow and disappearing through the gangway door."
-    
-        jump bad_ending
-    
-    "Maybe.":
-        remy "I'm not sure about this to be honest."
-        remy "Do I really have to?"
-        
-        crow "No one's forcing you to do anything, Remy, it's your choice."
-        crow "You can always leave if you wish."
-        
-        remy "Fine, I guess."
-        
-        "In silence, we go through the gangway door."
-    
-        jump carriage_1_start
+            jump carriage_1_start
