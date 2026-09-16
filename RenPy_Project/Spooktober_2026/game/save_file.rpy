@@ -5,7 +5,9 @@ define madge = Character("Aunt Madge")
 default madge_trust = 0
 
 # Intro
-# Placeholder variable
+default crow_intro_1_menuset = set()
+default crow_intro_2_menuset = set()
+default intro_memory_question = 0
 
 # Carriage 1
 # Placeholder variable
