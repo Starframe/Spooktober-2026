@@ -51,7 +51,7 @@ label carriage_2_start:
 
         "Wait and see if anything transpires.":
             $ carriage_2_actions_taken += 1
-            jump go_to_ carriage_2_interlude
+            jump go_to_carriage_2_interlude
 
         "Complain to Crow.":
             $ carriage_2_actions_taken += 1
@@ -144,7 +144,7 @@ label go_to_light:
 
     menu investigate_phone_1:
         "Swipe open the phone.":
-            $ phone_pass = renpy.input("Password?", allow length=5)
+            $ phone_pass = renpy.input("Password?", length=5)
             $ phone_pass = phone_pass.strip()
 
             if phone_pass == "Madge":
@@ -157,7 +157,7 @@ label go_to_light:
 
                 menu investigate_phone_2:
                     "Try again.":
-                        jump menu investigate_phone_1
+                        jump investigate_phone_1
                     
                     "Give up.":
                         $ madge_trust -= 1
@@ -221,7 +221,7 @@ label open_phone:
         "Put down the phone and leave.":
             $ madge_trust -= 1
 
-            jump go_to_ carriage_2_interlude
+            jump go_to_carriage_2_interlude
 
 
 label phone_section_1:
@@ -274,7 +274,7 @@ label phone_section_1:
 
             "Phone disconnects."
 
-            jump go_to_ carriage_2_interlude
+            jump go_to_carriage_2_interlude
 
 
 label phone_section_2:
@@ -324,7 +324,7 @@ label phone_section_2:
 
             "Phone disconnects."
 
-            jump go_to_ carriage_2_interlude
+            jump go_to_carriage_2_interlude
 
         "Don't respond.":
             $ phone_no_response += 1
