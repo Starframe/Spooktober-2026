@@ -35,29 +35,28 @@ label carriage_2_start:
     "Over in the distance, an older woman has drifted off to sleep, probably exhausted at this late hour from all the festivities."
     "The sound of her snoring carries across the carriage, coming and going like waves."
 
+    menu carriage_2_actions: # Player can do two actions within the scene. Other actions not taken are lost afterward.
+        set carriage_2_menuset
+        remy "What should I do?"
 
-menu carriage_2_actions: # Player can do two actions within the scene. Other actions not taken are lost afterward.
-    set carriage_2_menuset
-    remy "What should I do?"
+        "Check on the sleeping woman." if carriage_2_actions_taken == 1:
+            $ carriage_2_actions_taken += 1
+            $ madge_trust += 1
+            jump go_to_woman
 
-    "Check on the sleeping woman." if carriage_2_actions_taken == 1:
-        $ carriage_2_actions_taken += 1
-        $ madge_trust += 1
-        jump go_to_woman
+        "Investigate the flashing light.":
+            $ carriage_2_actions_taken += 1
+            $ madge_trust += 2
+            jump go_to_light
 
-    "Investigate the flashing light.":
-        $ carriage_2_actions_taken += 1
-        $ madge_trust += 2
-        jump go_to_light
+        "Wait and see if anything transpires.":
+            $ carriage_2_actions_taken += 1
+            jump go_to_ carriage_2_interlude
 
-    "Wait and see if anything transpires.":
-        $ carriage_2_actions_taken += 1
-        jump go_to_ carriage_2_interlude
-
-    "Complain to Crow.":
-        $ carriage_2_actions_taken += 1
-        $ madge_trust -= 1
-        jump go_to_crow
+        "Complain to Crow.":
+            $ carriage_2_actions_taken += 1
+            $ madge_trust -= 1
+            jump go_to_crow_2
 
 
 label go_to_woman:
@@ -413,7 +412,7 @@ label go_to_carriage_2_interlude:
         jump carriage_2_end
 
 
-label go_to_crow:
+label go_to_crow_2:
     "I confront Crow, demanding to know what the deal is."
 
     remy "Hey, what's up with all this cryptic bullshit, huh?"
