@@ -436,9 +436,23 @@ label go_to_crow_2:
 label carriage_2_end:
     crow "I'm afraid that's all you have for this carriage."
     crow "I hope you're slowly piecing things together, but we need to press on."
-    crow "Follow me."
-    crow "Gotcha."
-
-    "I nod curtly and continue, accepting what fate has in store for me next."
-
-    jump carriage_3_start
+    
+    menu carriage_2_end_response:
+        "I'm ready.":
+            remy "Let's go then."
+            crow "Follow me."
+            remy "Gotcha."
+            
+            "I nod curtly and continue, accepting what fate has in store for me next."
+            
+            jump carriage_3_start
+        
+        "Stop, I want to leave!":
+            remy "This is just too much."
+            remy "I can't take it."
+            remy "Let me out!"
+            
+            "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
+            "Hastily, I make my way through it without saying goodbye."
+            
+            jump bad_ending
