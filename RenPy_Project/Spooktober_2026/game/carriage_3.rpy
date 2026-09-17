@@ -152,12 +152,33 @@ label go_to_couch:
         "I can almost hear his voice telling me he's pretty sure this beat is the one. But maybe needs some space in the 4-5k range."
         "The memory of the guy at the desk feels completely real now, even if the woman by the window remains a shadow."
     else:
-        "default"
+        # If the player remembers neither person yet
+        "A heavy weight presses down on my chest as I sit in silence."
+        "I get the distinct feeling that I spent countless hours in a space just like this, surrounded by people who cared about me."
+        "But their faces and names are trapped behind a wall of thick static."
+        remy "Why does a piece of junk couch make me feel so incredibly lonely?"
 
+
+    "I take a deep breath, pushing myself up off the soft cusions, and step back to the center of the studio."
+
+    #Back to menu hub
     jump carriage_3_actions
+
 
 label go_to_ambrose:
+
+    if ambrose_angry == True:
+        "Ambrose is Angry"
+    else:
+
+
+
+
     jump carriage_3_actions
 
+
 label go_to_alana:
+    if alana_angry == True:
+        "Alana Angry"
+
     jump carriage_3_actions

@@ -29,7 +29,6 @@ define alana = Character("Alana")
 
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
-default music_trust = 0
 
 default remembers_music_past = False
 default remembers_ambrose = False
@@ -39,6 +38,9 @@ default visited_keyboard = False
 default visited_couch = False
 
 default holds_lucky_object = False
+
+default alana_angry = False
+default ambrose_angry = False
 
 
 # Endings
