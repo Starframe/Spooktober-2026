@@ -1,0 +1,163 @@
+label carriage_3_start:
+    "The door groans in protest as I try to gently close it behind me."
+
+    crow "Now there is no hope of that door ever getting fixed.."
+    
+    remy "What do you mean?"
+    
+    crow "Nothing, nothing. Do you smell that?"
+
+    "I take a deep breath, the smell of stale pizza, mixed with fresh flowers emanate from across the space"
+
+    crow "The scent of unresolved business."
+
+    remy "This place ... it feels familiar. A studio. I can feel the bass line of a track vibrating through the floorboards."
+
+    crow "Then you know what to do Remy. Find the source of that music. Put the final pieces together."
+    crow "Don't look at me like that, Chop-chop, time's ticking."
+
+    "Crow steps into the shadows, leaving me alone in the studio. I take a deep breath and begin to explore the space."
+    "Mumbling comes from one corner of the room, and I can see a figure hunched over a keyboard. They stare incessantly at the computer monitor, tweaking, adjusting and starting and stopping the music constantly."
+    "Behind, a young woman flexed her hand and stares out the smudged window, seemingly wishing the rain to come inside."
+    "A stack of blinking tech to her side begs for her attention, willingly being ignored."
+    "Perched haphazardly to your right, an old weathered keyboard lays broken and mid repair, wire's strewn across, seemingly searching for a place to call home."
+    "While a well worn in couch to your left, niggles at memories you are not quite sure of."
+
+#primary interaction zone
+label carriage_3_actions:
+    menu:
+            set carriage_3_menuset
+            remy "What should I check out first?"
+
+            "Investigate the keyboard, something sings to you about it." if not visited_keyboard:
+            $ carriage_3_actions_taken += 1
+            jump go_to_keyboard
+
+            "Settle into the couch, perhaps something will come to you." if not visited_couch:
+            $ carriage_3_actions_taken += 1
+            jump go_to_couch
+
+            "Approach the producer at his desk."
+            $ carriage_3_actions_taken += 1
+            jump go_to_ambrose
+
+            "Approach the girl at the window"
+            $ carriage_3_actions_taken += 1
+            jump go_to_alana
+
+# onetime event that unlocks remembering alana and ambrose as well as gaining the cyber interface skill
+label go_to_keyboard:
+    "A sense of longing sweeps across your soul as you step towards the keyboard."
+    "The memory of once connecting deeply with the instrument on a profound level, notes, pulses and chords all synced seamlessly with your consciousness,"
+    "Allowing your fingers to dance upon the keys. Queuing, syncing, playing tones, clips, loops and beats."
+
+    crow "I wouldn't touch that if I were ..."
+    
+    "Crow's voice gently whispered from the shadows, but the calling of the keyboard deeply calls to you."
+    "As you reach for the now mangled connection port, shivers of energy radiate up and down your arms,"
+    "Familiar feelings of syncing consciousness with mechanical device floods your system, the keyboard wires lurch towards your figure."
+    "Unable to pull your hand back in time, the wires engulf your outstretched hand"
+    
+    crow "Now this is interesting"
+    
+    "A strange intermittent pulse vibrates through your core. As wires snake up your arm, diving painlessly into your core and knotting themselves around your center."
+    "Each knot, sparks a connection behind your eyes, exploding into a technicolor landscape of flashing colors and shapes."
+    "As the knotting slows down, and flashes of color settle into the known reality of the carriage." 
+    "The keyboard no longer looks in disarray, wire neatly packed in and the connection port glistening as if fresh of the sales floor."
+
+    crow "Welcome back Remy, seems like the cyber world is able to interface with those left here."
+
+    remy "Interface?"
+
+    crow "Have you seen your hand?"
+
+    "As you look at your hand, it seemingly glitches in and out of existence. Blocks of color blink in and out."
+    "Pressing a key on the keyboard produces a sustained violin note."
+
+    crow "A ghost in the machine, what a novel idea."
+
+    alana "Ambrose, did you feel that?"
+
+    "The girl at the window turns directly to face the keyboard, bleary, tear stained eyes focused directly on you"
+
+    alana "Ambrose! Do you see this?"
+
+    alana "Ambrose you data nugget! Look!"
+
+    "A might groan and a slam of keyboard stops the music temporarily and the figure known as" 
+    "Ambrose swivels their chair with a creak to look at the girls out stretched arm."
+
+    ambrose "Alana, what are you.."
+    
+    "Both pause, staring at you."
+
+    alana "Tune your specs Ambrose, you see it right?"
+
+    "You can see Ambrose fidgeting with his temple, fingers dialing in some setting in his cybernetic implant."
+
+    ambrose "Alana, are you seeing what I am seeing?"
+
+    $ remembers_alana = True
+    $ remembers_ambrose = True
+
+    jump carriage_3_actions
+
+label go_to_couch:
+    $ visited_couch = True
+
+    "Walking over to the couch, propped up on apple boxes against the left side of the carriage."
+    "The fabric is worn thin and sinking into the cushions feels like falling back through time."
+
+    if remembers_juno == True and visited_keyboard == True:
+        "Warm grazes the back of your head while you stare up at the ceiling, soaking in the memories locked in the couch."
+        juno "meow"
+        "Juno hops from the back of the couch, with a gentle thup."
+        "Executing a beautiful cat cow, Juno immediately starts pawing at a tear in the cushion."
+        
+        $ holds_lucky_object = True
+        "{b}Item Acquired:{/b} You found your lucky fidget spinner. The weighty cool metallic dodecahedron feels peacefully at home."
+
+        remy "Juno you saucy cat. You always did love digging into this couch. Thank you for hiding this for me."
+    else:
+        "The faint scent of old fabric and dust fills the air, but nothing immediately jumps out at me."
+
+    "I close my eyes, letting the heavy bassline vibrating through the floorboards pull me deeper into a trance."
+
+
+    if remembers_ambrose and remembers_alana:
+        "The warmth of the couch reminds you of late nights, scribbling lyrics and testing chord progressions."
+        "Ambrose would be crashed out on the arm, snoring over a laptop, while Alana paced back and forth near the window, "
+        "either working out our next gig or designing the latest video content for the show."
+        "This couch wasn't just furniture. It was the designated crash pad for our production family."
+
+        remy: "We practically lived on this thing when we were finalizing the album..."
+
+    elif remembers_alana:
+        "The texture of the couch brings back a vivid memory of Alana sitting cross-legged right where I'm sitting."
+        "She had a sucker in her mouth and she was lost in her cybernetic vision. Plotting and planning the next virtual integration of the show."
+        "I remember her smile clearly, seeing her work invisible shapes and structures into animatics and visual effects."
+        "Her sketches loose leaf on the table, merely decoration to the artwork that was evolving in her mind."
+        "Alana. Our virtuous designer, manager and ..."
+        "and my love."
+
+        "The memory of nights spent cuddled up on the couch, notes of bubblegum and vanilla radiating off her sweater and hair, overwhelm your sense."
+        "A deep ache, radiates from your heart and the glitching around you pauses, shimmering between a pinky, blue."
+        "Alana, the fearless, smart and creative girl who stole your heart while nicking your wallet at the fateful club 3 years ago."
+        
+        crow "You two had a good thing going. She will never be the same after you."
+
+    elif remembers_ambrose:
+        "A specific image flashes behind my eyes, glitching sporadically, but clear enough to feel alive." 
+        "Ambrose sitting right here, aggressively pounding on a beat pad and handing me a pair of headphones."
+        "I can almost hear his voice telling me he's pretty sure this beat is the one. But maybe needs some space in the 4-5k range."
+        "The memory of the guy at the desk feels completely real now, even if the woman by the window remains a shadow."
+    else:
+        "default"
+
+    jump carriage_3_actions
+
+label go_to_ambrose:
+    jump carriage_3_actions
+
+label go_to_alana:
+    jump carriage_3_actions

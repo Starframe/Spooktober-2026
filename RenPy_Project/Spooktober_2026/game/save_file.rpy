@@ -24,7 +24,22 @@ default phone_no_response = 0
 default remembers_madge = False
 
 # Carriage 3
-# Placeholder variable
+define ambrose = Character("Ambrose")
+define alana = Character("Alana")
+
+default carriage_3_menuset = set()
+default carriage_3_actions_taken = 0
+default music_trust = 0
+
+default remembers_music_past = False
+default remembers_ambrose = False
+default remembers_alana = False
+
+default visited_keyboard = False
+default visited_couch = False
+
+default holds_lucky_object = False
+
 
 # Endings
 # Placeholder variable
