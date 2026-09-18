@@ -30,7 +30,6 @@ define alana = Character("Alana")
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
 
-default remembers_music_past = False
 default remembers_ambrose = False
 default remembers_alana = False
 
@@ -40,7 +39,13 @@ default visited_couch = False
 default holds_lucky_object = False
 
 default alana_angry = False
+default alana_shocked = False
+default alana_available_moods_a = ["shock", "denial"]
+default alana_available_denial_moods = ["bargaining", "crow"]
+default alana_available_denial_moods_b = ["ignore", "ambrose"]
 default ambrose_angry = False
+
+default ambrose_shock_dx_done = False
 
 
 # Endings
