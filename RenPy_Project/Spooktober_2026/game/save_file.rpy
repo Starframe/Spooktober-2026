@@ -9,6 +9,9 @@ define alana = Character("Alana")
 default madge_trust = 0
 default twins_trust = 0
 
+default remembers_ambrose = False
+default remembers_alana = False
+
 
 # Intro
 default crow_intro_1_menuset = set()
@@ -40,12 +43,6 @@ default remembers_madge = False # Move to Universal if used in Endings
 # Carriage 3
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
-
-default remembers_ambrose = False
-default remembers_alana = False
-default remembers_music_past = False # Move to Universal if used in Endings
-default remembers_ambrose = False # Move to Universal if used in Endings
-default remembers_alana = False # Move to Universal if used in Endings
 
 default visited_keyboard = False
 default visited_couch = False
