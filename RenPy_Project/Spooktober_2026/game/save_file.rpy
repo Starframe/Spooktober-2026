@@ -9,6 +9,7 @@ define alana = Character("Alana")
 default madge_trust = 0
 default twins_trust = 0
 
+default remembers_madge = False
 default remembers_ambrose = False
 default remembers_alana = False
 
@@ -37,15 +38,12 @@ default carriage_2_actions_taken = 0
 default phone_pass = ""
 default phone_no_response = 0
 
-default remembers_madge = False # Move to Universal if used in Endings
-
 
 # Carriage 3
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
 
 default visited_keyboard = False
-default visited_couch = False
 
 default holds_lucky_object = False
 
