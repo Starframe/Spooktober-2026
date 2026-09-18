@@ -2,6 +2,7 @@
 define remy = Character("Remy")
 define crow = Character("Crow")
 
+define juno = Character("Juno")
 define madge = Character("Aunt Madge")
 define ambrose = Character("Ambrose")
 define alana = Character("Alana")
@@ -22,7 +23,8 @@ default intro_memory_question = 0
 
 
 # Carriage 1
-# Placeholder variable
+define cat = Character("Cat")
+# More to be added
 
 
 # Carriage 2
