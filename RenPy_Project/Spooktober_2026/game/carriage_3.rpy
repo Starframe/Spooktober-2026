@@ -23,30 +23,35 @@ label carriage_3_start:
     "Perched haphazardly to your right, an old weathered keyboard lays broken and mid repair, wire's strewn across, seemingly searching for a place to call home."
     "While a well worn in couch to your left, niggles at memories you are not quite sure of."
 
+
 #primary interaction zone
 label carriage_3_actions:
     menu:
-            set carriage_3_menuset
-            remy "What should I check out first?"
+        set carriage_3_menuset
+        remy "What should I check out first?"
 
-            "Investigate the keyboard, something sings to you about it." if not visited_keyboard:
+        "Investigate the keyboard, something sings to you about it.":
             $ carriage_3_actions_taken += 1
             jump go_to_keyboard
 
-            "Settle into the couch, perhaps something will come to you." if not visited_couch:
+        "Settle into the couch, perhaps something will come to you.":
             $ carriage_3_actions_taken += 1
             jump go_to_couch
 
-            "Approach the producer at his desk."
+        "Approach the producer at his desk.":
             $ carriage_3_actions_taken += 1
             jump go_to_ambrose
 
-            "Approach the girl at the window"
+        "Approach the girl at the window":
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
+
 # onetime event that unlocks remembering alana and ambrose as well as gaining the cyber interface skill
 label go_to_keyboard:
+    $ remembers_alana = True
+    $ remembers_ambrose = True
+
     "A sense of longing sweeps across your soul as you step towards the keyboard."
     "The memory of once connecting deeply with the instrument on a profound level, notes, pulses and chords all synced seamlessly with your consciousness,"
     "Allowing your fingers to dance upon the keys. Queuing, syncing, playing tones, clips, loops and beats."
@@ -97,32 +102,29 @@ label go_to_keyboard:
 
     ambrose "Alana, are you seeing what I am seeing?"
 
-    $ remembers_alana = True
-    $ remembers_ambrose = True
-
     jump carriage_3_actions
 
-label go_to_couch:
-    $ visited_couch = True
 
+label go_to_couch:
     "Walking over to the couch, propped up on apple boxes against the left side of the carriage."
     "The fabric is worn thin and sinking into the cushions feels like falling back through time."
 
     if remembers_juno == True and visited_keyboard == True:
+        $ holds_lucky_object = True
+
         "Warm grazes the back of your head while you stare up at the ceiling, soaking in the memories locked in the couch."
         juno "meow"
         "Juno hops from the back of the couch, with a gentle thup."
         "Executing a beautiful cat cow, Juno immediately starts pawing at a tear in the cushion."
         
-        $ holds_lucky_object = True
         "{b}Item Acquired:{/b} You found your lucky fidget spinner. The weighty cool metallic dodecahedron feels peacefully at home."
 
         remy "Juno you saucy cat. You always did love digging into this couch. Thank you for hiding this for me."
+
     else:
         "The faint scent of old fabric and dust fills the air, but nothing immediately jumps out at me."
 
     "I close my eyes, letting the heavy bassline vibrating through the floorboards pull me deeper into a trance."
-
 
     if remembers_ambrose and remembers_alana:
         "The warmth of the couch reminds you of late nights, scribbling lyrics and testing chord progressions."
@@ -130,7 +132,7 @@ label go_to_couch:
         "either working out our next gig or designing the latest video content for the show."
         "This couch wasn't just furniture. It was the designated crash pad for our production family."
 
-        remy: "We practically lived on this thing when we were finalizing the album..."
+        remy "We practically lived on this thing when we were finalizing the album..."
 
     elif remembers_alana:
         "The texture of the couch brings back a vivid memory of Alana sitting cross-legged right where I'm sitting."
@@ -151,6 +153,7 @@ label go_to_couch:
         "Ambrose sitting right here, aggressively pounding on a beat pad and handing me a pair of headphones."
         "I can almost hear his voice telling me he's pretty sure this beat is the one. But maybe needs some space in the 4-5k range."
         "The memory of the guy at the desk feels completely real now, even if the woman by the window remains a shadow."
+
     else:
         # If the player remembers neither person yet
         "A heavy weight presses down on my chest as I sit in silence."
@@ -164,11 +167,9 @@ label go_to_couch:
     jump carriage_3_actions
 
 
-
-
 label go_to_ambrose:
     if holds_lucky_object == True:
-        "The fidget toy makes a
+        "The fidget toy makes a"
         ambrose "I can't beleive it, I must have my tuning off. Alana what settings did you tune to?"
         "Ambrose seems to fidget with his hand and tries to adjust his tuning. It looks a bit silly as he is waving sporadically, adjstuing invisible knobs"
         ambrose "No, no, no, no. Remy? No way, that can't be you."
@@ -180,24 +181,30 @@ label go_to_ambrose:
 
         $ twins_trust += 1
         jump go_to_determine_outcome
+
     elif alana_angry == True:
         #TODO - React to Alana Angry
         "Alana is angry"
+
     elif alana_shocked == True:
         #TODO - React to Alana Shocked
         "Ambrose reacing to Alana shocked"
 
     elif visited_keyboard == True and ambrose_shock_dx_done == False:
         $ ambrose_mood_roll = renpy.random.choice(["shock", "unbothered"])
+
         #percentage chance of getting the shock text once
         if ambrose_mood_roll == "shock":
-            ambrose "No, that's just my brain wishing Remy was telling me to tune the kick."
-
             $ ambrose_shock_dx_done = True
+            
+            ambrose "No, that's just my brain wishing Remy was telling me to tune the kick."
 
         jump carriage_3_actions
 
     elif visited_keyboard == True and ambrose_angry == True:
+        $ ambrose_angry = False
+        $ twins_trust += 1
+
         "Ambrose yanks his headphones off, throwing them onto the desk. The plastic cracks against the wood."
         ambrose "O.M.G the high end is completly washed out, Remy! You left the drum bus ungrouped amd the master is clipping."
         ambrose "Now you expect me to clean up this muddy mix by mytself? You always did this, leaving mid mix down!"
@@ -207,16 +214,15 @@ label go_to_ambrose:
 
         ambrose "Don't talk! Your audio profile is artifacting anyway. You're just... static, Remy. You're just noise in my ears."
 
-        $ ambrose_angry = False
-        $ twins_trust += 1
-
         jump carriage_3_actions
 
     elif visited_keyboard == True:
         "Ambrose doesn't look at you. He just keeps staring at the monitor, looping a 4-bar snare sequence until it loses all meaning."
         ambrose "It's too moddy. it's all too muddy now..."
         "What anger might have been present seems to drain out of him, leaving nothing but a hollow shell hunched over the keys."
+        
         jump go_to_determine_outcome
+
     else:
         #optionally add a few more nothingness options below and RNG them
         "Unitelligble grumbling, something about a snare and too muddy."
@@ -226,62 +232,64 @@ label go_to_ambrose:
 
 
 label go_to_alana:
-    if alana_angry == true:
+    if alana_angry == True:
         "alana is Angry"
         jump go_to_ambrose
+
     else:
-        if len(alana_available_mmods) > 0:
+        if len(alana_available_moods) > 0:
             $ alana_mood_roll = renpy.random.choice(alana_available_moods_a)
             $ alana_available_moods.remove(alana_mood_roll)
 
             if alana_mood_roll == "shock":
-                    alana "s"
-                    $ alana_shock = True
-                    jump go_to_ambrose
+                $ alana_shock = True
+                alana "s"
+                jump go_to_ambrose
 
-                elif alana_mood_roll == "denial":
-                    alana "Denial option"
+            elif alana_mood_roll == "denial":
+                $ alana_denial_mood_roll = renpy.random.choice(alana_available_denial_moods)
+                $ alana_available_denial_moods.remove(alana_mood_roll)
 
-                    $ alana_denial_mood_roll = renpy.random.choice(alana_available_denial_moods)
-                    $ alana_available_denial_moods.remove(alana_mood_roll)
+                alana "Denial option"
 
-                    if alana_available_denial_moods == "bargaining":
-                        #TODO
+                if alana_available_denial_moods == "bargaining":
+                    #TODO
+                    jump go_to_determine_outcome
+
+                elif alana_available_denial_moods == "crow":
+                    $ alana_denial_mood_roll_b = renpy.random.choice(alana_available_denial_moods_b)
+                    $ alana_available_denial_moods_b.remove(alana_mood_roll_b)
+
+                    crow "I don't think you will get any more from her"
+
+                    if alana_available_denial_moods_b == "ignore":
+                        alana "Where did I leave my drink? This rain is sapping any energy I had left in me."
+
+                        "She stands and searches through a pile of techno notes and leftover chip bags. Not noticing you in the least bit."
+
                         jump go_to_determine_outcome
-                    elif alana_available_denial_moods == "crow"
-                        crow "I don't think you will get any more from her
 
-                        $ alana_denial_mood_roll_b = renpy.random.choice(alana_available_denial_moods_b)
-                        $ alana_available_denial_moods_b.remove(alana_mood_roll_b)
+                    elif jump go_to_determine_outcome == "ambrose":
+                        ambrose "Ugh, this low end will just not sit right."
 
-                        if alana_available_denial_moods_b == "ignore":
-                            alana "Where did I leave my drink? This rain is sapping any energy I had left in me."
+                        "Neither indivdual puts much stock into your presence as they each fall back into their own worlds."
 
-                            "She stands and searches through a pile of techno notes and leftover chip bags. Not noticing you in the least bit."
-
-                            jump go_to_determine_outcome
-
-                        elif jump go_to_determine_outcome == "ambrose"
-                            ambrose "Ugh, this low end will just not sit right."
-
-                            "Neither indivdual puts much stock into your presence as they each fall back into their own worlds."
-
-                            jump go_to_determine_outcome
-
-
-
+                        jump go_to_determine_outcome
 
                     jump carriage_3_actions
 
-    jump carriage_3_actions
+                jump carriage_3_actions
+
+        jump carriage_3_actions
 
 
-label go_to_determine_outcome
+label go_to_determine_outcome:
     if twins_trust >= 0.75:
         "They believe in you"
         crow "something pithy"
         jump go_to_acceptance
 
-label go_to_acceptance
+
+label go_to_acceptance:
     #evalute math and send apropriatly
     #depending on math crow says something
