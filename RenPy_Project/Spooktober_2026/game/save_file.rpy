@@ -51,7 +51,7 @@ default holds_lucky_object = False
 
 default alana_angry = False
 default alana_shocked = False
-default alana_available_moods_a = ["shock", "denial"]
+default alana_available_moods = ["shock", "denial"]
 default alana_available_denial_moods = ["bargaining", "crow"]
 default alana_available_denial_moods_b = ["ignore", "ambrose"]
 default ambrose_angry = False
