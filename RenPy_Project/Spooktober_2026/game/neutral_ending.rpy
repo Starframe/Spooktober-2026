@@ -9,7 +9,7 @@ label neutral_ending:
 
     "I understand now, what Crow was trying to show me."
     "That I have no place among the living."
-    "For the final time, I think back on those whom I've left behind."
+    "For the last time, I think back on those whom I've left behind."
     "Their faces, their touch, everything I will miss."
     "And then, I catch a tune that could mean something."
     "But it disappears as quickly as it came."
