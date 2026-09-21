@@ -16,6 +16,11 @@ default remembers_madge = False
 default remembers_ambrose = False
 default remembers_alana = False
 
+#used to tweak ending threshold without having to dive into the carriage files
+# maybe a sum of madge and twins to then factor against these thresholds
+default ending_threshold_neutral = 3
+default ending_threshold_good = 5
+
 
 # Intro
 default crow_intro_1_menuset = set()
@@ -54,8 +59,8 @@ default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
 
 default visited_keyboard = False
-
 default holds_lucky_object = False
+
 
 default alana_angry = False
 default alana_shocked = False
@@ -66,6 +71,17 @@ default ambrose_angry = False
 
 default ambrose_shock_dx_done = False
 
+#Below ensures scaling musical thresholds based on how we tune the neutral and good endings
+init offset = 1
+python:
 
+    store.carriage_3_music_trust_threshold_max = store.ending_threshold_good - 1
+    
+    store.carriage_3_music_trust_threshold_med = store.ending_threshold_neutral - 1 
+    
+    store.carriage_3_music_trust_threshold_low = 0
+
+
+##TODO - For each ending we need to play a specific track. Currently the end of Carriage 3 stops all music, but we may not want that depending on the transition time between labels
 # Endings
 # Placeholder variable
