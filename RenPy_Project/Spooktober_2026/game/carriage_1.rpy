@@ -1,4 +1,580 @@
-﻿# Ren'Py automatically loads all script files ending with .rpy. To use this
+# Ren'Py automatically loads all script files ending with .rpy. To use this
 # file, define a label and jump to it from another file.
 
-# adding carriage #1 script, nothing but comments for now
+label_carriage_1_start: # assume all characters present are set to hidden
+	
+	# scene bg carriage_1
+	
+	"As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
+	"Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
+	" " #possibly another line for wondering about Crow or music before they hear Juno
+	cat "ekekek... mrrreow..."
+	"I hear a cat... on the train?"
+	remy "Huh?"
+	
+# show Juno here. Would that be a scene change? (show juno default (?) )
+	
+    "I look past Crow's left to see a tuxedo cat dressed as a witch."
+	"It's sitting on seat close to the next gangway door."
+	"A portion of the cat has white fur, possibly synthetic."
+	"The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
+	"The cat focusing at something underneath the opposite seat. I can't see what it sees. Its tail is impatiently flicking back and forth."
+	"It's cute as shit."
+	
+	cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
+
+	# hide juno default (?)
+	# show crow default (?)
+	
+	crow "Hmm hm! What an adorably sad cat!"
+	remy "..."
+	crow "What? She wants something too, can't you relate?"
+	remy "I mean, don't we all?"
+	crow "Hmm hm!"
+	
+	"I ignore Crow's chuckles."
+	# hide crow default (?)
+	"I walk to the cat with the intent to give pets without thinking."
+	"It seems right but... why am I questioning that?"
+	
+	# show juno default	(?)
+	cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
+	
+	"The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
+	
+	remy "A-ah!"
+	
+	"I jump back in surprise."
+	
+	cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
+	remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
+	crow "I mean, how would you react if a person suddenly made themselves known?"
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	"Crow chuckles again."
+	
+	remy "Zip it, bird-for-brains."
+	
+	"Crow continues to chuckle, clearly enjoying the show."
+	"Interestingly, the cat doesn't seem to notice Crow. Or mind them."
+	"She's been staring daggers at me the whole time."
+	
+	# hide crow default (?)
+	# show juno default (?)
+	
+	cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
+	
+	menu carriage_1_actions: # Actions for approaching Juno.
+		remy "I promise I will not hurt you."
+		
+		"Leave the cat alone.":
+			jump leave_juno_1
+		
+		"Let the cat sniff you.":
+			$ juno_trust += 1
+			jump let_juno_sniff
+
+label let_juno_sniff:
+		
+	"I wonder, don't cats like sniffing things they don't recognize?"
+	
+	remy "{size=-10}Maybe if I let her sniff me..?{/size}"
+	
+	"I kneel slighty to be closer to her level and slowly offer my index finger."
+	"Her green eyes intently follow my finger. Her body language doesn't change as I get closer."
+	"Maybe this was right?"
+	"She sniffs my finger for a few seconds..."
+	"...and she relaxes slightly."
+	
+	remy "See? I'm not gonna do anything. It's ok."
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	crow "Hm! I'm surprised she can smell you. Cats have sharper senses than I recall."
+	remy "Yeah, but she's still defensive."
+	
+	# hide crow default (?)
+	# show juno default (?)
+	
+	menuset juno_interactions_1:
+		set juno_1_menuset
+		"What else can I do to show I'm not scary?"
+		
+		"Try to pet the cat.":
+			$ juno_trust -= 1
+			jump go_to_pet_cat_1
+	
+		"Look at her name tag.":
+			jump look_at_collar_1
+			
+		"Look for the object she was staring at earlier.":
+			$ juno_trust += 2
+			jump look_for_toy
+	
+		"Give up. The cat is clearly still too scared.":
+			label leave_juno_1
+
+label look_at_collar_1:
+	$ find_password == True
+	
+	"Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
+	
+	# hide juno default (?)
+	
+	"I look closely at her collar for her name tag."
+	"The name tag is quite dated. A simple gold disk with a name and phone number imprinted on it."
+	
+	remy "M..Madge? Strange name for a cat."
+	
+	# show juno default (?)
+	
+	cat "..." # ...
+	
+	"Besides an ear flick, the cat doesn't respond to the name."
+	
+	jump juno_interactions_1
+
+label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
+	
+	"I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
+	"As my hand reaches towards her head, she swipes!"
+	
+	cat "HISS!" # Don't do that!! Who said you had permission!"
+	remy "Ow?! Sorry!"
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	crow "Well, what did you expect to happen? She was demanding you piss off."
+	
+	"I ignore Crow's quip as I realize... that didn't actually hurt."
+	"I didn't actually feel that."
+	"It's as if her paw passed {i}right through my hand{/i}."
+	"I know I'm dead but... that's so weird. I don't have a sense of touch despite my augmentation..."
+	
+	remy "Goddamn... this is weird."
+	crow "It's really not."
+	
+	"I'm not sure how, but Crow's smirking through their beak."
+	
+	# hide crow default (?)
+	# show juno default (?)
+	
+	jump juno_interactions_1
+
+label look_for_toy:
+		
+	"I almost forgot she was looking for something under one of the seats."
+	"Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
+	"As I stand back up-"
+	
+	cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
+	remy "{size=-10}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
+	cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
+	
+	crow "...?"
+	
+	"We all exchange glances before I crouch down to check under the seats."
+	"It doesn't take long to find a cat toy somehow lodged under the seat."
+
+	# show the toy here (scene change?)
+	
+	"It's one of those spring toys. It's green, like her eyes. Seems like a perfect choice for her."
+
+    # scene bg carriage_1 (?)
+	
+	"I stand back up and turn to the cat and Crow."
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	crow "Cats really play with shit like that?"
+	remy "Yes, cats really play with shit like this. They even like crumbled up plastic."
+	crow "Did you people run out of mice or something?"
+	cat "Mrrr?" # Is that my toy?"
+	
+	# hide crow default (?)
+	# show juno default (?)
+	
+	"We both look at the cat, whose pupils are now dilated and body set to pounce."
+	
+	# show crow default (?)
+		
+	crow "Oh. My. Goodness. What a darling."
+	cat "Ekekekek. Ekekekek" # I want it but you're holding it. Please give me my toy."
+	remy "This girl is talkative. You really want this thing, huh?"
+	cat "Ekekekekekek!" # Yes I want the spring!"
+	remy "This thing's the golden ticket, huh?"
+	cat "Ekek." # Yes.
+	crow "What a lovely voice~"
+	cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
+	
+	# hide crow default (?)
+	
+	menu juno_interactions_2:
+		"She's constantly chirping."
+		
+		"Give her the toy.":
+			$ juno_trust += 1
+			jump give_juno_toy
+		
+		"Play with her!":
+			$ juno_trust += 2
+			jump play_with_juno
+
+label give_juno_toy:
+	
+	"Given how much this cat has been defensive, I toss the toy in her direction."
+	
+	cat "Merp!"
+	
+	# hide juno deafult (?)
+	
+	"She leaps for the toy! Her paws barely miss it as it smacks an adjacent seat."
+	"It rolls down the isle. Her collar jingles wildy as she gives chase!"
+	
+	# show juno deafult (?)
+	
+	cat "Mah!"
+	
+	# hide juno deafult (?)
+	
+	"She makes a silly noise as you grabs the toy with her mouth. She freezes before wiggling her head and throwing the toy in the air."
+	"She ends up dropping her witch hat in the process. Guess it wasn't attached too well."
+	"But seems like she knows how to makes her own fun."
+	"After a bit, she comes to me with the toy in her mouth."
+	"She knows how to play fetch? Who programmed that?"
+	
+	# show juno deafult (?)
+	
+	cat "...meow." # Throw it again, peasant.
+	remy "Ok, imma throw it again!"
+	
+	"And I do."
+	
+	# hide juno deafult (?)
+	
+	"She bolts for it and comes right back."
+	"We play fetch for a while until..."
+	
+	jump juno_interactions_3
+
+label play_with_juno:
+	"I slowly walk over to her, leading with the spring."
+	"She lowers her body into a stronger pounce and her fiber optics light up."
+	"And she wiggles. She's so ready to play."
+		
+	remy "Ha!"
+	
+	"I move the toy side to side quickly. She follows the toy intently, sinking lower and lower into the seat."
+	"I kneel and lean in closer until-"
+	"{size+=10}BAP!{/size}"
+	"She smacks the toy!"
+	"I don't jump back. I keep waving the toy around her while she swipes at it. Her exicted mews and name tag's jingles fill the silence of the train."
+	"She sneaks in a couple bites in attempt to it from me."
+	"But she's not getting it! It's mine!"
+
+	remy "Hahaha! Tough little girlie, aren't ya?"
+	
+	"She answers with another paw swipe, smacking my hand in the process."
+	"And losing her witch hat. Guess it wasn't attached too well."
+	"We keep playing without a care in the... underworld? Limbo? I'm not sure."
+	"Anyways, we keep playing until..."
+	
+	jump juno_interactions_3
+
+menuset juno_interactions_3:
+
+	# show juno default (?)
+		
+	"...she slows down before laying on her side, exposing her belly."
+		
+	"Let the cat rest.":
+		$ juno_trust -= 1
+		jump leave_juno_2
+	
+	"Belly rubs!" if belly_rub == False:
+		 $ juno_trust += 2
+		 belly_rub == True
+		 jump juno_belly_rubs
+	
+	"Look at the collar.":
+		$ juno_trust += 1
+		jump look_at_collar_2_split
+
+label juno_belly_rubs
+	
+	"With my free hand, I go right for her belly for pets!"
+	"Even if it's synthetic, her belly fur is so soft."
+	
+	cat "{i}Purrrrrrr... purrrrrr.{/i}
+	
+	"And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
+	
+	# show crow default (?)
+	
+	crow "Overwhelmed, are we?"
+	remy "Yes, shut up. She's the softest kitty in the world."
+	crow "'She's the softest kitty in the world,' HAHAHAHA!"
+	
+	# hide crow default (?)
+	
+	"I ignore Crow and keep petting until-"
+	
+	cat "Myak!" # Ok stop petting me! I'm good!
+	
+	"She feigns a bite. She's clearly done with the pets."
+	
+	crow "Not so soft now, is she? Ohohoho..."
+	
+	jump juno_interactions_3
+
+label look_at_collar_2_split: # Not sure if it's better to have a short if/else section so the coverging dialogue isn't duplicated in this section.
+
+	if find_password == True: # (slightly different dialogue if Remy checked the name tag already)
+		remy "Let's get a better look at your name tag. You don't seem like a 'Madge' to me."
+		jump look_at_collar_2
+	
+	else:
+		remy "What's your name anyways? Can't call you 'cat,' 'kitty,' or 'drama queen' forever."
+		jump look_at_collar_2
+
+label look_at_collar_2:
+
+	"The cat remains relaxed as I reach for the name tag."
+
+    # hide juno default (?)
+
+	"'Madge' is facing up. There's a phone number with it. Nothing I can do with that."
+	"I flip it around to check for another name."
+	"It reads {i}Juno{/i}."
+		
+	remy "{size-=10}...Juno...{/size}"
+
+    # show juno default (?)
+
+	juno "Mrrrrrrreow?" # Did you say my name?
+	
+	"Juno tilts her head to look at me as I whisper her name."
+	
+	if juno_trust >= 6:
+		remy "That's... my cat."
+		remy "You're... my cat..!"
+	
+		"Before I know it, tears are streaming down my face."
+	
+		remy "Juno!"
+		juno "Mrrrreooow!" # Remyyyyyy!
+		remy "Oh my GOD! Juno! Juno!"
+		
+		# hide juno default (?)
+		
+		"I swoop Juno up into my arms and smush our faces together (without hurting her)."
+		"This is the one time I'm happy to be a ghost, because I won't get Juno wet with my ters."
+		"Can't help myself from repeating Juno's name. It feels like everything is coming back."
+		
+		# show juno default (?)
+		
+		"She's always been a cat with confidence, so I gave her a name befitting a queen: Juno."
+		"I place her on my lap and scratch under her chin. It's her favorite spot."
+		"Juno makes biscuits in the air and purrs with an electric zing."
+		
+		juno "{i}Purrrrrrrr... purrrrrrr.{/i}"
+		
+		"I could sit here forever."
+		"I don't want to let her go, but..."
+		 
+		jump leave_juno_3
+		
+	else:
+		remy "Oh? So your name is Juno?"
+		juno "Mrrrreow! Meow! Meow!" # Yes! Remy, it's me! It's Juno!
+		
+		# hide juno default (?)
+		
+		"Juno leaps onto my lap and paws at me. She wants more pets."
+		"So I give her more pets."
+		"I scratch behind her ears. Plasteel on metal doesn't sound too bad."
+		
+		# show juno default (?)
+		
+		Juno "{i}Purrrrrr....{/i}"
+		
+		"Juno purrs quietly. She's content."
+		
+		jump leave_juno_3
+
+label leave_juno_1: # Note: leaves this carriage early
+	"I stand still."
+	
+	remy "I'm... gonna leave you be. I scared you enough already..."
+	crow "Giving up already? I thought you liked cats?"
+	remy "Look I {i}do{/i}! I like cats enough to know when to leave them alone!"
+	remy "What I {i}don't{/i} like is scaring them! Did you bring me here to scare it??"
+	
+	"Crow looks... offended?"
+	
+	crow "{i}Gasp!{/i} How dare you turn that around on me!"
+	
+	"Scratch that, Crow is pretending to be offended."
+	
+	remy "{i}Siiiiiigh.{/i}"
+	crow "Look kiddo, I'm not your mommy, daddy, or stuffy grandmama! You're free to do whatever you like."
+	remy "Then let's get a move on. This was a waste of time."
+	
+	"Crow shrugs. We walk to the gangway door, trying to walk as far as possible from the cat to prevent scaring her further."
+	
+	cat "Grrrrrrr..." # "Yeah... walk away you cowards."
+	remy "I'm sorry, girlie..."
+	
+	"As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
+	
+	cat "Mrreow?" # "Wait... only they would call me that..."
+	
+	"The cat's sad meows fade as we walk through the door."
+	
+	# hide crow default (?)
+	
+	jump carriage_1_end
+
+label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
+	
+	"She looks so peaceful, tuckered out from that playtime."
+	"Maybe I should leave her alone for now."
+	
+	remy "Sweet dreams."
+	
+	# hide juno default (?)
+	
+	"As I straighten up and turn to Crow..."
+	
+	cat "..mrrrrow?" # ...huh? Are you leaving already?
+	
+	#show juno default (?)
+	
+	"...the tired cat looks up at me with a sad expression."
+	
+	cat "Mrrrrrrrrow..?" # Nooo you should.. stay..."
+	
+	"She can't keep her eyes open but she wants me to stay."
+	
+	remy "Sleep well. Don't worry about a stranger like me."
+	
+	"She makes an attempt to get up, but she ends up adjusting her position with a big yawn. She closes her eyes and falls sound asleep."
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	remy "{size-=10}Guess it's time to go now?{/size}"
+	crow "{size-=10}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
+	remy "{i}Sigh.{/i}"
+	
+	"With a quiet chuckle, Crow opens the next gangway door."
+	
+	# hide crow default (?)
+	
+	"As I follow, I hear her robotic snores. It's a familiar sound. But it's best to leave her be."
+	"Her snores fade as we walk through the door."
+	
+	# hide crow default (?)
+	
+	jump carriage_1_end
+
+label leave_juno_3 # Note: Remy learned Juno's name and doesn't have more to do in the carriage
+
+	crow "Hey."
+	
+	# show crow default (?)
+	
+	"Crow kneels down to pet Juno's back."
+	
+	juno "{i}Purrrrr.{/i}" # Two people petting me? This is the life."
+	crow "I know I know, pets are wonderful, but-"
+	
+	"Crow turns to me with a stern but understanding expression."
+	
+	crow "-I believe it's time to go."
+	remy "I can't stay here?"
+	crow "Both you and Juno need to understand where you're at now. Giving her your last pets is a suitable goodbye, no?"
+	remy "N-no I-"
+	juno "Mew?" # Hm?
+	
+	"I don't have an answer. Crow's right. I-"
+	
+	crow "You can't stay petting Juno for all eternity."
+	
+	"It's almost like they read my mind."
+	
+	crow "Maybe in the event she passes, but not now. She's got more life to live."
+	
+	# hide crow default (?)
+	
+	"I look down at Juno. She looks back at me before jumping off my lap."
+	
+	# hide juno default (?)
+	
+	"She returns to her seat, kneading what little cushion there is."	
+	"She yawns and sits to look at me."
+	
+	# show juno default (?)
+	
+	remy "One more for the road."
+	
+	"I scratch her head for the last time."
+	
+	juno "{i}Purr.{/i}" # Purr.
+	
+	"She walks in a circle before curling into a tight loaf. She yawns once more and her eyes slowly blink to a close."
+	"I grab her toy and lay it next to her."
+	
+	remy "Sweet dreams, Juno."
+	juno "...mrrr...mrr.." # ...thanks...Remy...
+	
+	# hide juno default (?)
+	# show crow default (?)
+	
+	"I stand up and look to Crow, who's already at the end of the carriage."
+	"As Crow opens the next gangway door, I hear her robotic snores. It's a familiar sound."
+	"Her snores fade as we walk through the door."
+	
+	# hide crow default (?)
+
+    jump carriage_1_end
+
+label carriage_1_end: # This is a space for the player to stop the story (going right to the bad ending, ignoring any built trust scores) here or continue to Carriage #2.
+	
+		"In the gangway connection, Crow stops and turns to me."
+		
+		# show crow default (?)
+		
+		crow "I'm afraid that's all you have for that carriage."
+    crow "I know leaving an adorable cat can be hard, but there's much more ahead."
+        
+    menu carriage_1_end_response:
+        "I can keep going.":
+            remy "Let's go then."
+            crow "Follow me."
+            remy "Gotcha."
+            
+            "I nod curtly and continue, accepting what fate has in store for me next."
+            
+            # hide crow default (?)
+            
+            jump carriage_2_start
+        
+        "I can't go on!":
+            remy "This is just too much."
+            remy "I can't take it."
+            remy "Let me out!"
+            
+            "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
+            "Hastily, I make my way through it without saying goodbye."
+            
+            # hide crow default (?)
+            
+            jump bad_ending
+	
+	jump carriage_2_start
