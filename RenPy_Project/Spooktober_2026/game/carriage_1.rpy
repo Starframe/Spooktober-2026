@@ -29,11 +29,14 @@ label carriage_1_start: # assume all characters present are set to hidden
     crow "Hmm hm!"
 
     "I ignore Crow's chuckles."
+
     # hide crow default (?)
+
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
     # show juno default	(?)
+
     cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
     "The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
