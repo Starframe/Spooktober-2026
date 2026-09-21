@@ -561,11 +561,11 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
         
     menu carriage_1_end_response:
         "I can keep going.":
-            remy "Let's go then."
-            crow "Follow me."
-            remy "Gotcha."
+            remy "I want to see what's ahead."
+            crow "Alright then, follow me."
+            remy "Ok."
             
-            "I nod curtly and continue, accepting what fate has in store for me next."
+            "I quietly follow Crow to the next carriage."
             
             # hide crow default (?)
             
@@ -574,7 +574,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
         "I can't go on!":
             remy "This is just too much."
             remy "I can't take it."
-            remy "Let me out!"
+            remy "Let me outta here!"
             
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
             "Hastily, I make my way through it without saying goodbye."
