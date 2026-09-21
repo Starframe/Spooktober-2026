@@ -288,18 +288,17 @@ label play_with_juno:
     jump juno_interactions_3
 
 
+# show juno default (?)
 menu juno_interactions_3:
-    # show juno default (?)
-        
+    set juno_3_menuset
     "...she slows down before laying on her side, exposing her belly."
         
     "Let the cat rest.":
         $ juno_trust -= 1
         jump leave_juno_2
     
-    "Belly rubs!" if belly_rub == False:
+    "Belly rubs!":
         $ juno_trust += 2
-        $ belly_rub == True
         jump juno_belly_rubs
     
     "Look at the collar.":

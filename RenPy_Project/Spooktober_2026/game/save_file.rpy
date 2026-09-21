@@ -33,10 +33,9 @@ default intro_memory_question = 0
 define cat = Character("Cat")
 
 default juno_1_menuset = set()
+default juno_3_menuset = set()
 
 default try_to_pet = False
-default belly_rub = False
-
 default find_password = False
 
 
