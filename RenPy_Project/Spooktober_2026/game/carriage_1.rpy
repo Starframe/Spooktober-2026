@@ -269,7 +269,7 @@ label play_with_juno:
     
     "I move the toy side to side quickly. She follows the toy intently, sinking lower and lower into the seat."
     "I kneel and lean in closer until-"
-    "{size+=10}BAP!{/size}"
+    "{size=+10}BAP!{/size}"
     "She smacks the toy!"
     "I don't jump back. I keep waving the toy around her while she swipes at it. Her exicted mews and name tag's jingles fill the silence of the train."
     "She sneaks in a couple bites in attempt to it from me."
@@ -350,7 +350,7 @@ label look_at_collar_2:
     "I flip it around to check for another name."
     "It reads {i}Juno{/i}."
         
-    remy "{size-=10}...Juno...{/size}"
+    remy "{size=-10}...Juno...{/size}"
 
     # show juno default (?)
 
@@ -399,7 +399,7 @@ label look_at_collar_2:
         
         # show juno default (?)
         
-        Juno "{i}Purrrrrr....{/i}"
+        juno "{i}Purrrrrr....{/i}"
         
         "Juno purrs quietly. She's content."
         
@@ -467,8 +467,8 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     # hide juno default (?)
     # show crow default (?)
     
-    remy "{size-=10}Guess it's time to go now?{/size}"
-    crow "{size-=10}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
+    remy "{size=-10}Guess it's time to go now?{/size}"
+    crow "{size=-10}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
     remy "{i}Sigh.{/i}"
     
     "With a quiet chuckle, Crow opens the next gangway door."
