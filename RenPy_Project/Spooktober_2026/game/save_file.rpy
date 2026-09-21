@@ -7,9 +7,11 @@ define madge = Character("Aunt Madge")
 define ambrose = Character("Ambrose")
 define alana = Character("Alana")
 
+default juno_trust = 0
 default madge_trust = 0
 default twins_trust = 0
 
+default remembers_juno = False
 default remembers_madge = False
 default remembers_ambrose = False
 default remembers_alana = False
@@ -24,7 +26,13 @@ default intro_memory_question = 0
 
 # Carriage 1
 define cat = Character("Cat")
-# More to be added
+
+default juno_1_menuset = set()
+
+default try_to_pet = False
+default belly_rub = False
+
+default find_password = False
 
 
 # Carriage 2
