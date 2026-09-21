@@ -1,9 +1,9 @@
 label carriage_1_start: # assume all characters present are set to hidden
+
     # scene bg carriage_1
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
-    " " #possibly another line for wondering about Crow or music before they hear Juno
     cat "ekekek... mrrreow..."
     "I hear a cat... on the train?"
     remy "Huh?"
@@ -335,16 +335,20 @@ label juno_belly_rubs:
 
 
 label look_at_collar_2_split: # Not sure if it's better to have a short if/else section so the coverging dialogue isn't duplicated in this section.
+
     if find_password == True: # (slightly different dialogue if Remy checked the name tag already)
         remy "Let's get a better look at your name tag. You don't seem like a 'Madge' to me."
+
         jump look_at_collar_2
     
     else:
         remy "What's your name anyways? Can't call you 'cat,' 'kitty,' or 'drama queen' forever."
+
         jump look_at_collar_2
 
 
 label look_at_collar_2:
+
     "The cat remains relaxed as I reach for the name tag."
 
     # hide juno default (?)
@@ -362,6 +366,7 @@ label look_at_collar_2:
     "Juno tilts her head to look at me as I whisper her name."
     
     if juno_trust >= 6:
+        $ remembers_juno == True # used for Carriage #3
         remy "That's... my cat."
         remy "You're... my cat..!"
     
