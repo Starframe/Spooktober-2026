@@ -1,6 +1,11 @@
 label carriage_1_start: # assume all characters present are set to hidden
 
-    # scene bg carriage_1
+        
+    $ wait_time = time_until_next_beat(carriage_1)
+    pause wait_time
+    $ transition_to_next_carriage(carriage_1)
+
+    scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
@@ -552,6 +557,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
 
 label carriage_1_end: # This is a space for the player to stop the story (going right to the bad ending, ignoring any built trust scores) here or continue to Carriage #2.
+    
     "In the gangway connection, Crow stops and turns to me."
         
     # show crow default (?)
@@ -568,7 +574,14 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             "I quietly follow Crow to the next carriage."
             
             # hide crow default (?)
-            
+
+            $ wait_time = time_until_next_beat(carriage_1)
+            pause wait_time
+            $ transition_to_next_carriage(carriage_1)
+
+            #TODO - confirm the bg image
+            #scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+
             jump carriage_2_start
         
         "I can't go on!":
@@ -580,7 +593,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             "Hastily, I make my way through it without saying goodbye."
             
             # hide crow default (?)
-            
+        
+
+            #TODO - Add audio and transition
             jump bad_ending
     
-    jump carriage_2_start

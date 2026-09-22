@@ -1,3 +1,4 @@
+
 label carriage_2_start:
     "I step into the second carriage, trailing after Crow."
     "Having been through the first, you'd think I know exactly what to expect."
@@ -409,6 +410,7 @@ label go_to_carriage_2_interlude:
         "Crow's whistling echoes around the corner."
         "It's time."
 
+
         jump carriage_2_end
 
 
@@ -445,6 +447,13 @@ label carriage_2_end:
             
             "I nod curtly and continue, accepting what fate has in store for me next."
             
+            $ wait_time = time_until_next_beat(carriage_2)
+            pause wait_time
+            $ transition_to_next_carriage(carriage_2)
+
+    
+            scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+
             jump carriage_3_start
         
         "Stop, I want to leave!":

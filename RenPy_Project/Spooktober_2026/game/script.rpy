@@ -1,5 +1,12 @@
 ﻿label start:
-    scene bg train # (POTENTIAL PLACEHOLDER) Will finalize more later.
+
+    # Play tutorial music
+    $ renpy.music.play(carriage_0.music_loop, channel='music', fadein=0.05)
+    
+    # (POTENTIAL PLACEHOLDER) Will finalize more later.
+    scene bg train 
+            
+
 
     "Another year has flown by."
     "It's as if I've blinked and found myself back at Halloween again."
@@ -301,5 +308,6 @@ label intro_end:
             remy "Fine, I guess."
             
             "In silence, we go through the gangway door."
-        
+
+
             jump carriage_1_start
