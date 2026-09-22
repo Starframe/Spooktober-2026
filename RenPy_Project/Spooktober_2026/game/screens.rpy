@@ -4,7 +4,6 @@
 
 init offset = -1
 
-
 ################################################################################
 ## Styles
 ################################################################################
@@ -97,17 +96,25 @@ style frame:
 
 screen say(who, what):
 
-    window:
-        id "window"
+    if who is not None:
 
-        if who is not None:
+        window:
+            id "window"
+            xalign 1.0
+            yalign 0.5
 
             window:
                 id "namebox"
                 style "namebox"
                 text who id "who"
-
-        text what id "what"
+        
+            text what id "what"
+    else:
+        window:
+            id "window"
+            xalign 0.0
+        
+            text what id "what"
 
 
     ## If there's a side image, display it above the text. Do not display on the
@@ -128,14 +135,13 @@ style say_thought is say_dialogue
 style namebox is default
 style namebox_label is say_label
 
-
 style window:
-    xalign 0.5
-    xfill True
+    xalign 1.0
+    xfill False
+    xsize 1015
     yalign gui.textbox_yalign
     ysize gui.textbox_height
-
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Image("gui/textbox.png", xalign=1.0, yalign=1.0)
 
 style namebox:
     xpos gui.name_xpos
@@ -208,6 +214,8 @@ screen choice(items):
     style_prefix "choice"
 
     vbox:
+        xalign 0.0
+        yalign 1.0
         for i in items:
             textbutton i.caption action i.action
 
@@ -268,8 +276,8 @@ style quick_button is default
 style quick_button_text is button_text
 
 style quick_menu:
-    xalign 0.5
-    yalign 1.0
+    xalign 1.0
+    yalign 0.0
 
 style quick_button:
     properties gui.button_properties("quick_button")
@@ -302,8 +310,6 @@ screen navigation():
             textbutton _("Start") action Start()
 
         else:
-
-            textbutton _("History") action ShowMenu("history")
 
             textbutton _("Save") action ShowMenu("save")
 
@@ -365,17 +371,6 @@ screen main_menu():
     ## contents of the main menu are in the navigation screen.
     use navigation
 
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
-
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -432,6 +427,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
             ## Reserve space for the navigation section.
             frame:
                 style "game_menu_navigation_frame"
+                textbutton _("Return"):
+                    style "return_button"
+                    action Return()
+                
 
             frame:
                 style "game_menu_content_frame"
@@ -473,13 +472,6 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
                     transclude
 
-    use navigation
-
-    textbutton _("Return"):
-        style "return_button"
-
-        action Return()
-
     label title
 
     if main_menu:
@@ -506,16 +498,16 @@ style game_menu_outer_frame:
     background "gui/overlay/game_menu.png"
 
 style game_menu_navigation_frame:
-    xsize 420
+    xsize 1015
     yfill True
 
 style game_menu_content_frame:
-    left_margin 60
+    left_margin 30
     right_margin 30
     top_margin 15
 
 style game_menu_viewport:
-    xsize 1380
+    xsize 815
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
