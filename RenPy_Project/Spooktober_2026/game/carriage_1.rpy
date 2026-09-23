@@ -93,7 +93,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
 label let_juno_sniff:
 
-     "I wonder, don't cats like sniffing things they don't recognize?"
+    "I wonder, don't cats like sniffing things they don't recognize?"
 
     remy "{size=-5}Maybe if I let her sniff me..?{/size}"
 
