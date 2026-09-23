@@ -135,7 +135,7 @@ label let_juno_sniff:
 
 
 label look_at_collar_1:
-    $ find_password == True
+    $ find_password = True
     
     "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
     
@@ -401,7 +401,7 @@ label look_at_collar_2:
     "Juno tilts her head to look at me as I whisper her name."
     
     if juno_trust >= 6:
-        $ remembers_juno == True # used for Carriage #3
+        $ remembers_juno = True # used for Carriage #3
         "That's... my cat."
         "I look up to Juno's face."
         remy "You're... my cat..!"
