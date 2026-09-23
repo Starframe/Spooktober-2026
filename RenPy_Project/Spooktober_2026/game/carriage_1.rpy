@@ -46,7 +46,7 @@ label carriage_1_start: # assume all characters present are set to hidden
 
     "The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
 
-    remy "A-ah!"
+    remy "A-ah!" with vpunch
 
     "I jump back in surprise."
 
@@ -147,7 +147,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
     
-    cat "HISS!" # Don't do that!! Who said you had permission!"
+    cat "HISS!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
     # hide juno default (?)
@@ -277,7 +277,7 @@ label play_with_juno:
     
     "I move the toy side to side quickly. She follows the toy intently, sinking lower and lower into the seat."
     "I kneel and lean in closer until-"
-    "{size=+10}BAP!{/size}"
+    "{size=+10}BAP!{/size}" with hpunch
     "She smacks the toy!"
     "I don't jump back. I keep waving the toy around her while she swipes at it. Her exicted mews and name tag's jingles fill the silence of the train."
     "She sneaks in a couple bites in attempt to it from me."
