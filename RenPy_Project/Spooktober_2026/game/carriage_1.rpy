@@ -1,6 +1,5 @@
 label carriage_1_start: # assume all characters present are set to hidden at load
 
-        
     $ wait_time = time_until_next_beat(carriage_1)
     pause wait_time
     $ transition_to_next_carriage(carriage_1)
@@ -15,7 +14,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I hear a cat... on the train?"
     remy "Huh?"
 
-    # show juno default (?) at left (/ )and have Crow move to the right)
+    # show juno default (?) at left (/ and have Crow move to the right)
     # with moveinleft
     # show crow default at right
     # with move
@@ -24,7 +23,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "It's sitting on seat close to the next gangway door."
     "A portion of the cat has white fur, possibly synthetic."
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
-    "The cat focusing at something underneath the opposite seat. I can't see what it sees. Its tail is impatiently flicking back and forth."
+    "The cat focusing at something underneath the opposite seat."
+    "I can't see what it sees. Its tail is impatiently flicking back and forth."
     "It's cute as shit."
 
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
@@ -76,10 +76,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     # show juno default (?)
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
+
+    remy "I promise I will not hurt you."
     
     menu carriage_1_actions: # Actions for approaching Juno.
-        remy "I promise I will not hurt you."
-        
+                
         "Leave the cat alone.":
             jump leave_juno_1
         
