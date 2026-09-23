@@ -23,7 +23,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "It's sitting on seat close to the next gangway door."
     "A portion of the cat has white fur, possibly synthetic."
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
-    "The cat focusing at something underneath the opposite seat."
+    "The cat focusing at something under the opposite seat."
     "I can't see what it sees. Its tail is impatiently flicking back and forth."
     "It's cute as shit."
 
@@ -36,6 +36,9 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     crow "Hmm hm! What an adorably sad cat!"
     remy "..."
+
+    "I turn to Crow nonchalantly."
+
     crow "What? She wants something too, can't you relate?"
     remy "I mean, don't we all?"
     crow "Hmm hm!"
@@ -534,7 +537,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     juno "{i}Purrrrr.{/i}" # Two people petting me? This is the life."
     crow "I know I know, pets are wonderful, but-"
 
-    "Crow turns to me with a stern but understanding expression."
+    "Crow turns to me with a stern yet understanding expression."
 
     crow "-I believe it's time to go."
     remy "I can't stay here?"
