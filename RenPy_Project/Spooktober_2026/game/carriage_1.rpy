@@ -9,9 +9,9 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     # show crow default
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
-    thoughts "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
+    "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
     cat "ekekek... mrrreow..."
-    thoughts "I hear a cat... on the train?"
+    "I hear a cat... on the train?"
     remy "Huh?"
 
     # show juno default (?) at left (/ and have Crow move to the right)
@@ -25,7 +25,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
     "The cat focusing at something under the opposite seat."
     "I can't see what it sees. Its tail is impatiently flicking back and forth."
-    thoughts "That's cute as shit."
+    "That's cute as shit."
 
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
@@ -72,14 +72,13 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Zip it, bird-for-brains."
 
     "Crow continues to chuckle, clearly enjoying the show."
-    "Interestingly, the cat doesn't seem to notice Crow. Or mind."
+    "Interestingly, the cat doesn't seem to notice Crow. Or mind them."
     "She's been staring daggers at me the whole time."
 
     # hide crow default (?)
     # show juno default (?)
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
-
     remy "I promise I will not hurt you."
     
     menu carriage_1_actions: # Actions for approaching Juno.
@@ -94,13 +93,13 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
 label let_juno_sniff:
 
-    thoughts "I wonder, don't cats like sniffing things they don't recognize?"
+     "I wonder, don't cats like sniffing things they don't recognize?"
 
     remy "{size=-5}Maybe if I let her sniff me..?{/size}"
 
     "I kneel slighty to be closer to her level and slowly offer my index finger."
     "Her green eyes intently follow my finger. Her body language doesn't change as I get closer."
-    thoughts "Maybe this was right?"
+    "Maybe this was right?"
     "She sniffs my finger for a few seconds..."
     "...and she relaxes slightly."
 
@@ -115,7 +114,7 @@ label let_juno_sniff:
     # hide crow default (?)
     # show juno default (?)
 
-    thoughts "What else can I do to show I'm not scary?"
+    "What else can I do to show I'm not scary?"
     
     menu juno_interactions_1:
         set juno_1_menuset
@@ -138,7 +137,7 @@ label let_juno_sniff:
 label look_at_collar_1:
     $ find_password == True
     
-    thoughts "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
+    "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
     
     # hide juno default (?)
     
@@ -170,14 +169,14 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
     crow "Well, what did you expect to happen? She was demanding you piss off."
     
     "I ignore Crow's quip as I realize... that didn't actually hurt."
-    thoughts "I didn't actually feel that."
-    thoughts "It's as if her paw passed {i}right through my hand{/i}."
-    thoughts "I know I'm dead but... that's so weird. I don't have a sense of touch despite my augmentation..."
+    "I didn't actually feel that."
+    "It's as if her paw passed {i}right through my hand{/i}."
+    "I know I'm dead but... that's so weird. I don't have a sense of touch despite my augmentation..."
     
     remy "Goddamn... this is weird."
     crow "It's really not."
     
-    thoughts "I'm not sure how, but Crow's smirking through their beak."
+    "I'm not sure how, but Crow's smirking through their beak."
     
     # hide crow default (?)
     # show juno default (?)
@@ -188,7 +187,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
 label look_for_toy:  
 
     "I almost forgot she was looking for something under one of the seats."
-    thoughts "Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
+    "Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
     "As I stand back up-"
     
     cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
@@ -202,7 +201,7 @@ label look_for_toy:
 
     # show the toy here (scene change?)
     
-    thoughts "It's one of those spring toys. It's green, like her eyes. Seems like a perfect choice for her."
+    "It's one of those spring toys. It's green, like her eyes. Seems like a perfect choice for her."
 
     # scene bg carriage_1 (?)
     
@@ -234,7 +233,7 @@ label look_for_toy:
     
     # hide crow default (?)
 
-    thoughts "She's constantly chirping."
+    "She's constantly chirping."
     
     menu juno_interactions_2:
         
@@ -270,7 +269,7 @@ label give_juno_toy:
     "She ends up dropping her witch hat in the process. Guess it wasn't attached too well."
     "But seems like she knows how to makes her own fun."
     "After a bit, she comes to me with the toy in her mouth."
-    thoughts "She knows how to play fetch? Who programmed that?"
+    "She knows how to play fetch? Who programmed that?"
     
     # show juno default (?)
     
@@ -336,11 +335,11 @@ menu juno_interactions_3:
 label juno_belly_rubs:
 
     "With my free hand, I go right for her belly for pets!"
-    thoughts "Even if it's synthetic, her belly fur is so soft."
+    "Even if it's synthetic, her belly fur is so soft."
     
     cat "{i}Purrrrrrr... purrrrrr.{/i}"
     
-    thoughts "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
+    "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
     
     # show crow default (?)
     
@@ -382,7 +381,7 @@ label look_at_collar_2:
     # hide juno default (?)
 
     "'Madge' is facing up. There's a phone number with it."
-    thoughts "Nothing I can do with that."
+    "Nothing I can do with that."
 
     if find_password == False:
         $ find_password = True
@@ -403,7 +402,7 @@ label look_at_collar_2:
     
     if juno_trust >= 6:
         $ remembers_juno == True # used for Carriage #3
-        thoughts "That's... my cat."
+        "That's... my cat."
         "I look up to Juno's face."
         remy "You're... my cat..!"
     
@@ -428,8 +427,8 @@ label look_at_collar_2:
         
         juno "{i}Purrrrrrrr... purrrrrrr.{/i}"
         
-        thoughts "I could sit here forever."
-        thoughts "I don't want to let her go, but..."
+        "I could sit here forever."
+        "I don't want to let her go, but..."
          
         jump leave_juno_3
         
@@ -461,11 +460,11 @@ label leave_juno_1: # Note: leaves this carriage early
     remy "Look I {i}do{/i}! I like cats enough to know when to leave them alone!"
     remy "What I {i}don't{/i} like is scaring them! Did you bring me here to scare it??"
     
-    thoughts "Crow looks... offended?"
+    "Crow looks... offended?"
     
     crow "{i}Gasp!{/i} How dare you turn that around on me!"
     
-    thoughts "Scratch that, Crow is pretending to be offended."
+    "Scratch that, Crow is pretending to be offended."
     
     remy "{i}Siiiiiigh.{/i}"
     crow "Look kiddo, I'm not your mommy, daddy, or stuffy grandmama! You're free to do whatever you like."
@@ -489,8 +488,8 @@ label leave_juno_1: # Note: leaves this carriage early
 
 label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
 
-    thoughts "She looks so peaceful, tuckered out from that playtime."
-    thoughts "Maybe I should leave her alone for now."
+    "She looks so peaceful, tuckered out from that playtime."
+    "Maybe I should leave her alone for now."
     
     remy "Sweet dreams."
     
@@ -550,11 +549,11 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     remy "N-no I-"
     juno "Mew?" # Hm?
 
-    thoughts "I don't have an answer. Crow's right. I-"
+    "I don't have an answer. Crow's right. I-"
 
     crow "You can't stay petting Juno for all eternity."
 
-    thoughts "It's almost like Crow read my mind."
+    "It's almost like Crow read my mind."
 
     crow "Maybe in the event she passes, but not now. She's got more life to live."
 
@@ -569,7 +568,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     # show juno default (?)
 
-    thoughts "One more for the road."
+    "One more for the road."
 
     "I scratch her head for the last time."
 
