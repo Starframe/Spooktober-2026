@@ -142,7 +142,7 @@ label look_at_collar_1:
     "I look closely at her collar for her name tag."
     "The name tag is quite dated. A simple gold disk with a name and phone number imprinted on it."
     
-    remy "M..Madge? Strange name for a cat."
+    remy "'M..Madge?' Strange name for a cat."
     
     # show juno default (?)
     
@@ -221,7 +221,7 @@ label look_for_toy:
     # show crow default (?)
         
     crow "Oh. My. Goodness. What a darling."
-    cat "Ekekekek. Ekekekek" # I want it but you're holding it. Please give me my toy."
+    cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
     remy "This girl is talkative. You really want this thing, huh?"
     cat "Ekekekekekek!" # Yes I want the spring!"
     remy "This thing's the golden ticket, huh?"
@@ -287,7 +287,7 @@ label give_juno_toy:
 label play_with_juno:
 
     "I slowly walk over to her, leading with the spring."
-    "She lowers her body into a stronger pounce and her fiber optics light up."
+    "She lowers her body into a stronger pounce and her fiberoptics light up."
     "And she wiggles. She's so ready to play."
         
     remy "Ha!"
@@ -302,7 +302,7 @@ label play_with_juno:
 
     remy "Hahaha! Tough little girlie, aren't ya?"
     
-    "She answers with another paw swipe, smacking my hand in the process."
+    "She answers with another paw swipe, smacking my hand in the process." with hpunch
     "And losing her witch hat. Guess it wasn't attached too well."
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
@@ -404,12 +404,12 @@ label look_at_collar_2:
     
         remy "Juno!"
         juno "Mrrrreooow!" # Remyyyyyy!
-        remy "Oh my GOD! Juno! Juno!"
+        remy "Oh my GOD! Juno! {i}Juno{/i}!"
         
         # hide juno default (?)
         
-        "I swoop Juno up into my arms and smush our faces together (without hurting her)."
-        "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my ters."
+        "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}."
+        "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my tears."
         "Can't help myself from repeating Juno's name. It feels like everything is coming back."
         
         # show juno default (?)
