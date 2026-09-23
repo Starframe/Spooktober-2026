@@ -1,6 +1,5 @@
 label carriage_1_start: # assume all characters present are set to hidden at load
 
-        
     $ wait_time = time_until_next_beat(carriage_1)
     pause wait_time
     $ transition_to_next_carriage(carriage_1)
@@ -15,7 +14,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I hear a cat... on the train?"
     remy "Huh?"
 
-    # show juno default (?) at left (/ )and have Crow move to the right)
+    # show juno default (?) at left (/ and have Crow move to the right)
     # with moveinleft
     # show crow default at right
     # with move
@@ -24,7 +23,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "It's sitting on seat close to the next gangway door."
     "A portion of the cat has white fur, possibly synthetic."
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
-    "The cat focusing at something underneath the opposite seat. I can't see what it sees. Its tail is impatiently flicking back and forth."
+    "The cat focusing at something underneath the opposite seat."
+    "I can't see what it sees. Its tail is impatiently flicking back and forth."
     "It's cute as shit."
 
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
@@ -76,10 +76,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     # show juno default (?)
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
+
+    remy "I promise I will not hurt you."
     
     menu carriage_1_actions: # Actions for approaching Juno.
-        remy "I promise I will not hurt you."
-        
+                
         "Leave the cat alone.":
             jump leave_juno_1
         
@@ -89,9 +90,10 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
 
 label let_juno_sniff:
+
     "I wonder, don't cats like sniffing things they don't recognize?"
 
-    remy "{size=-10}Maybe if I let her sniff me..?{/size}"
+    remy "{size=-5}Maybe if I let her sniff me..?{/size}"
 
     "I kneel slighty to be closer to her level and slowly offer my index finger."
     "Her green eyes intently follow my finger. Her body language doesn't change as I get closer."
@@ -109,10 +111,11 @@ label let_juno_sniff:
 
     # hide crow default (?)
     # show juno default (?)
+
+    "What else can I do to show I'm not scary?"
     
     menu juno_interactions_1:
         set juno_1_menuset
-        "What else can I do to show I'm not scary?"
         
         "Try to pet the cat.":
             $ juno_trust -= 1
@@ -139,7 +142,7 @@ label look_at_collar_1:
     "I look closely at her collar for her name tag."
     "The name tag is quite dated. A simple gold disk with a name and phone number imprinted on it."
     
-    remy "M..Madge? Strange name for a cat."
+    remy "'M..Madge?' Strange name for a cat."
     
     # show juno default (?)
     
@@ -151,6 +154,7 @@ label look_at_collar_1:
 
 
 label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
+
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
     
@@ -179,12 +183,13 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
 
 
 label look_for_toy:  
+
     "I almost forgot she was looking for something under one of the seats."
     "Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
     "As I stand back up-"
     
     cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
-    remy "{size=-10}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
+    remy "{size=-5}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
     
     crow "...?"
@@ -216,7 +221,7 @@ label look_for_toy:
     # show crow default (?)
         
     crow "Oh. My. Goodness. What a darling."
-    cat "Ekekekek. Ekekekek" # I want it but you're holding it. Please give me my toy."
+    cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
     remy "This girl is talkative. You really want this thing, huh?"
     cat "Ekekekekekek!" # Yes I want the spring!"
     remy "This thing's the golden ticket, huh?"
@@ -225,9 +230,11 @@ label look_for_toy:
     cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
     
     # hide crow default (?)
+
+    "She's constantly chirping."
     
     menu juno_interactions_2:
-        "She's constantly chirping."
+        
         
         "Give her the toy.":
             $ juno_trust += 1
@@ -239,35 +246,37 @@ label look_for_toy:
 
 
 label give_juno_toy:
+
     "Given how much this cat has been defensive, I toss the toy in her direction."
     
     cat "Merp!"
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
     "She leaps for the toy! Her paws barely miss it as it smacks an adjacent seat."
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
     
-    # show juno deafult (?)
+    # show juno default (?)
     
     cat "Mah!"
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
-    "She makes a silly noise as you grabs the toy with her mouth. She freezes before wiggling her head and throwing the toy in the air."
+    "She makes a silly noise as you grabs the toy with her mouth."
+    "She freezes before wiggling her head and throwing the toy in the air."
     "She ends up dropping her witch hat in the process. Guess it wasn't attached too well."
     "But seems like she knows how to makes her own fun."
     "After a bit, she comes to me with the toy in her mouth."
     "She knows how to play fetch? Who programmed that?"
     
-    # show juno deafult (?)
+    # show juno default (?)
     
     cat "...meow." # Throw it again, peasant.
     remy "Ok, imma throw it again!"
     
     "And I do."
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
@@ -276,8 +285,9 @@ label give_juno_toy:
 
 
 label play_with_juno:
+
     "I slowly walk over to her, leading with the spring."
-    "She lowers her body into a stronger pounce and her fiber optics light up."
+    "She lowers her body into a stronger pounce and her fiberoptics light up."
     "And she wiggles. She's so ready to play."
         
     remy "Ha!"
@@ -292,19 +302,20 @@ label play_with_juno:
 
     remy "Hahaha! Tough little girlie, aren't ya?"
     
-    "She answers with another paw swipe, smacking my hand in the process."
+    "She answers with another paw swipe, smacking my hand in the process." with hpunch
     "And losing her witch hat. Guess it wasn't attached too well."
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
+    "...she slows down before laying on her side, exposing her belly."
     
     jump juno_interactions_3
 
 
 # show juno default (?)
+
 menu juno_interactions_3:
     set juno_3_menuset
-    "...she slows down before laying on her side, exposing her belly."
-        
+            
     "Let the cat rest.":
         $ juno_trust -= 1
         jump leave_juno_2
@@ -319,6 +330,7 @@ menu juno_interactions_3:
 
 
 label juno_belly_rubs:
+
     "With my free hand, I go right for her belly for pets!"
     "Even if it's synthetic, her belly fur is so soft."
     
@@ -365,10 +377,17 @@ label look_at_collar_2:
     # hide juno default (?)
 
     "'Madge' is facing up. There's a phone number with it. Nothing I can do with that."
+
+    if find_password == False:
+        $ find_password = True
+
+    else:
+        pass
+        
     "I flip it around to check for another name."
     "It reads {i}Juno{/i}."
         
-    remy "{size=-10}...Juno...{/size}"
+    remy "{size=-5}...Juno...{/size}"
 
     # show juno default (?)
 
@@ -385,12 +404,12 @@ label look_at_collar_2:
     
         remy "Juno!"
         juno "Mrrrreooow!" # Remyyyyyy!
-        remy "Oh my GOD! Juno! Juno!"
+        remy "Oh my GOD! Juno! {i}Juno{/i}!"
         
         # hide juno default (?)
         
-        "I swoop Juno up into my arms and smush our faces together (without hurting her)."
-        "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my ters."
+        "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}."
+        "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my tears."
         "Can't help myself from repeating Juno's name. It feels like everything is coming back."
         
         # show juno default (?)
@@ -426,6 +445,7 @@ label look_at_collar_2:
 
 
 label leave_juno_1: # Note: leaves this carriage early
+
     "I stand still."
     
     remy "I'm... gonna leave you be. I scared you enough already..."
@@ -460,6 +480,7 @@ label leave_juno_1: # Note: leaves this carriage early
 
 
 label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
+
     "She looks so peaceful, tuckered out from that playtime."
     "Maybe I should leave her alone for now."
     
@@ -486,8 +507,8 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     # hide juno default (?)
     # show crow default (?)
     
-    remy "{size=-10}Guess it's time to go now?{/size}"
-    crow "{size=-10}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
+    remy "{size=-5}Guess it's time to go now?{/size}"
+    crow "{size=-5}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
     remy "{i}Sigh.{/i}"
     
     "With a quiet chuckle, Crow opens the next gangway door."
@@ -503,6 +524,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
 
 
 label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do in the carriage
+
     crow "Hey."
 
     # show crow default (?)
