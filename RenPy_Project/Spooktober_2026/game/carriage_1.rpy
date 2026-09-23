@@ -13,7 +13,10 @@ label carriage_1_start: # assume all characters present are set to hidden
     "I hear a cat... on the train?"
     remy "Huh?"
 
-    # show Juno here. Would that be a scene change? (show juno default (?) )
+    # show juno default (?) at left (/ )and have Crow move to the right)
+    # with moveinleft
+    # show crow default at right
+    # with move
 
     "I look past Crow's left to see a tuxedo cat dressed as a witch."
     "It's sitting on seat close to the next gangway door."
@@ -25,7 +28,9 @@ label carriage_1_start: # assume all characters present are set to hidden
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
     # hide juno default (?)
-    # show crow default (?)
+    # with moveoutleft
+    # show crow default at center (?)
+    # with move
 
     crow "Hmm hm! What an adorably sad cat!"
     remy "..."
