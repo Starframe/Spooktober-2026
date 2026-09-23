@@ -1,4 +1,4 @@
-label carriage_1_start: # assume all characters present are set to hidden
+label carriage_1_start: # assume all characters present are set to hidden at load
 
         
     $ wait_time = time_until_next_beat(carriage_1)
@@ -6,6 +6,8 @@ label carriage_1_start: # assume all characters present are set to hidden
     $ transition_to_next_carriage(carriage_1)
 
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+
+    # show crow default
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
