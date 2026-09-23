@@ -93,7 +93,7 @@ label let_juno_sniff:
 
     "I wonder, don't cats like sniffing things they don't recognize?"
 
-    remy "{size=-10}Maybe if I let her sniff me..?{/size}"
+    remy "{size=-5}Maybe if I let her sniff me..?{/size}"
 
     "I kneel slighty to be closer to her level and slowly offer my index finger."
     "Her green eyes intently follow my finger. Her body language doesn't change as I get closer."
@@ -111,10 +111,11 @@ label let_juno_sniff:
 
     # hide crow default (?)
     # show juno default (?)
+
+    "What else can I do to show I'm not scary?"
     
     menu juno_interactions_1:
         set juno_1_menuset
-        "What else can I do to show I'm not scary?"
         
         "Try to pet the cat.":
             $ juno_trust -= 1
@@ -188,7 +189,7 @@ label look_for_toy:
     "As I stand back up-"
     
     cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
-    remy "{size=-10}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
+    remy "{size=-5}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
     
     crow "...?"
@@ -229,9 +230,11 @@ label look_for_toy:
     cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
     
     # hide crow default (?)
+
+    "She's constantly chirping."
     
     menu juno_interactions_2:
-        "She's constantly chirping."
+        
         
         "Give her the toy.":
             $ juno_trust += 1
@@ -303,6 +306,7 @@ label play_with_juno:
     "And losing her witch hat. Guess it wasn't attached too well."
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
+    "...she slows down before laying on her side, exposing her belly."
     
     jump juno_interactions_3
 
@@ -311,8 +315,7 @@ label play_with_juno:
 
 menu juno_interactions_3:
     set juno_3_menuset
-    "...she slows down before laying on her side, exposing her belly."
-        
+            
     "Let the cat rest.":
         $ juno_trust -= 1
         jump leave_juno_2
@@ -384,7 +387,7 @@ label look_at_collar_2:
     "I flip it around to check for another name."
     "It reads {i}Juno{/i}."
         
-    remy "{size=-10}...Juno...{/size}"
+    remy "{size=-5}...Juno...{/size}"
 
     # show juno default (?)
 
@@ -504,8 +507,8 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     # hide juno default (?)
     # show crow default (?)
     
-    remy "{size=-10}Guess it's time to go now?{/size}"
-    crow "{size=-10}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
+    remy "{size=-5}Guess it's time to go now?{/size}"
+    crow "{size=-5}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
     remy "{i}Sigh.{/i}"
     
     "With a quiet chuckle, Crow opens the next gangway door."
