@@ -90,6 +90,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
 
 label let_juno_sniff:
+
     "I wonder, don't cats like sniffing things they don't recognize?"
 
     remy "{size=-10}Maybe if I let her sniff me..?{/size}"
@@ -152,6 +153,7 @@ label look_at_collar_1:
 
 
 label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
+
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
     
@@ -180,6 +182,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
 
 
 label look_for_toy:  
+
     "I almost forgot she was looking for something under one of the seats."
     "Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
     "As I stand back up-"
@@ -240,6 +243,7 @@ label look_for_toy:
 
 
 label give_juno_toy:
+
     "Given how much this cat has been defensive, I toss the toy in her direction."
     
     cat "Merp!"
@@ -278,6 +282,7 @@ label give_juno_toy:
 
 
 label play_with_juno:
+
     "I slowly walk over to her, leading with the spring."
     "She lowers her body into a stronger pounce and her fiber optics light up."
     "And she wiggles. She's so ready to play."
@@ -303,6 +308,7 @@ label play_with_juno:
 
 
 # show juno default (?)
+
 menu juno_interactions_3:
     set juno_3_menuset
     "...she slows down before laying on her side, exposing her belly."
@@ -321,6 +327,7 @@ menu juno_interactions_3:
 
 
 label juno_belly_rubs:
+
     "With my free hand, I go right for her belly for pets!"
     "Even if it's synthetic, her belly fur is so soft."
     
@@ -428,6 +435,7 @@ label look_at_collar_2:
 
 
 label leave_juno_1: # Note: leaves this carriage early
+
     "I stand still."
     
     remy "I'm... gonna leave you be. I scared you enough already..."
@@ -462,6 +470,7 @@ label leave_juno_1: # Note: leaves this carriage early
 
 
 label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
+
     "She looks so peaceful, tuckered out from that playtime."
     "Maybe I should leave her alone for now."
     
@@ -505,6 +514,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
 
 
 label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do in the carriage
+
     crow "Hey."
 
     # show crow default (?)
