@@ -97,6 +97,8 @@ style frame:
 screen say(who, what):
 
     window: 
+
+        # dialogue window alignment / placement
         if who != "Remy (thinking)" and who != "Remy" and who is not None:
 
             id "window"
@@ -109,6 +111,7 @@ screen say(who, what):
             xalign 0.05
             yalign 0.9
         
+        # dialogue window content and style
         if who is not None:
 
             window:
@@ -126,8 +129,18 @@ screen say(who, what):
             if len(what) > 49:
 
                 ysize 158
-                background Image("gui/textbox_large.png")
+
+                if who == "Remy (thinking)":
+                    background Image ("gui/textbox_large_thought.png")
+                else:
+                    background Image("gui/textbox_large.png")  
+            else: 
+                if who == "Remy (thinking)":
+                    background Image ("gui/textbox_thought.png")                         
         else: 
+
+            # if no speaker, format like narration
+
             text what:
 
                 id "what"
@@ -137,7 +150,9 @@ screen say(who, what):
             if len(what) > 96:
 
                 ysize 158
-                background Image("gui/textbox_large.png")
+                background Image("gui/textbox_large_narration.png")
+            else:
+                background Image("gui/textbox_narration.png")
 
 
     ## If there's a side image, display it above the text. Do not display on the
