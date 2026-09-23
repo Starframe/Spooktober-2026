@@ -244,31 +244,32 @@ label give_juno_toy:
     
     cat "Merp!"
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
     "She leaps for the toy! Her paws barely miss it as it smacks an adjacent seat."
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
     
-    # show juno deafult (?)
+    # show juno default (?)
     
     cat "Mah!"
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
-    "She makes a silly noise as you grabs the toy with her mouth. She freezes before wiggling her head and throwing the toy in the air."
+    "She makes a silly noise as you grabs the toy with her mouth."
+    "She freezes before wiggling her head and throwing the toy in the air."
     "She ends up dropping her witch hat in the process. Guess it wasn't attached too well."
     "But seems like she knows how to makes her own fun."
     "After a bit, she comes to me with the toy in her mouth."
     "She knows how to play fetch? Who programmed that?"
     
-    # show juno deafult (?)
+    # show juno default (?)
     
     cat "...meow." # Throw it again, peasant.
     remy "Ok, imma throw it again!"
     
     "And I do."
     
-    # hide juno deafult (?)
+    # hide juno default (?)
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
