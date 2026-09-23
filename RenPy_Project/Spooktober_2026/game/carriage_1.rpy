@@ -374,6 +374,13 @@ label look_at_collar_2:
     # hide juno default (?)
 
     "'Madge' is facing up. There's a phone number with it. Nothing I can do with that."
+
+    if find_password == False:
+        $ find_password = True
+
+    else:
+        pass
+        
     "I flip it around to check for another name."
     "It reads {i}Juno{/i}."
         
