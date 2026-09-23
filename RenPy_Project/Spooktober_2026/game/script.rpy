@@ -6,34 +6,32 @@
     # (POTENTIAL PLACEHOLDER) Will finalize more later.
     scene bg train 
             
-    show player at left
+    show remy default at left
 
     "Another year has flown by."
-    "It's as if I've blinked and found myself back at Halloween again."
-    "The days blend into one and I can't tell the difference between what I did last year to how I celebrated tonight."
-    "I think I got back from a party at the beach..."
-    "Or was it a club?"
-    "Everything is mixed up in my head."
-    "Must be all the alcohol running through my veins."
+    thoughts "It's as if I've blinked and found myself back at Halloween again."
+    thoughts "The days blend into one and I can't tell the difference between what I did last year to how I celebrated tonight."
+    thoughts "I think I got back from a party at the beach..."
+    thoughts "Or was it a club?"
+    thoughts "Everything is mixed up in my head."
+    thoughts "Must be all the alcohol running through my veins."
 
-    "This late-night train I'm on is heaving with passengers, wearing a variety of costumes that range from spicy to outright terrifying."
-    "Most are a little worse for wear and ready to head home."
-    "The train whirrs to life and we take off at light speed."
-    "Glancing out of the window, I take in the gaudy illuminations of the city, this ugly megalopolis of concrete, smoke and metal."
-    "I watch it breathe."
+    thoughts "This late-night train I'm on is heaving with passengers, wearing a variety of costumes that range from spicy to outright terrifying."
+    thoughts "Most are a little worse for wear and ready to head home."
+    thoughts "The train whirrs to life and we take off at light speed."
+    thoughts "Glancing out of the window, I take in the gaudy illuminations of the city, this ugly megalopolis of concrete, smoke and metal."
+    thoughts "I watch it breathe."
 
-    "All of a sudden, a commotion erupts."
+    thoughts "All of a sudden, a commotion erupts."
 
     menu intro_action_1:
         "Check out what's the cause.":
-            show remy default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Ahh, what the hell."
             remy "Curiosity never killed the cat, amirite?"
             
             jump check_commotion
             
         "Ignore it.":
-            show remy default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Whatever, I know better than to get involved in something that doesn't concern me."
             remy "Gonna keep my head down and mind my own business."
             
@@ -41,45 +39,45 @@
 
 
 label check_commotion:
-    "I get up from my seat and head over to the source of the commotion."
-    "Turns out it's just a bunch of drunk kids fighting over scrap."
-    "At some point, they reach a stalemate, to the other passengers' relief."
-    "Until one of them comes charging in my direction, electricity sparking from his eyes with rage."
+    thoughts "I get up from my seat and head over to the source of the commotion."
+    thoughts "Turns out it's just a bunch of drunk kids fighting over scrap."
+    thoughts "At some point, they reach a stalemate, to the other passengers' relief."
+    thoughts "Until one of them comes charging in my direction, electricity sparking from his eyes with rage."
 
     remy "HEY!"
     remy "Watch where you're going!"
     remy "What the f—"
 
-    "But the guy doesn't even bump into me."
-    "He passes right through me!"
+    thoughts "But the guy doesn't even bump into me."
+    thoughts "He passes right through me!"
 
     remy "What the hell's going on?!"
 
-    "Spinning around, I see the guy continuing to stomp down the aisle, not giving a shit if I exist."
-    "I turn back and lurch forward, stumbling across the carriage."
+    thoughts "Spinning around, I see the guy continuing to stomp down the aisle, not giving a shit if I exist."
+    thoughts "I turn back and lurch forward, stumbling across the carriage."
 
     jump meet_crow_1
 
 
 label ignore_commotion:
-    "Eventually, the noise dies down and a guy comes barrelling down the aisle, his eyes lit up in sparks as he curses under his breath."
-    "A punk with a blue mohawk snorts in response and slumps down onto the seat opposite me."
-    "The white face paint, black circles around their eyes and fake blood on their mouth brings to mind a half-assed zombie."
-    "Still, I take their snicker as an invitation to make a sardonic remark."
+    thoughts "Eventually, the noise dies down and a guy comes barrelling down the aisle, his eyes lit up in sparks as he curses under his breath."
+    thoughts "A punk with a blue mohawk snorts in response and slumps down onto the seat opposite me."
+    thoughts "The white face paint, black circles around their eyes and fake blood on their mouth brings to mind a half-assed zombie."
+    thoughts "Still, I take their snicker as an invitation to make a sardonic remark."
 
     remy "Aww, big boy didn't get his way and threw a temper tantrum."
 
-    "I laugh."
-    "They don't."
-    "In fact, it's as if they aren't listening to me at all."
+    thoughts "I laugh."
+    thoughts "They don't."
+    thoughts "In fact, it's as if they aren't listening to me at all."
 
     remy "Hey, did you hear what I said?"
 
-    "No response."
-    "They just stare blankly in my direction."
-    "I'm about cut my losses and pretend our conversation never happened, when they put their legs up and onto the seat I'm in."
-    "Their limbs sink right into my lap as if I were hollow."
-    "I yelp and spring up, stumbling across the carriage."
+    thoughts "No response."
+    thoughts "They just stare blankly in my direction."
+    thoughts "I'm about cut my losses and pretend our conversation never happened, when they put their legs up and onto the seat I'm in."
+    thoughts "Their limbs sink right into my lap as if I were hollow."
+    thoughts "I yelp and spring up, stumbling across the carriage."
 
     remy "Ohhh... shit, shit, shit!"
 
@@ -87,21 +85,20 @@ label ignore_commotion:
 
 
 label meet_crow_1:
-    "Looking down at my feet and then my hands, I pinch myself."
+    thoughts "Looking down at my feet and then my hands, I pinch myself."
 
     remy "Ow!"
     remy "Okay, that felt real."
     remy "Is this some kinda augmentation I didn't know about?"
     remy "Y'know the kind that's hidden under an upgrade like a virus and it makes you go invisible or somethin'..."
 
-    "I trail off, realizing that no one seems to notice my rambling."
-    "In desperation, I yell and scream in front of people's faces."
-    "But there's no reaction."
-    "I tinker with the touchpad on my palm, trying to find a way to reverse this." 
+    thoughts "I trail off, realizing that no one seems to notice my rambling."
+    thoughts "In desperation, I yell and scream in front of people's faces."
+    thoughts "But there's no reaction."
+    thoughts "I tinker with the touchpad on my palm, trying to find a way to reverse this." 
 
     remy "Come on, come on, GODDAMMIT!!"
 
-    hide remy default
     show crow default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
 
     crow "Hello, you!"
@@ -109,17 +106,17 @@ label meet_crow_1:
     crow "Can you keep that racket down over there?"
     crow "I'm trying to listen to this track!"
 
-    "I freeze on the spot like a deer in headlights."
-    "The person, no, creature, towers over me, like a gargantuan dark cloud."
-    "Dressed like a member of the corvid family with sharp eyes, a long beak and obsidian wings"
-    "A raven?"
-    "Almost as if my thoughts could be read, the creature's head shakes in disappointment."
+    thoughts "I freeze on the spot like a deer in headlights."
+    thoughts "The person, no, creature, towers over me, like a gargantuan dark cloud."
+    thoughts "Dressed like a member of the corvid family with sharp eyes, a long beak and obsidian wings"
+    thoughts "A raven?"
+    thoughts "Almost as if my thoughts could be read, the creature's head shakes in disappointment."
 
     crow "Honestly!"
     crow "The name's Crow, if you must ask."
     crow "Now, what {i}are{/i} you..."
 
-    "Crow circles around me, head jerking awkwardly just like a life-like bird, inspecting me from various angles."
+    thoughts "Crow circles around me, head jerking awkwardly just like a life-like bird, inspecting me from various angles."
 
     crow "Ahh... I see, I see."
     crow "I almost didn't recognize you, there's so many of {i}your kind{/i} around these days."

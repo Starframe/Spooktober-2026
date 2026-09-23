@@ -96,26 +96,48 @@ style frame:
 
 screen say(who, what):
 
-    if who is not None:
+    window: 
+        if who != "Remy (thinking)" and who != "Remy" and who is not None:
 
-        window:
             id "window"
             xalign 1.0
             yalign 0.5
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
-        
-            text what id "what"
-    else:
-        window:
+        else:
+
             id "window"
             xalign 0.05
             yalign 0.9
         
-            text what id "what"
+        if who is not None:
+
+            window:
+            
+                id "namebox"
+                style "namebox"
+                text who id "who"
+
+            text what:
+
+                id "what"
+                xmaximum 700
+                ypos 56
+
+            if len(what) > 49:
+
+                ysize 158
+                background Image("gui/textbox_large.png")
+        else: 
+            text what:
+
+                id "what"
+                xmaximum 700
+                yalign 0.5
+            
+            if len(what) > 96:
+
+                ysize 158
+                background Image("gui/textbox_large.png")
 
 
     ## If there's a side image, display it above the text. Do not display on the

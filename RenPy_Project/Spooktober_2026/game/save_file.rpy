@@ -33,14 +33,11 @@ define transition_bg_color = '#000000'
 # CHARACTER ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------
 
-# Player
-image player:
-    "pc_placeholder.png"
-
-# Remy
+# Remy (Player)
 define remy = Character("Remy")
+define thoughts = Character("Remy (thinking)")
 image remy default:
-    "pc_default"
+    "pc_placeholder"
 
 # Crow
 define crow = Character("Crow")
@@ -103,6 +100,8 @@ default crow_intro_1_menuset = set()
 default crow_intro_2_menuset = set()
 
 default intro_memory_question = 0
+
+image bg train = "images/train.png"
 
 
 # CARRIAGE 1
