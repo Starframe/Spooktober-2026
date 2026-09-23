@@ -53,8 +53,8 @@ define gui.insensitive_color = '#4A4A4A'
 
 ## Colors used for the portions of bars that are not filled in. These are not
 ## used directly, but are used when re-generating bar image files.
-define gui.muted_color = '#510000'
-define gui.hover_muted_color = '#7a0000'
+define gui.muted_color = '#000000'
+define gui.hover_muted_color = '#FF0090'
 
 ## The colors used for dialogue and menu choice text.
 define gui.text_color = '#ffffff'
@@ -73,7 +73,7 @@ define gui.name_text_font = "fonts/SourceCodePro-Bold.ttf"
 define gui.interface_text_font = "fonts/SourceCodePro-Medium.ttf"
 
 ## The size of normal dialogue text.
-define gui.text_size = 33
+define gui.text_size = 24
 
 ## The size of character names.
 define gui.name_text_size = 33
@@ -219,7 +219,7 @@ define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.0
 define gui.choice_button_text_yalign = 0.5
-define gui.choice_button_text_idle_color = '#888888'
+define gui.choice_button_text_idle_color = '#FFFFFF'
 define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#8888887f'
 

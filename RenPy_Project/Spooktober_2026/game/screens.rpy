@@ -112,7 +112,8 @@ screen say(who, what):
     else:
         window:
             id "window"
-            xalign 0.0
+            xalign 0.05
+            yalign 0.9
         
             text what id "what"
 
@@ -214,8 +215,8 @@ screen choice(items):
     style_prefix "choice"
 
     vbox:
-        xalign 0.0
-        yalign 1.0
+        xalign 0.05
+        yalign 0.9
         for i in items:
             textbutton i.caption action i.action
 

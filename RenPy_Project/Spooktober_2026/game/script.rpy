@@ -6,7 +6,7 @@
     # (POTENTIAL PLACEHOLDER) Will finalize more later.
     scene bg train 
             
-
+    show player at left
 
     "Another year has flown by."
     "It's as if I've blinked and found myself back at Halloween again."
@@ -26,14 +26,14 @@
 
     menu intro_action_1:
         "Check out what's the cause.":
-            show remy # (POTENTIAL PLACEHOLDER) Will finalize more later.
+            show remy default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Ahh, what the hell."
             remy "Curiosity never killed the cat, amirite?"
             
             jump check_commotion
             
         "Ignore it.":
-            show remy # (POTENTIAL PLACEHOLDER) Will finalize more later.
+            show remy default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
             remy "Whatever, I know better than to get involved in something that doesn't concern me."
             remy "Gonna keep my head down and mind my own business."
             
@@ -101,7 +101,8 @@ label meet_crow_1:
 
     remy "Come on, come on, GODDAMMIT!!"
 
-    show crow # (POTENTIAL PLACEHOLDER) Will finalize more later.
+    hide remy default
+    show crow default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
 
     crow "Hello, you!"
     crow "Yes, you!"
