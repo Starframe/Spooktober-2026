@@ -591,12 +591,12 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 label carriage_1_end: # This is a space for the player to stop the story (going right to the bad ending, ignoring any built trust scores) here or continue to Carriage #2.
     
     "In the gangway connection, Crow stops and turns to me."
-        
+    
     # show crow default (?)
-        
+    
     crow "I'm afraid that's all you have for that carriage."
     crow "I know leaving an adorable cat can be hard, but there's much more ahead."
-        
+    
     menu carriage_1_end_response:
         "I can keep going.":
             remy "I want to see what's ahead."
