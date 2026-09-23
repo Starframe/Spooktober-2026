@@ -18,7 +18,7 @@
 
     "This late-night train I'm on is heaving with passengers, wearing a variety of costumes that range from spicy to outright terrifying."
     "Most are a little worse for wear and ready to head home."
-    "The train whirrs to life and we take off at light speed."
+    "The train whirs to life and we take off at light speed."
     "Glancing out of the window, I take in the gaudy illuminations of the city, this ugly megalopolis of concrete, smoke and metal."
     "I watch it breathe."
 
