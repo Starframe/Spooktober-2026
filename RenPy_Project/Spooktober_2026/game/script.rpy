@@ -8,7 +8,7 @@
             
     show remy default at left
 
-    "Another year has flown by."
+    thoughts "Another year has flown by."
     thoughts "It's as if I've blinked and found myself back at Halloween again."
     thoughts "The days blend into one and I can't tell the difference between what I did last year to how I celebrated tonight."
     thoughts "I think I got back from a party at the beach..."
