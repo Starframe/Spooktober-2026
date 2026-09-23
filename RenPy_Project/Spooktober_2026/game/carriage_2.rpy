@@ -100,7 +100,7 @@ label go_to_woman:
 
         "Releasing a deep breath, she closes her eyes and falls back to sleep peacefully."
 
-        jump carriage_2_actions
+        jump go_to_carriage_2_interlude
 
     else:
         sleeping_woman "zzzZZZ… Were you out late with those kids again? zZZzzz…"
@@ -117,7 +117,7 @@ label go_to_woman:
         "She doesn't respond."
         "Turning away, she continues sleeping."
 
-        jump carriage_2_actions
+        jump go_to_carriage_2_interlude
 
 
 label go_to_light:
@@ -432,7 +432,7 @@ label go_to_crow_2:
 
     "Crow activates an integrated digital audio workstation and listens intently, ignoring you."
 
-    jump carriage_2_actions
+    jump go_to_carriage_2_interlude
 
 
 label carriage_2_end:
