@@ -72,7 +72,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Zip it, bird-for-brains."
 
     "Crow continues to chuckle, clearly enjoying the show."
-    "Interestingly, the cat doesn't seem to notice Crow. Or mind them."
+    "Interestingly, the cat doesn't seem to notice Crow. Or mind Crow."
     "She's been staring daggers at me the whole time."
 
     # hide crow default (?)
@@ -156,7 +156,7 @@ label look_at_collar_1:
     jump juno_interactions_1
 
 
-label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey
+label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
 
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
