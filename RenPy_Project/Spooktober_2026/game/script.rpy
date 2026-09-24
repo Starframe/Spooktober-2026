@@ -20,8 +20,8 @@
     "This late-night train I'm on is heaving with passengers."
     "They're wearing a variety of costumes that range from spicy to outright terrifying."
     "Most are a little worse for wear and ready to head home."
-    "The train whirs to life and we take off at light speed."
-    "Glancing out of the window, I drink in the gaudy illuminations of the city."
+    "The train whirs to life and we set off at light speed."
+    "Glancing out of the window, I take in the gaudy illuminations of the city."
     "This ugly megalopolis of concrete, smoke and metal."
     "I watch it breathe."
 
