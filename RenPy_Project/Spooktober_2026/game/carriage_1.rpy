@@ -6,7 +6,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
 
-    # show crow default
+    # show crow default at center
+    # with moveinright
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
@@ -46,11 +47,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I ignore Crow's chuckles."
 
     # hide crow default (?)
+    # with moveoutright
 
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
-    # show juno default	(?)
+    # show juno default	at center (?)
 
     cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
@@ -62,10 +64,14 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
+
+    # show crow default (?)
+    # with moveinright
+
     crow "I mean, how would you react if a person suddenly made themselves known?"
 
     # hide juno default (?)
-    # show crow default (?)
+    # with moveoutleft
 
     "Crow chuckles again."
 
@@ -76,7 +82,9 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "She's been staring daggers at me the whole time."
 
     # hide crow default (?)
+    # with moveoutright
     # show juno default (?)
+    # with moveinright
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
