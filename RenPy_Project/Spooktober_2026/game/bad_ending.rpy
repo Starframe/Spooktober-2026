@@ -4,14 +4,17 @@ label bad_ending:
     scene bg train end # (POTENTIAL PLACEHOLDER) Will finalize more later.
 
     "It's Halloween again."
-    "I can tell because of the number of people dressed in spooky outfits, even though I can't remember how I got here."
+    "I can tell, because of the number of people dressed in spooky outfits."
+    "Though I can't remember how I got here."
     "Has another year passed?"
     "Wow, time really flies."
 
-    "Where is this train headed to again?"
-    "For some reason that question slips from my mind, as I walk from carriage to carriage, admiring the costumes, the banter and laughter of the crowd."
-    "I find it hard to retain my thoughts these days."
-    "It feels hollow and porous inside."
+    "Where's this train headed to again?"
+    "For some reason that question slips from my mind."
+    "Instead, I walk from carriage to carriage, admiring the costumes."
+    "I take my time to soak up the banter and laughter of the crowd."
+    "It's hard to retain my thoughts these days."
+    "All of it feels hollow and porous inside."
     "I should probably see a doc about that."
 
     "But first, I'm searching for something."
