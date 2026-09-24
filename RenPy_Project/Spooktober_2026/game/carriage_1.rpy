@@ -1,8 +1,8 @@
 label carriage_1_start: # assume all characters present are set to hidden at load
 
-    $ wait_time = time_until_next_beat(carriage_1)
+    $ wait_time = time_until_next_beat(carriage_0)
     pause wait_time
-    $ transition_to_next_carriage(carriage_1)
+    $ transition_to_next_carriage(carriage_0, carriage_1)
 
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
 
@@ -136,7 +136,7 @@ label let_juno_sniff:
 
 
 label look_at_collar_1:
-    $ find_password == True
+    $ find_password = True
     
     "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
     
@@ -399,7 +399,7 @@ label look_at_collar_2:
     "Juno tilts her head to look at me as I whisper her name."
     
     if juno_trust >= 6:
-        $ remembers_juno == True # used for Carriage #3
+        $ remembers_juno = True # used for Carriage #3
         remy "That's... my cat."
         remy "You're... my cat..!"
     
@@ -609,7 +609,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
 
             $ wait_time = time_until_next_beat(carriage_1)
             pause wait_time
-            $ transition_to_next_carriage(carriage_1)
+            $ transition_to_next_carriage(carriage_1, carriage_2)
 
             #TODO - confirm the bg image
             #scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)

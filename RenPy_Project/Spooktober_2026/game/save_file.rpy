@@ -15,7 +15,7 @@ init python:
 define carriage_0 = Carriage(0, 85, "audio/c0_loop.ogg", "audio/c0_transition.ogg", 0.01, 0.01) #main menu/intro
 define carriage_1 = Carriage(1, 85, "audio/c1_loop.ogg", "audio/c1_transition.ogg", 0.01, 0.01)
 define carriage_2 = Carriage(2, 100, "audio/c2_loop.ogg", "audio/c2_transition.ogg", 0.01, 0.01)
-define carriage_3 = Carriage(3, 125, "audio/c3_loop.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
+define carriage_3 = Carriage(3, 125, "audio/studio_bed_loop.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
 
 
 #-----------------------------------------------------------------------------------------------------------------------------------
@@ -140,22 +140,23 @@ default holds_lucky_object = False
 
 default alana_angry = False
 default alana_shocked = False
-default alana_available_moods = ["shock", "denial"]
-default alana_available_denial_moods = ["bargaining", "crow"]
-default alana_available_denial_moods_b = ["ignore", "ambrose"]
+default alana_stage = 0
+default alana_heard_mix = False
 default ambrose_angry = False
-
 default ambrose_shock_dx_done = False
+default ambrose_drop_done = False
+default couch_reward_done = False
+default reach_through_done = False
 
 #Below ensures scaling musical thresholds based on how we tune the neutral and good endings
-init offset = 1
-init python:
-
-    store.carriage_3_music_trust_threshold_max = store.ending_threshold_good - 1
-    
-    store.carriage_3_music_trust_threshold_med = store.ending_threshold_neutral - 1 
-    
-    store.carriage_3_music_trust_threshold_low = 0
+define carriage_3_music_tiers = [
+    (0, "audio/studio_bed_loop.ogg"),
+    (2, "audio/studio_with_drums.ogg"),
+    # (6, "audio/studio_third_layer.ogg"),
+]
+define carriage_3_full_mix = "audio/studio_full_mix.ogg"
+define carriage_3_switch_beats = 1     # 1 = switch on the next beat, 4 = on the next bar
+define carriage_3_switch_lead = 0.0 
 
 # ENDINGS
 ## TBA

@@ -449,7 +449,7 @@ label carriage_2_end:
             
             $ wait_time = time_until_next_beat(carriage_2)
             pause wait_time
-            $ transition_to_next_carriage(carriage_2)
+            $ transition_to_next_carriage(carriage_2, carriage_3)
 
     
             scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
