@@ -118,9 +118,9 @@ default find_password = False
 image bg carriage_2 = "images/carriage_2.png"
 define sleeping_woman = Character("Sleeping Woman")
 
-define remy_message = Character("Remy [Message]")
-define unknown_message = Character("Unknown [Message]")
-define madge_message = Character("Aunt Madge [Message]")
+define remy_message = Character("Remy (Message)")
+define unknown_message = Character("Unknown (Message)")
+define madge_message = Character("Aunt Madge (Message)")
 
 default carriage_2_menuset = set()
 default carriage_2_actions_taken = 0

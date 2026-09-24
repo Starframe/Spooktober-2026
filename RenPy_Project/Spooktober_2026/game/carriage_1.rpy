@@ -25,7 +25,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
     "The cat focusing at something under the opposite seat."
     "I can't see what it sees. Its tail is impatiently flicking back and forth."
-    "It's cute as shit."
+    "That's cute as shit."
 
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
@@ -72,14 +72,13 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Zip it, bird-for-brains."
 
     "Crow continues to chuckle, clearly enjoying the show."
-    "Interestingly, the cat doesn't seem to notice Crow. Or mind."
+    "Interestingly, the cat doesn't seem to notice Crow. Or mind them."
     "She's been staring daggers at me the whole time."
 
     # hide crow default (?)
     # show juno default (?)
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
-
     remy "I promise I will not hurt you."
     
     menu carriage_1_actions: # Actions for approaching Juno.
@@ -136,6 +135,7 @@ label let_juno_sniff:
 
 
 label look_at_collar_1:
+    $ find_password = True
     $ find_password = True
     
     "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
@@ -283,6 +283,7 @@ label give_juno_toy:
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
+    "...she slows down before laying on her side, exposing her belly."
     
     jump juno_interactions_3
 
@@ -356,6 +357,7 @@ label juno_belly_rubs:
     "She feigns a bite. She's clearly done with the pets."
     
     crow "Not so soft now, is she? Ohohoho..."
+    remy "..."
     
     jump juno_interactions_3
 
@@ -379,7 +381,8 @@ label look_at_collar_2:
 
     # hide juno default (?)
 
-    "'Madge' is facing up. There's a phone number with it. Nothing I can do with that."
+    "'Madge' is facing up. There's a phone number with it."
+    "Nothing I can do with that."
 
     if find_password == False:
         $ find_password = True
@@ -400,10 +403,11 @@ label look_at_collar_2:
     
     if juno_trust >= 6:
         $ remembers_juno = True # used for Carriage #3
-        remy "That's... my cat."
+        "That's... my cat."
+        "I look up to Juno's face."
         remy "You're... my cat..!"
     
-        "Before I know it, tears are streaming down my face."
+        "Before I know it, tears are streaming down."
     
         remy "Juno!"
         juno "Mrrrreooow!" # Remyyyyyy!
@@ -413,6 +417,7 @@ label look_at_collar_2:
         
         "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}."
         "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my tears."
+        remy "Juno! Juno! Juno!"
         "Can't help myself from repeating Juno's name. It feels like everything is coming back."
         
         # show juno default (?)
@@ -564,7 +569,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     # show juno default (?)
 
-    remy "One more for the road."
+    "One more for the road."
 
     "I scratch her head for the last time."
 
@@ -591,12 +596,12 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 label carriage_1_end: # This is a space for the player to stop the story (going right to the bad ending, ignoring any built trust scores) here or continue to Carriage #2.
     
     "In the gangway connection, Crow stops and turns to me."
-        
+    
     # show crow default (?)
-        
+    
     crow "I'm afraid that's all you have for that carriage."
     crow "I know leaving an adorable cat can be hard, but there's much more ahead."
-        
+    
     menu carriage_1_end_response:
         "I can keep going.":
             remy "I want to see what's ahead."

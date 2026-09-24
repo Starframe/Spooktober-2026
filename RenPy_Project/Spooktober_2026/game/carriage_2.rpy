@@ -100,12 +100,12 @@ label go_to_woman:
 
         "Releasing a deep breath, she closes her eyes and falls back to sleep peacefully."
 
-        jump carriage_2_actions
+        jump go_to_carriage_2_interlude
 
     else:
         sleeping_woman "zzzZZZ… Were you out late with those kids again? zZZzzz…"
         sleeping_woman "They're bad news.  Zzzz-ZZzzz…"
-        sleeping_woman "Especially Am… zzZZ…"
+        sleeping_woman "Especially Al… zzZZ…"
         sleeping_woman "That electronic racket… N-n-noise…"
         sleeping_woman "Back in my day…"
         sleeping_woman "ZZZ-Zzzz…"
@@ -117,7 +117,7 @@ label go_to_woman:
         "She doesn't respond."
         "Turning away, she continues sleeping."
 
-        jump carriage_2_actions
+        jump go_to_carriage_2_interlude
 
 
 label go_to_light:
@@ -146,9 +146,9 @@ label go_to_light:
     menu investigate_phone_1:
         "Swipe open the phone.":
             $ phone_pass = renpy.input("Password?", length=5)
-            $ phone_pass = phone_pass.strip()
+            $ phone_pass = phone_pass.strip().lower()
 
-            if phone_pass == "Madge":
+            if phone_pass == "madge":
                 $ madge_trust += 2
 
                 jump open_phone
@@ -227,7 +227,7 @@ label open_phone:
 
 label phone_section_1:
     unknown_message "Call me a crazy old lady all you want, but writing like this… makes me think of writing with you back then."
-    unknown_message "{i}Who're you out with?/{i}"
+    unknown_message "{i}Who're you out with?{/i}"
     unknown_message "{i}What time are you getting back?{/i}"
     unknown_message "{i}Hey, my place ain't a hotel, kid!{/i}"
     unknown_message "All that back and forth, it drove you nuts!"
@@ -432,7 +432,7 @@ label go_to_crow_2:
 
     "Crow activates an integrated digital audio workstation and listens intently, ignoring you."
 
-    jump carriage_2_actions
+    jump go_to_carriage_2_interlude
 
 
 label carriage_2_end:
