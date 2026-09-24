@@ -10,16 +10,19 @@
 
     "Another year has flown by."
     "It's as if I've blinked and found myself back at Halloween again."
-    "The days blend into one and I can't tell the difference between what I did last year to how I celebrated tonight."
+    "The days all blend into one."
+    "I can't tell the difference between what I did last year to how I celebrated tonight."
     "I think I got back from a party at the beach..."
     "Or was it a club?"
-    "Everything is mixed up in my head."
+    "Everything's mixed up in my head."
     "Must be all the alcohol running through my veins."
 
-    "This late-night train I'm on is heaving with passengers, wearing a variety of costumes that range from spicy to outright terrifying."
+    "This late-night train I'm on is heaving with passengers."
+    "They're wearing a variety of costumes that range from spicy to outright terrifying."
     "Most are a little worse for wear and ready to head home."
     "The train whirs to life and we take off at light speed."
-    "Glancing out of the window, I take in the gaudy illuminations of the city, this ugly megalopolis of concrete, smoke and metal."
+    "Glancing out of the window, I drink in the gaudy illuminations of the city."
+    "This ugly megalopolis of concrete, smoke and metal."
     "I watch it breathe."
 
     "All of a sudden, a commotion erupts."
@@ -60,10 +63,11 @@ label check_commotion:
 
 
 label ignore_commotion:
-    "Eventually, the noise dies down and a guy comes barrelling down the aisle, his eyes lit up in sparks as he curses under his breath."
+    "Eventually, the noise dies down and a guy comes barrelling down the aisle."
+    "His eyes are lit up in sparks as he curses under his breath."
     "A punk with a blue mohawk snorts in response and slumps down onto the seat opposite me."
-    "The white face paint, black circles around their eyes and fake blood on their mouth brings to mind a half-assed zombie."
-    "Still, I take their snicker as an invitation to make a sardonic remark."
+    "The ashen face and fake blood on their mouth brings to mind some half-assed zombie."
+    "I take their snicker as an invitation to make a sardonic remark."
 
     remy "Aww, big boy didn't get his way and threw a temper tantrum."
 
@@ -75,8 +79,9 @@ label ignore_commotion:
 
     "No response."
     "They just stare blankly in my direction."
-    "I'm about cut my losses and pretend our conversation never happened, when they put their legs up and onto the seat I'm in."
-    "Their limbs sink right into my lap as if I were hollow."
+    "I'm about cut my losses and pretend our conversation never happened."
+    "Until they put their legs up onto the seat I'm in."
+    "Their limbs sink right through my lap as if it were empty."
     "I yelp and spring up, stumbling across the carriage."
 
     remy "Ohhh... shit, shit, shit!"
@@ -90,7 +95,8 @@ label meet_crow_1:
     remy "Ow!"
     remy "Okay, that felt real."
     remy "Is this some kinda augmentation I didn't know about?"
-    remy "Y'know the kind that's hidden under an upgrade like a virus and it makes you go invisible or somethin'..."
+    remy "Y'know the kind that's hidden under an upgrade like a virus."
+    remy "And it makes you go invisible or somethin'..."
 
     "I trail off, realizing that no one seems to notice my rambling."
     "In desperation, I yell and scream in front of people's faces."
@@ -107,8 +113,8 @@ label meet_crow_1:
     crow "I'm trying to listen to this track!"
 
     "I freeze on the spot like a deer in headlights."
-    "The person, no, creature, towers over me, like a gargantuan dark cloud."
-    "Dressed like a member of the corvid family with sharp eyes, a long beak and obsidian wings"
+    "The person, {i}no{/i}, creature, towers over me, like a gargantuan dark cloud."
+    "Dressed like a member of the corvid family with sharp eyes, a long beak and obsidian wings."
     "A raven?"
     "Almost as if my thoughts could be read, the creature's head shakes in disappointment."
 
@@ -116,7 +122,7 @@ label meet_crow_1:
     crow "The name's Crow, if you must ask."
     crow "Now, what {i}are{/i} you..."
 
-    "Crow circles around me, head jerking awkwardly just like a life-like bird, inspecting me from various angles."
+    "Crow circles around me, head jerking awkwardly like a bird, inspecting me from various angles."
 
     crow "Ahh... I see, I see."
     crow "I almost didn't recognize you, there's so many of {i}your kind{/i} around these days."
@@ -191,7 +197,8 @@ label meet_crow_1:
 
 
 label meet_crow_2:
-    "Crow motions to me to follow, and after some hesitation, I walk over to the gangway, where fewer people are gathered."
+    "Crow motions to me to follow."
+    "After some hesitation, I walk over to the gangway, where fewer people are gathered."
     "I have so many questions, but Crow seems to enjoy speaking in riddles a little too much."
 
     menu intro_response_2:
@@ -204,12 +211,14 @@ label meet_crow_2:
             crow "Humor me, but does anything about this train strike you as odd?"
             
             "I give my surroundings a once-over."
-            "There's nothing in particular that catches my eye, but it's more about the way the space makes me feel that bothers me."
+            "There's nothing in particular that catches my eye."
+            "It's more about the way the space makes me feel that bothers me."
             
-            remy "I dunno how to describe it, but it's just... something's not right."
-            remy "Being here is like being wrapped in a cocoon, like I'm trying to wake up but—"
+            remy "I dunno how to describe it, but..."
+            remy "Something's not right."
+            remy "It's as if I'm wrapped in a cocoon, trying to wake up—"
             remy "Hey, does this train ever stop?"
-            remy "It feels like we've been here a while."
+            remy "Feels like we've been here a while."
             
             "Crow clucks and nods approvingly."
             
@@ -232,7 +241,7 @@ label meet_crow_2:
             
         "The gangway?":
             remy "Why did you bring me here?"
-            remy "You're not gonna try anything funny are ya?"
+            remy "You're not gonna try anything funny, are ya?"
             
             crow "I beg your pardon, what do you take me for?"
             crow "The nerve to suggest such a thing!"
@@ -246,8 +255,9 @@ label meet_crow_2:
             
             "Crow chuckles wistfully."
             
-            crow "Oh yes, I was, once."
-            crow "Nowadays I'm more of a mentor, so to speak."
+            crow "Oh yes."
+            crow "I {i}was{/i}, once."
+            crow "Nowadays, I'm more of a mentor, so to speak."
             crow "Why, do you have demo for me to critique?"
             
             remy "I don't make..."
@@ -275,7 +285,8 @@ label intro_end:
 
         "Yes.":
             remy "Yeah, okay."
-            remy "This has been one helluva a night already, so what's the worst that could happen?"
+            remy "It's already been one helluva night."
+            remy "So what's the worst that could happen?"
             remy "Lead the way, Crow."
             
             "A roguish grin forms across Crow's face."
@@ -287,25 +298,28 @@ label intro_end:
             jump carriage_1_start
         
         "No.":
-            remy "Hell no, I ain't following some strange bird to wherever."
-            remy "Enjoy your solo party, Crow, I'm out."
+            remy "Hell no!"
+            remy "I ain't following some strange bird to wherever."
+            remy "Enjoy your solo party, Crow."
+            remy "I'm out."
             
             crow "As you wish."
             
-            "Crow eyes me with an unreadable expression before taking a bow and disappearing through the gangway door."
+            "Crow eyes me with an unreadable expression."
+            "Taking a bow, Crow disappears through the gangway door."
         
             jump bad_ending
         
         "Maybe.":
-            remy "I'm not sure about this to be honest."
+            remy "I'm not sure about this."
             remy "Do I really have to?"
             
-            crow "No one's forcing you to do anything, Remy, it's your choice."
+            crow "No one's forcing you to do anything, Remy."
+            crow "It's your choice."
             crow "You can always leave if you wish."
             
             remy "Fine, I guess."
             
             "In silence, we go through the gangway door."
-
 
             jump carriage_1_start
