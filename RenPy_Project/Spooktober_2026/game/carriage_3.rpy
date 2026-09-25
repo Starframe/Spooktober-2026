@@ -172,9 +172,8 @@ label go_to_couch:
     if remembers_ambrose and remembers_alana:
         "The warmth of the couch reminds me of late nights spent scribbling lyrics"
         "And testing chord progressions."
-        "Ambrose would be crashed out on the armrest"
-        "Snoring over a laptop, while Alana paced back and forth near the window"
-        "Either working out our next gig or designing the latest video content for the show."
+        "Ambrose would be crashed out on the armrest, snoring over a laptop, while Alana paced back and forth near the window."
+        "Working out our next gig or designing the latest video content for the show."
         "This couch wasn't just furniture." 
         "It was the designated crash pad for our production family."
 
@@ -186,26 +185,19 @@ label go_to_couch:
             $ check_studio_music() 
 
     elif remembers_alana:
-        "The texture of the couch brings back a vivid memory of Alana" 
-        "sitting cross-legged right where I'm sitting."
-        "She had a sucker in her mouth and she was lost in her cybernetic vision" 
-        "plotting and planning the next virtual integration of the show."
+        "The texture of the couch brings back a vivid memory of Alana, sitting cross-legged right where I'm sitting."
+        "She had a sucker in her mouth and she was lost in her cybernetic vision, plotting and planning the next virtual integration of the show."
         
-        "I remember her smile clearly" 
-        "seeing her work invisible shapes and structures into animatics and visual effects."
-        "Her sketches loose-leaf on the table were merely"
-        "decoration to the artwork that was evolving in her mind."
+        "I remember her smile clearly, seeing her work invisible shapes and structures into animatics and visual effects."
+        "Her sketches loose-leaf on the table were merely decoration to the artwork that was evolving in her mind."
         "Alana. Our virtuous designer, manager, and... my love."
 
-        "The memory of nights spent cuddled up on the couch"
-        "Notes of bubblegum and vanilla radiating off her sweater and hair" 
-        "completely overwhelms my senses."
-        "A deep ache radiates from my heart"
-        "and my glitching form pauses" 
-        "shimmering between pink and blue."
-        "Alana." 
-        "The fearless, smart, and creative girl who stole my heart"
-        "while simultaneously nicking my wallet at that fateful club three years ago."
+        "The memory of nights spent cuddled up on the couch..."
+        "Notes of bubblegum and vanilla radiating off her sweater and hair completely overwhelms my senses."
+        "A deep ache radiates from my heart and my glitching form pauses..." 
+        "~~shimmering of pink and blue~~"
+        "...Alana..." 
+        "The fearless, smart, and creative girl who stole my heart, while simultaneously nicking my wallet at that fateful club three years ago."
         
         crow "Hmm hm! You two had a good thing going. She will never be the same after you left, kiddo."
 
@@ -215,15 +207,11 @@ label go_to_couch:
             $ check_studio_music() 
 
     elif remembers_ambrose:
-        "A specific image flashes behind my eyes," 
-        "Glitching sporadically, but clear enough to feel alive." 
-        "Ambrose sitting right here" 
-        "Aggressively pounding on a beat pad and handing me a pair of headphones."
+        "A specific image flashes behind my eyes, glitching sporadically, but clear enough to feel alive." 
+        "Ambrose sitting right here aggressively pounding on a beat pad and handing me a pair of headphones."
 
-        "I can almost hear his voice telling me he's pretty sure this beat is the one" 
-        "but maybe needs some space in the 4-5k range."
-        "The memory of the guy at the desk feels completely real now" 
-        "even if the woman by the window remains a shadow."
+        "I can almost hear his voice telling me he's pretty sure this beat is the one, but maybe needs some space in the 4-5k range."
+        "The memory of the guy at the desk feels completely real now even if the woman by the window remains a shadow."
 
         if not couch_reward_done:
             $ couch_reward_done = True
@@ -231,8 +219,7 @@ label go_to_couch:
             $ check_studio_music() 
     else:
         "A heavy weight presses down on my chest as I sit in silence."
-        "I get the distinct feeling that I spent countless hours in a space just like this" 
-        "surrounded by people who cared about me."
+        "I get the distinct feeling that I spent countless hours in a space just like this, surrounded by people who cared about me."
         "But their faces and names are trapped behind a wall of thick static."
 
         remy "Why does a piece of junk couch make me feel so incredibly lonely?"
@@ -246,11 +233,8 @@ label go_to_couch:
 label go_to_ambrose:
 
     if not visited_keyboard:
-        "Unintelligible grumbling comes from the desk"
-        "Something about a snare and a mix being too muddy."
-        "I try to lean over his shoulder"
-        "But he looks right through my transparent shape" 
-        "Completely focused on his monitor."
+        "Unintelligible grumbling comes from the desk, something about a snare and a mix being too muddy."
+        "I try to lean over his shoulder, but he looks right through my transparent shape, completely focused on his monitor."
 
         crow "Don't think you are going to get through to him that way, kiddo."
         crow "Find a way to tune into this carriage first."
@@ -272,16 +256,12 @@ label go_to_ambrose:
         jump proceed_to_ambrose_mixing
 
     if holds_lucky_object and not ambrose_drop_done:
-        "A rather weighty thud surprises Ambrose as I drop the Nonctothrom" 
-        "Right on top of a day-old pizza slice sitting on his desk."
+        "A rather weighty thud surprises Ambrose as I drop the Nonctothrom, right on top of a day-old pizza slice sitting on his desk."
 
         ambrose "What the actual?!"
 
-        "I stifle a laugh as Ambrose nearly falls out of his chair in shock," 
-        "Knocking a slider to max on the mixing console."
-        "An ear-splitting shriek hums as a feedback loop" 
-        "Causes Ambrose to swing wildly at the faders" 
-        "in an attempt to quell the noise."
+        "I stifle a laugh as Ambrose nearly falls out of his chair in shock, knocking a slider to max on the mixing console."
+        "An ear-splitting shriek hums as a feedback loop causes Ambrose to swing wildly at the faders in an attempt to quell the noise."
 
         alana "Ugh, get it together, 'BRO'..."
 
@@ -290,23 +270,18 @@ label go_to_ambrose:
 
         ambrose "Where the heck did this come from?"
 
-        "As he turns the Nonctothrom over in his hand" 
-        "he holds it up, staring briefly at it only to focus slowly on the glitching spectral form behind it."
+        "As he turns the Nonctothrom over in his hand he holds it up, staring briefly at it only to focus slowly on the glitching spectral form behind it."
 
         ambrose "I can't believe it, I must have my tuning off."
         ambrose "Alana, did you make any changes to our shared tune drive recently?"
 
-        "Ambrose seems to fidget with his hand and tries to calibrate his synapses"
-        "waving sporadically and adjusting invisible knobs."
+        "Ambrose seems to fidget with his hand and tries to calibrate his synapses waving sporadically and adjusting invisible knobs."
 
         ambrose "No, no... Remy? No way, that can't be you."
         ambrose "It must be a hiccup in the rendering synapse, crossed with a damaged memory matrix."
 
-        "He slumps back into his chair" 
-        "A deep sadness etched across his face as he tries to work out the bugged code."
-        "He palms the toy in his hand" 
-        "rolling it between his fingers while he furrows his eyebrows"
-        "intent on adjusting the tuning."
+        "He slumps back into his chair, a deep sadness etched across his face as he tries to work out the bugged code."
+        "He palms the toy in his hand, rolling it between his fingers while he furrows his eyebrows, intent on adjusting the tuning."
 
         ambrose "Hmm, what the heck... it's all set correctly."
 
@@ -322,8 +297,7 @@ label go_to_ambrose:
 label ambrose_after_rant:
         ambrose "What the heck, Alana?! You trying to fry the whole deck?!"
 
-        "Ambrose rubs his eyes as he swivels around and stands from his chair." 
-        "Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
+        "Ambrose rubs his eyes as he swivels around and stands from his chair. Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
 
         ambrose "Hey man, let her be. You know how she gets. She just needs more time." 
         ambrose "She is right, though. You really left us in a bad spot."
@@ -333,8 +307,7 @@ label ambrose_after_rant:
 
         ambrose "Well, I guess it's not like you died on purpose. But still, this sucks."
 
-        "Ambrose settles back into his chair"
-        "Shoulders heavy with grief, and he begins fiddling with the computer."
+        "Ambrose settles back into his chair, shoulders heavy with grief, and he begins fiddling with the computer."
 
         $ alana_angry = False
         jump carriage_3_actions
@@ -360,8 +333,7 @@ label proceed_to_ambrose_mixing:
         $ ambrose_angry = False
         $ twins_trust += 1
         $ check_studio_music() 
-        "Ambrose yanks his headphones off"
-        "Throwing them onto the desk."
+        "Ambrose yanks his headphones off, throwing them in anger onto the desk."
         "The plastic cracks against the wood."
 
         ambrose "O.M.G. the high end is completely washed out, Remy!" 
@@ -378,15 +350,13 @@ label proceed_to_ambrose_mixing:
 
         jump carriage_3_actions
 
-    "Ambrose doesn't look at me."
-    "He just keeps staring at the monitor"
-    "Looping a 4-bar snare sequence until it loses all meaning."
+    "Ambrose doesn't look at me..."
+    "He just keeps staring at the monitor, looping a 4-bar snare pattern until it loses all meaning."
 
     ambrose "It's too muddy. It's all too muddy now..." 
     ambrose "The low end is swallowing the track whole, Remy."
 
-    "Ambrose glances at me, then back at the screen."
-    "He can see me. He just can't see a way out of this mix."
+    "Ambrose glances at me, then back at the screen. He can see me. He just can't see a way out of this mix."
     
     menu:
         "Reach through the console and let your ghostly fingers rest on the digital faders.":
@@ -394,14 +364,10 @@ label proceed_to_ambrose_mixing:
             $ check_studio_music() 
             $ reach_through_done = True
             
-            "I extend my hand, watching my fingers phase clean through the physical deck"
-            "And drop straight into the digital audio workstation software."
+            "I extend my hand, watching my fingers phase clean through the physical deck and drop straight into the digital audio workstation software."
             "A strange, icy chill sweeps through the mixing desk as my presence grips the ungrouped drum tracks."
-            "Instinct takes over." 
-            "My hands slide upward, separating frequencies and pulling down the clipping master volume."
-            "The suffocating mud disappears instantly." 
-            "A crisp, driving, thunderous rhythm erupts from the studio subwoofers"
-            "shaking the floorboards."
+            "Instinct takes over and my hands slide upward, separating frequencies and pulling down the clipping master volume."
+            "The suffocating mud disappears instantly. A crisp, driving, thunderous rhythm erupts from the studio subwoofers shaking the floorboards."
 
             ambrose "What the actual...?!" 
             ambrose "The drum bus just grouped itself?" 
@@ -418,16 +384,12 @@ label proceed_to_ambrose_mixing:
 label go_to_alana:
 
     if not visited_keyboard:
-        "I approach the girl at the window, but she doesn't even blink."
-        "Her eyes are fixed entirely on the rain outside." 
-        "Her cybernetic implants gently pulsing a dull, rhythmic blue."
+        "I approach the girl at the window, but she doesn't even blink. Her eyes are fixed entirely on the rain outside. Her cybernetic implants gently pulsing a dull, rhythmic blue."
         "I reach my hand out toward her shoulder, but it passes right through her jacket like cold mist."
         
         remy "Alana... can you hear me?"
         
-        "She shivers slightly"
-        "Rubbing her arms as if a sudden draft swept through the studio"
-        "she remains completely oblivious to my presence."
+        "She shivers slightly rubbing her arms as if a sudden draft swept through the studio she remains completely oblivious to my presence."
         
         crow "Save your breath, kiddo." 
         crow "You're just background radiation to her right now." 
@@ -436,10 +398,7 @@ label go_to_alana:
         jump carriage_3_actions
 
     if alana_angry:
-        "Alana glares directly at me"
-        "Her ocular implants flashing a sharp, volatile crimson."
-        "The thin journals sitting near her shimmer violently" 
-        "Twisting like jagged shapes oriented directly at me."
+        "Alana glares directly at me, her ocular implants flashing a sharp, volatile crimson. The thin techno journals sitting near her shimmer violently twisting like jagged shapes oriented directly at me."
 
         alana "You absolute piece of trash, how dare you come back?" 
         alana "Glitching and dragging us all right back into the pain of losing you!"
@@ -451,26 +410,28 @@ label go_to_alana:
         
         "..."
 
-        "The techno journals strewn around her light up in reds and oranges" 
-        "Reflecting Alana's rising temper."
+        "The journals strewn around her light up in reds and oranges reflecting Alana's rising temper."
         "They practically rattle with the energy in the room." 
         "I can see the raw anger welling up inside her."
+
+        "..."
+
         "Suddenly, her shoulders slump." 
-        "The journal lights fade out completely," 
-        "and she collapses against the window sill" 
-        "mindlessly toying with an empty can."
+        "The journal lights fade out completely, and she collapses against the window sill mindlessly toying with an empty can. A tear slides painfully down her crystalline face."
         
         alana "I..I miss you, Remy."
 
-        "Tears streak down her pale face," 
-        "carrying smudged makeup and memories of late nights setting up shows,"
-        "of walks in nearby parks waiting for a set."
+        "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories"
+        "Late nights setting up shows,"
+        "Walks in nearby parks waiting for a set."
         "..."
-        "Sitting in green rooms, laughing at Ambrose together or sharing a quick kiss before walking out to the decks."
-        "Longing shatters my heart. My glitches become grayscale and erratic as warmth, anger,"
-        "and fear all smash together in a digital ocean swirling around me."
+        "Sitting in green rooms and laughing at Ambrose together or sharing a quick kiss before walking out to the decks."
+
+        "Longing shatters my heart. My glitches become grayscale and erratic as warmth, anger, and fear all smash together in a digital ocean swirling around me."
         "I reach out to comfort her, to hold her close and tell her everything will be okay."
-        "She turns away and stares back out the window..."
+        "She turns away and stares back out the window. As my hand passes through her shoulder."
+        "..."
+        "She didn't even shiver."
         "..."
 
         $ twins_trust += 1
@@ -501,8 +462,7 @@ label alana_shock:
 
     "Alana steps back, her eyes wide as she looks at my glitching hand." 
     "I can sense a pool of emotions bubbling up within her." 
-    "Her hands shake so hard a journal flies from her fingers" 
-    "smashing against the wall near Ambrose."
+    "Her hands shake so hard a journal flies from her fingers smashing against the wall near Ambrose."
 
     jump go_to_ambrose
 
@@ -514,8 +474,7 @@ label alana_denial:
     alana "It's a glitch. My implants are just ghosting."
     alana "You aren't real, Remy. You're just... a projection."
 
-    "I can see the processes executing in her chipped eye set." 
-    "Little ants of light flicker up and down her arm and fingers."
+    "I can see the processes executing in her chipped eye set. Little ants of light flicker up and down her arm and fingers."
 
     alana "If you're really here, prove it." 
     alana "The lead synth melody for the bridge—the one we argued about for three hours."
@@ -527,16 +486,13 @@ label alana_denial:
             $ check_studio_music() 
             
             "I wave my glitching hand over her blinking techno journal stack." 
-            "Streams of code emanate from my fingertips directly into the hardware" 
-            "Moving the physical keys and faders on the synth."
-            "A brilliant, soaring synth melody erupts from the studio monitors,"
-            "perfectly harmonizing with the background bassline."
+            "Streams of code emanate from my fingertips directly into the hardware moving the physical keys and faders on the synth."
+            "A brilliant, soaring synth melody erupts from the studio monitors, perfectly harmonizing with the background bassline."
             
-            alana "The F-minor progression... with the delayed decay." 
+            alana "The E-minor progression... with the delayed decay." 
             alana "Oh god, it really is you."
 
-            "She covers her mouth"
-            "tears instantly spilling over her fingers as the melody fills the space between us."
+            "She covers her mouth, tears instantly spilling over her fingers as the melody fills the space between us."
             
             jump carriage_3_actions
 
@@ -556,10 +512,9 @@ label alana_acceptance:
     $ check_studio_music()
 
     "The thunderous rhythm of the corrected mix still vibrates violently through the floorboards."
-    "Alana stares at the studio monitors"
-    "Then turns her focus slowly toward me, her arms crossed tight."
+    "Alana stares at the studio monitors, then turns her focus slowly toward me, her arms crossed tight."
 
-    alana "That track... you always said the low end needed space." 
+    alana "That track... you always said the low end needed presence." 
     alana "I hear you, Remy. I hear you in the music."
 
     jump carriage_3_actions
@@ -573,20 +528,17 @@ label alana_filler:
         alana "Where did I leave my drink?" 
         alana "This rain is sapping any energy I had left in me."
 
-        "She stands and searches through a pile of notes and leftover chip bags," 
-        "not noticing my presence in the least bit."
+        "She stands and searches through a pile of notes and leftover chip bags, not noticing my presence in the least bit."
 
     elif alana_filler_pick == "ambrose":
         crow "I don't think you will get any more from her, Remy."
 
         ambrose "Ugh, this low end will just not sit right."
 
-        "Neither individual puts much stock into my presence" 
-        "They each fall back into their own worlds."
+        "Neither individual puts much stock into my presence, they each fall back into their own worlds."
 
     else:
-        "Alana remains transfixed by the window," 
-        "her cybernetic implants pulsing a soft cerulean blue." 
+        "Alana remains transfixed by the window, her cybernetic implants pulsing a soft cerulean blue." 
         "She has nothing left to say to the static."
 
     jump carriage_3_actions
