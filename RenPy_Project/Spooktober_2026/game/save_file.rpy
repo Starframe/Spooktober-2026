@@ -134,7 +134,7 @@ default crow_intro_2_menuset = set()
 
 default intro_memory_question = 0
 
-image bg train = "images/train.png"
+image bg train_start = "images/train.png"
 
 
 # CARRIAGE 1

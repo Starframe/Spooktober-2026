@@ -1,5 +1,12 @@
 label neutral_ending:
-    scene bg train end # (POTENTIAL PLACEHOLDER) Will finalize more later.
+
+    # Placeholder for audio transition
+
+    scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    # If there's no time to do a different train background for the ending, we can use bg train_start.
+
+    show remy default at center
+    with slow_dissolve
 
     "The train has finally come to a stop."
     "I guess I should get off here if I want to move on."
@@ -24,5 +31,13 @@ label neutral_ending:
     "Spend more time with those I have loved."
     "Even with the barriers that separate us."
     "It can't be too bad, can it?"
+
+    hide remy default
+    with slow_dissolve
+
+    scene black
+    with fade
+
+    "The end."
 
     return

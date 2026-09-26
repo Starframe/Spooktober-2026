@@ -1,27 +1,71 @@
 label good_ending:
-    scene bg train end # (POTENTIAL PLACEHOLDER) Will finalize more later.
+
+    # Placeholder for audio transition
+
+    scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    # If there's no time to do a different train background for the ending, we can use bg train_start.
+
+    show remy default at center
+    with slow_dissolve
 
     "The train slowly comes to a halt."
     "Looks like I made it to my next stop after all."
     "I stretch my arms out and yawn."
     "It's been a long journey, but am I ready to leave it all behind?"
 
+    hide remy default
+    with slow_dissolve
+    pause(0.5)
+
+    show juno toy # Placeholder name
+    with slow_dissolve
+
     "From afar, I see Juno, resting happily with the spring in her mouth."
     "She peers in my direction and lets out a soft meow as the toy drops to the ground."
+
+    hide juno toy # Placeholder name
+    with slow_dissolve
+    pause(0.5)
+
+    show madge default
+    with slow_dissolve
+
     "Aunt Madge on the other hand is still fast asleep, though she appears more at ease now."
     "The phone is nowhere in sight."
     "Maybe she'll be better off without it."
+
+    hide madge default
+    with slow_dissolve
+    pause(0.5)
+
+    show alana default at center
+    show ambrose default at right
+    with slow_dissolve
+
     "Closest to me are Alana and Ambrose, hunched over the desk, giggling excitedly to each other."
     "They share a pair of headphones and an inside secret only they know."
+
+    hide alana default
+    hide ambrose default
+    with slow_dissolve
+    pause(0.5)
+
+    show remy default at left
+    with slow_dissolve
+
     "I still can't believe it."
     "Soon, the track I'd kept under wraps for years will get out there."
     "We created something good, something worthwhile..."
     "In my brief moment of existence in this long flow of time."
 
+    show crow default at right
+    with slow_dissolve
+
     "My gaze lingers on all of them for another beat, before Crow whistles a low tune."
     "I recognize it."
     "It calls to me like Pied Piper and I know this is the end."
     "This is what I've been waiting for."
+
     "Goodbye Juno."
     "Goodbye Aunt Madge."
     "Goodbye Alana."
@@ -29,7 +73,23 @@ label good_ending:
     "It isn't forever."
 
     "I dip my head slightly and give Crow a two-finger salute, which Crow returns with a heartfelt smile."
+
+    hide crow default
+    with slow_dissolve
+
     "Climbing down the steps of the train, I wade into the dense night..."
+
+    show remy default at right
+    with slow_move_2
+
     "Letting the darkness engulf me and take me home."
+
+    hide remy default
+    with slow_dissolve
+
+    scene black
+    with fade
+
+    "The end."
 
     return
