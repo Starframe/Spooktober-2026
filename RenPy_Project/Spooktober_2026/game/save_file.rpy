@@ -66,13 +66,19 @@ image madge default:
 
 # Ambrose
 define ambrose = Character("Ambrose")
+
 image ambrose default:
     "ambrose_default.png"
+
+image ambrose costume:
+    "ambrose_costume.png"
 
 # Alana
 define alana = Character("Alana")
 image alana default:
-    "pc_default"
+    "alana_default.png"
+image alana costume:
+    "alana_costume.png"
 
 # Define where character sprites show up on screen. left is only used by player
 transform right:
