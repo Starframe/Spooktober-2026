@@ -26,6 +26,8 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    hover_sound audio.hover_sound
+    activate_sound audio.activate_sound
         
 
 style button_text is gui_text:
@@ -64,6 +66,8 @@ style slider:
     ysize gui.slider_size
     base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
     thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    hover_sound audio.hover_sound
+    activate_sound audio.activate_sound
 
 style vslider:
     xsize gui.slider_size
@@ -331,6 +335,8 @@ style quick_menu:
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    hover_sound audio.hover_sound
+    activate_sound audio.activate_sound
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
@@ -358,7 +364,8 @@ screen navigation():
         if main_menu:
 
             textbutton _("Start"):
-                action Start()          
+                action Start() 
+                activate_sound audio.game_start_sound
 
         else:
 
@@ -396,6 +403,7 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")

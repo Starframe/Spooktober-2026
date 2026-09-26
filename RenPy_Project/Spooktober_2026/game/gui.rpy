@@ -152,6 +152,9 @@ define gui.dialogue_text_xalign = 0.0
 ##
 ## These variables, along with the image files in gui/button, control aspects of
 ## how buttons are displayed.
+define audio.hover_sound = "audio/ui_hover.ogg"
+define audio.activate_sound = "audio/ui_select_generic.ogg"
+define audio.game_start_sound = "audio/ui_select_start.ogg"
 
 ## The width and height of a button, in pixels. If None, Ren'Py computes a size.
 define gui.button_width = 507
