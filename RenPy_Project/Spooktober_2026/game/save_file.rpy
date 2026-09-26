@@ -28,6 +28,8 @@ define transition_hold_time = 5
 define transition_fade_out_time = 1
 define transition_bg_color = '#000000'
 
+image splash spooktober:
+    "splash_spooktober.png"
 
 #-----------------------------------------------------------------------------------------------------------------------------------
 # CHARACTER ZONE
