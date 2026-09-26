@@ -1,7 +1,14 @@
 # Bad Ending can trigger early from Intro, Carriage 1 & 2 if Remy quits. Otherwise the calculation of points will trigger it at the end of Carriage 3.
 
 label bad_ending:
-    scene bg train end # (POTENTIAL PLACEHOLDER) Will finalize more later.
+
+    # Placeholder for audio transition
+
+    scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    # If there's no time to do a different train background for the ending, we can use bg train_start.
+
+    show remy default at center
+    with slow_dissolve
 
     "It's Halloween again."
     "I can tell, because of the number of people dressed in spooky outfits."
@@ -28,5 +35,13 @@ label bad_ending:
     "All unfamiliar to me."
     "How long have I been waiting here?"
     "Maybe someday I'll get off this train."
+
+    hide remy default
+    with slow_dissolve
+
+    scene black
+    with fade
+
+    "The end."
 
     return
