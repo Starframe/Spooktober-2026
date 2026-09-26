@@ -1,4 +1,11 @@
 label carriage_3_start:
+
+    $ wait_time = time_until_next_beat(carriage_2)
+    pause wait_time
+    $ transition_to_next_carriage(carriage_2, carriage_3)
+
+    scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+
     "The door groans in protest as it slides shut behind me."
 
     crow "Now there is no hope of that door ever getting fixed.."

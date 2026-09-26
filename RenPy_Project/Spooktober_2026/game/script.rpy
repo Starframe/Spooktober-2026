@@ -23,10 +23,11 @@ label start:
     # Play tutorial music
     $ renpy.music.play(carriage_0.music_loop, channel='music', fadein=0.05)
     
-    # (POTENTIAL PLACEHOLDER) Will finalize more later.
-    scene bg train 
+    scene bg train_start # Placeholder name
+    with fade
             
-    show remy default at left
+    show remy default at center
+    with slow_dissolve
 
     "Another year has flown by."
     "It's as if I've blinked and found myself back at Halloween again."
@@ -46,6 +47,9 @@ label start:
     "I watch it breathe."
 
     "All of a sudden, a commotion erupts."
+
+    show remy default at left
+    with move
 
     menu intro_action_1:
         "Check out what's the cause.":
@@ -67,14 +71,14 @@ label check_commotion:
     "At some point, they reach a stalemate, to the other passengers' relief."
     "Until one of them comes charging in my direction, electricity sparking from his eyes with rage."
 
-    remy "HEY!"
-    remy "Watch where you're going!"
-    remy "What the f—"
+    remy "{b}{size=+5}HEY!{/size}{/b}"
+    remy "{size=+5}Watch where you're going!{/size}"
+    remy "{size=+2}What the f—{/size}" with hpunch # screen shake
 
     "But the guy doesn't even bump into me."
     "He passes right through me!"
 
-    remy "What the hell's going on?!"
+    remy "{size=+5}What the hell's going on?!{/size}"
 
     "Spinning around, I see the guy continuing to stomp down the aisle, not giving a shit if I exist."
     "I turn back and lurch forward, stumbling across the carriage."
@@ -97,14 +101,14 @@ label ignore_commotion:
 
     remy "Hey, did you hear what I said?"
 
-    "No response."
+    "{i}No response.{/i}"
     "They just stare blankly in my direction."
     "I'm about cut my losses and pretend our conversation never happened."
     "Until they put their legs up onto the seat I'm in."
     "Their limbs sink right through my lap as if it were empty."
-    "I yelp and spring up, stumbling across the carriage."
+    "I yelp and spring up, stumbling across the carriage." with vpunch # screen shake
 
-    remy "Ohhh... shit, shit, shit!"
+    remy "Ohhh... shit, {size=+2}shit{/size}, {b}{size=+5}shit{/size}{/b}!"
 
     jump meet_crow_1
 
@@ -112,7 +116,7 @@ label ignore_commotion:
 label meet_crow_1:
     "Looking down at my feet and then my hands, I pinch myself."
 
-    remy "Ow!"
+    remy "{b}{size=+5}Ow!{/size}{/b}"
     remy "Okay, that felt real."
     remy "Is this some kinda augmentation I didn't know about?"
     remy "Y'know the kind that's hidden under an upgrade like a virus."
@@ -123,12 +127,13 @@ label meet_crow_1:
     "But there's no reaction."
     "I tinker with the touchpad on my palm, trying to find a way to reverse this." 
 
-    remy "Come on, come on, GODDAMMIT!!"
+    remy "Come on, {size=+2}come on{/size}, {b}{size=+5}GODDAMMIT!!{/size}{/b}"
 
-    show crow default at right # (POTENTIAL PLACEHOLDER) Will finalize more later.
+    show crow default at right
+    with moveinright
 
-    crow "Hello, you!"
-    crow "Yes, you!"
+    crow "{size=+5}Hello, you!{/size}"
+    crow "{size=+2}Yes, you!{/size}"
     crow "Can you keep that racket down over there?"
     crow "I'm trying to listen to this track!"
 
@@ -142,9 +147,18 @@ label meet_crow_1:
     crow "The name's Crow, if you must ask."
     crow "Now, what {i}are{/i} you..."
 
+    # Crow inspects Remy
+    show crow default at center
+    with slow_move_1
+    pause(1.0)
+
     "Crow circles around me, head jerking awkwardly like a bird, inspecting me from various angles."
 
-    crow "Ahh... I see, I see."
+    show crow default at right
+    with slow_move_1
+
+    crow "Ahh..."
+    crow "I see, I see."
     crow "I almost didn't recognize you, there's so many of {i}your kind{/i} around these days."
 
     menu intro_response_1:
@@ -157,12 +171,14 @@ label meet_crow_1:
             remy "What are you on about?"
             remy "I've never seen you in my entire life!"
                 
-            crow "Hmm... that does not bode well."
+            crow "Hmm..."
+            crow "That does not bode well."
             crow "Anyway, it's best to look forward, don't you think?"
             crow "Let's just say these passengers are willfully blind to your condition."
             crow "But I?"
             crow "I have keener senses."
-            crow "Hmm... yes, yes, that's how I would describe it alright."
+            crow "Mmm..."
+            crow "Yes, yes, that's how I would describe it alright."
                 
             jump intro_response_1
             
@@ -179,7 +195,7 @@ label meet_crow_1:
         "Question the meaning behind {i}'your kind'{/i}":
             $ intro_memory_question += 1
             
-            remy "What do you mean, {i}'my kind'{/i}?"
+            remy "What do you mean, {i}my kind{/i}?"
             
             crow "The kind that doesn't remember much!"
             crow "Lost souls, the whole lot of you."
@@ -218,7 +234,24 @@ label meet_crow_1:
 
 label meet_crow_2:
     "Crow motions to me to follow."
+    
+    hide crow default
+    with slow_move_2outright
+
     "After some hesitation, I walk over to the gangway, where fewer people are gathered."
+
+    # Showing movement to another location. Different background would be nice, but not necessary.
+    hide remy default
+    with slow_exit_right
+    pause(0.5)
+
+    show crow default at right
+    with slow_move_2inleft
+    pause(0.5)
+
+    show remy default at left
+    with slow_enter_left
+
     "I have so many questions, but Crow seems to enjoy speaking in riddles a little too much."
 
     menu intro_response_2:
@@ -296,7 +329,7 @@ label intro_end:
     crow "Maybe you'll even find one that takes your fancy."
     crow "Just be sure to suss it out before deciding."
 
-    "Crow winks."
+    "Crow winks." # Would be nice to have Crow blinking or winking here
 
     crow "And don't worry, I'll be right there with you."
 
@@ -314,11 +347,15 @@ label intro_end:
             crow "As you wish."
             
             "We go through the gangway door."
+
+            hide crow default
+            hide remy default
+            with slow_dissolve
         
             jump carriage_1_start
         
         "No.":
-            remy "Hell no!"
+            remy "{b}{size=+5}Hell no!{/size}{/b}"
             remy "I ain't following some strange bird to wherever."
             remy "Enjoy your solo party, Crow."
             remy "I'm out."
@@ -327,6 +364,9 @@ label intro_end:
             
             "Crow eyes me with an unreadable expression."
             "Taking a bow, Crow disappears through the gangway door."
+
+            hide crow default
+            with slow_dissolve
         
             jump bad_ending
         
@@ -341,5 +381,9 @@ label intro_end:
             remy "Fine, I guess."
             
             "In silence, we go through the gangway door."
+            
+            hide crow default
+            hide remy default
+            with slow_dissolve
 
             jump carriage_1_start

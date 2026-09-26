@@ -28,6 +28,16 @@ define transition_hold_time = 5
 define transition_fade_out_time = 1
 define transition_bg_color = '#000000'
 
+# Slow move transitions
+init python:
+    define.move_transitions("slow_move_1", 1.0)
+    define.move_transitions("slow_move_2", 2.0)
+
+define slow_enter_left = MoveTransition(3.0, enter=offscreenleft, enter_time_warp=_warper.easein)
+define slow_exit_right = MoveTransition(3.0, leave=offscreenright, leave_time_warp=_warper.easeout)
+
+define slow_dissolve = Dissolve(1.0)
+
 image splash spooktober:
     "splash_spooktober.png"
 
