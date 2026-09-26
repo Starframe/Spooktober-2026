@@ -38,6 +38,8 @@ define slow_exit_right = MoveTransition(3.0, leave=offscreenright, leave_time_wa
 
 define slow_dissolve = Dissolve(1.0)
 
+image splash spooktober:
+    "splash_spooktober.png"
 
 #-----------------------------------------------------------------------------------------------------------------------------------
 # CHARACTER ZONE

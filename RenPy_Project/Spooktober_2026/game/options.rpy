@@ -30,14 +30,33 @@ define config.version = "1.0"
 ## triple-quotes, and leave a blank line between paragraphs.
 
 define gui.about = _p("""
-""")
+{vspace=20}
+
+{color=#36CDD4}Credits{/color}
+
+{color=#36CDD4}Nathania Wong{/color} {vspace=5} {space=33} Production {vspace=5} {space=33} Narrative
+
+{color=#36CDD4}Anita Hackstuhl{/color} {vspace=5} {space=33} Programming {vspace=5} {space=33} Tech Art (Pipeline, VFX) {vspace=5} {space=33} UI/UX {vspace=5} {space=33} 3D Art
+
+{color=#36CDD4}Clara{/color} {vspace=5} {space=33} Audio {vspace=5} {space=33} Narrative
+
+{color=#36CDD4}Catmily23{/color} {vspace=5} {space=33} Game Design {vspace=5} {space=33} Narrative
+
+{color=#36CDD4}Amy{/color} {vspace=5} {space=33} 2D Art {vspace=5} {space=33} Concept Art {vspace=5} {space=33} Graphic Design
+
+{color=#36CDD4}Chameleighon{/color} {vspace=5} {space=33} 2D Art {vspace=5} {space=33} Concept Art
+
+{color=#36CDD4}Jillana{/color} {vspace=5} {space=33} Audio
+
+{vspace=20}
+""") 
 
 
 ## A short name for the game used for executables and directories in the built
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "Spooktober_2026"
+define build.name = "Lost Tracks"
 
 
 ## Sounds and music ############################################################
@@ -70,16 +89,17 @@ define config.main_menu_music = "audio/main_menu.ogg"
 ## These variables set transitions that are used when certain events occur.
 ## Each variable should be set to a transition, or None to indicate that no
 ## transition should be used.
+define teleport = ImageDissolve("imagedissolve teleport.png", 0.5,1)
 
 ## Entering or exiting the game menu.
 
-define config.enter_transition = dissolve
-define config.exit_transition = dissolve
+define config.enter_transition = pixellate
+define config.exit_transition = pixellate
 
 
 ## Between screens of the game menu.
 
-define config.intra_transition = dissolve
+define config.intra_transition = teleport
 
 
 ## A transition that is used after a game has been loaded.
@@ -114,6 +134,8 @@ define config.window = "auto"
 define config.window_show_transition = Dissolve(.2)
 define config.window_hide_transition = Dissolve(.2)
 
+## Transitions to hide the splash screen
+define config.end_splash_transition = pixellate
 
 ## Preference defaults #########################################################
 

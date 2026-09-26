@@ -1,4 +1,24 @@
-﻿label start:
+﻿label splashscreen:
+
+    scene black
+    with Pause(1)
+
+    show splash spooktober with dissolve
+    with Pause(2)
+
+    hide splash spooktober with teleport
+    with Pause(2)
+
+    show text "{size=+33}{color=#36CDD4}LOST TRACKS{/color}" with dissolve
+    with Pause(2)
+
+    hide text with teleport
+    with Pause(1)
+
+    with teleport
+    return
+
+label start:
 
     # Play tutorial music
     $ renpy.music.play(carriage_0.music_loop, channel='music', fadein=0.05)

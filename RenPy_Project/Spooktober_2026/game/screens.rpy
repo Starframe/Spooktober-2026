@@ -26,6 +26,7 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+        
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -291,15 +292,18 @@ screen quick_menu():
         hbox:
             style_prefix "quick"
             style "quick_menu"
+            yalign 0.04
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+            textbutton _("   "):
+                action Rollback()
+                style "quick_button"
+                background "gui/quick_back.png"
+            textbutton _("   "):
+                action ShowMenu('save')
+                background "gui/quick_save.png"
+            textbutton _("   "):
+                action ShowMenu('preferences')
+                background "gui/quick_hamburger_menu.png"
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -336,7 +340,7 @@ style quick_button_text:
 screen navigation():
 
     vbox:
-        style_prefix "navigation"
+        style_prefix "navigation" 
 
         xpos gui.navigation_xpos
         yalign 0.5
@@ -345,7 +349,8 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("Start") action Start()
+            textbutton _("Start"):
+                action Start()          
 
         else:
 
@@ -363,7 +368,7 @@ screen navigation():
 
             textbutton _("Main Menu") action MainMenu()
 
-        textbutton _("About") action ShowMenu("about")
+        textbutton _("Credits") action ShowMenu("about")
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
@@ -404,7 +409,11 @@ screen main_menu():
     ## This empty frame darkens the main menu.
     frame:
         style "main_menu_frame"
-
+    
+    label _("Menu"):
+        text_size 33
+        yalign 0.05
+        xalign 0.065
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
     use navigation
@@ -468,16 +477,35 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 
                 vbox:
 
+                    yalign 0.1
+
+                    if renpy.get_screen("help"):
+                        textbutton _("Keyboard"):
+                            style "return_button"
+                            action SetScreenVariable("device", "keyboard")
+                        textbutton _("Mouse"):
+                            style "return_button"
+                            action SetScreenVariable("device", "mouse")
+                    
+                        if GamepadExists():
+                            
+                            textbutton _("Gamepad"):
+                                action SetScreenVariable("device", "gamepad")
+                                style "return_button"
+
+
+                vbox:
                     yalign 1.0
-                                    
                     textbutton _("Return"):
                         style "return_button"
                         action Return()
-
+                    
                     if not main_menu:
                         textbutton _("Main Menu"): 
                             style "return_button"
                             action MainMenu()
+
+
                 
 
             frame:
@@ -519,8 +547,11 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 else:
 
                     transclude
-
-    label title
+    
+    label title:
+        text_size 33
+        yalign -0.019
+        xalign 0.076
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
@@ -592,7 +623,7 @@ screen about():
     ## This use statement includes the game_menu screen inside this one. The
     ## vbox child is then included inside the viewport inside the game_menu
     ## screen.
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("Menu / Credits"), scroll="viewport"):
 
         style_prefix "about"
 
@@ -629,14 +660,14 @@ screen save():
 
     tag menu
 
-    use file_slots(_("Save"))
+    use file_slots(_("Menu / Save"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots(_("Menu / Load"))
 
 
 screen file_slots(title):
@@ -711,7 +742,7 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("Menu / Preferences"), scroll="viewport"):
 
         vbox:
 
@@ -961,21 +992,12 @@ screen help():
 
     default device = "keyboard"
 
-    use game_menu(_("Help"), scroll="viewport"):
+    use game_menu(_("Menu / Help"), scroll="viewport"):
 
         style_prefix "help"
 
         vbox:
-            spacing 23
-
-            hbox:
-
-                textbutton _("Keyboard") action SetScreenVariable("device", "keyboard")
-                textbutton _("Mouse") action SetScreenVariable("device", "mouse")
-
-                if GamepadExists():
-                    textbutton _("Gamepad") action SetScreenVariable("device", "gamepad")
-
+            spacing 33
             if device == "keyboard":
                 use keyboard_help
             elif device == "mouse":
@@ -1095,21 +1117,18 @@ style help_text is gui_text
 
 style help_button:
     properties gui.button_properties("help_button")
-    xmargin 12
+    xmargin 0
 
 style help_button_text:
     properties gui.text_properties("help_button")
 
 style help_label:
-    xsize 375
-    right_padding 30
+    xsize 250
 
 style help_label_text:
-    size gui.text_size
-    xalign 1.0
-    textalign 1.0
-
-
+    size gui.interface_text_size
+    xalign 0.0
+    textalign 0.0
 
 ################################################################################
 ## Additional screens
