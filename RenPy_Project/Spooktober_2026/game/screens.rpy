@@ -292,7 +292,7 @@ screen quick_menu():
         label _("Train - Int. Night. Halloween"):
             text_size 33
             yalign 0.05
-            xalign 0.065
+            xalign 0.09
 
         hbox:
             style_prefix "quick"
