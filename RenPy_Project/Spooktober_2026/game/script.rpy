@@ -1,4 +1,4 @@
-﻿label splashscreen:
+﻿'''label splashscreen:
 
     scene black
     with Pause(1)
@@ -17,7 +17,7 @@
 
     with teleport
     return
-
+'''
 label start:
 
     # Play tutorial music

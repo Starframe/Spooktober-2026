@@ -48,21 +48,27 @@ image splash spooktober:
 # Remy (Player)
 define remy = Character("Remy")
 define thoughts = Character("Remy (thinking)")
+define remy_message = Character("Remy (Message)")
+
 image remy default:
     "pc_placeholder"
 
 # Crow
 define crow = Character("Crow")
+
 image crow default:
     "pc_default"
 
 # Juno
 define juno = Character("Juno")
+
 image juno default:
     "pc_default"
 
 # Madge
 define madge = Character("Aunt Madge")
+define madge_message = Character("Aunt Madge (Message)")
+
 image madge default:
     "pc_default"
 
@@ -77,10 +83,19 @@ image ambrose costume:
 
 # Alana
 define alana = Character("Alana")
+
 image alana default:
     "alana_default.png"
 image alana costume:
     "alana_costume.png"
+
+# Cat
+define cat = Character("Cat")
+
+# One-off / Secondary
+define unknown_message = Character("Unknown (Message)")
+define sleeping_woman = Character("Sleeping Woman")
+
 
 # Define where character sprites show up on screen. left is only used by player
 transform right:
@@ -124,7 +139,6 @@ image bg train = "images/train.png"
 
 # CARRIAGE 1
 image bg carriage_1 = "images/carriage_1.png"
-define cat = Character("Cat")
 
 default juno_1_menuset = set()
 default juno_3_menuset = set()
@@ -134,11 +148,6 @@ default find_password = False
 
 # CARRIAGE 2
 image bg carriage_2 = "images/carriage_2.png"
-define sleeping_woman = Character("Sleeping Woman")
-
-define remy_message = Character("Remy (Message)")
-define unknown_message = Character("Unknown (Message)")
-define madge_message = Character("Aunt Madge (Message)")
 
 default carriage_2_menuset = set()
 default carriage_2_actions_taken = 0

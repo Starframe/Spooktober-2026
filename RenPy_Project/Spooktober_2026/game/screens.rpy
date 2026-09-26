@@ -100,7 +100,7 @@ screen say(who, what):
     window: 
 
         # dialogue window alignment / placement
-        if who != "Remy (thinking)" and who != "Remy" and who is not None:
+        if who != thoughts.name and who != remy.name and who != remy_message.name and who is not None:
 
             id "window"
             xalign 1.0
@@ -289,6 +289,11 @@ screen quick_menu():
 
     if quick_menu:
 
+        label _("Train - Int. Night. Halloween"):
+            text_size 33
+            yalign 0.05
+            xalign 0.065
+
         hbox:
             style_prefix "quick"
             style "quick_menu"
@@ -298,12 +303,15 @@ screen quick_menu():
                 action Rollback()
                 style "quick_button"
                 background "gui/quick_back.png"
+                padding(15,10)
             textbutton _("   "):
                 action ShowMenu('save')
                 background "gui/quick_save.png"
+                padding(15,10)
             textbutton _("   "):
                 action ShowMenu('preferences')
                 background "gui/quick_hamburger_menu.png"
+                padding(15,10)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -696,13 +704,15 @@ screen file_slots(title):
 
                     button:
                         action FileAction(slot)
-
                         has vbox
+                        spacing 10
 
                         add FileScreenshot(slot) xalign 0.5
 
                         text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
                             style "slot_time_text"
+                            size 24
+                            text_align 0.0
 
                         text FileSaveName(slot):
                             style "slot_name_text"
@@ -754,8 +764,12 @@ screen preferences():
                     vbox:
                         style_prefix "radio"
                         label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                        
+                        textbutton _("Window"):
+                            action Preference("display", "window")
+
+                        textbutton _("Fullscreen"):
+                            action Preference("display", "fullscreen")
 
                 vbox:
                     style_prefix "check"
