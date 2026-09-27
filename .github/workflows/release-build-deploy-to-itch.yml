@@ -4,8 +4,8 @@ on:
  push:
   branches:
     - release
-
-
+    - main
+    
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,11 +25,12 @@ jobs:
       with:
         name: release-build
         path: './web_build'
+    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/web_build
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
-        butler_key: ${{ secrets.BUTLER_CREDENTIALS }}
+        butler_key: ${{secrets.BUTLER_CREDENTIALS}}
         itch_user: Starframe
-        itch_game: spooktober-entry-2026
-        version: ${{ github.ref_name }}
+        itch_game: lost-tracks
+        version: ${{github.ref_name}}
         files: '/home/runner/work/Spooktober-2026/Spooktober-2026/web_build'
