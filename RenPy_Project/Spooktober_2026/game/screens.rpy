@@ -322,14 +322,17 @@ screen quick_menu():
                 action Rollback()
                 style "quick_button"
                 background "gui/quick_back.png"
+                hover_background "gui/quick_back_hover.png"
                 padding(15,10)
             textbutton _("   "):
                 action ShowMenu('save')
                 background "gui/quick_save.png"
+                hover_background "gui/quick_save_hover.png"
                 padding(15,10)
             textbutton _("   "):
                 action ShowMenu('preferences')
                 background "gui/quick_hamburger_menu.png"
+                hover_background "gui/quick_hamburger_menu_hover.png"
                 padding(15,10)
 
 
