@@ -101,6 +101,9 @@ style frame:
 
 screen say(who, what):
 
+    #REMINDER: If we comment this out, there is no sound when we advance a dialogue window
+    key "dismiss" action [Play("sound", audio.activate_sound), Return()]
+
     window: 
 
         # dialogue window alignment / placement
@@ -274,10 +277,10 @@ style choice_vbox:
 
     spacing gui.choice_spacing
 
-style choice_button is default:
+style choice_button:
     properties gui.button_properties("choice_button")
 
-style choice_button_text is default:
+style choice_button_text:
     properties gui.text_properties("choice_button")
 
 

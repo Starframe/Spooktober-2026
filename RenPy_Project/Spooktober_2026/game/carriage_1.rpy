@@ -1,10 +1,13 @@
 label carriage_1_start: # assume all characters present are set to hidden at load
-
-    $ wait_time = time_until_next_beat(carriage_0)
-    pause wait_time
-    $ transition_to_next_carriage(carriage_0, carriage_1)
+    if came_from_ending:
+        $ came_from_ending = False
+    else:
+        $ wait_time = time_until_next_beat(carriage_0)
+        pause wait_time
+        $ transition_to_next_carriage(carriage_0, carriage_1)
 
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
     # show crow default at center
     # with moveinright
@@ -701,13 +704,6 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             
             # hide crow default
             # with moveoutright
-
-            $ wait_time = time_until_next_beat(carriage_1)
-            pause wait_time
-            $ transition_to_next_carriage(carriage_1, carriage_2)
-
-            #TODO - confirm the bg image
-            #scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
 
             jump carriage_2_start
         

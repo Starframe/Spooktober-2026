@@ -5,6 +5,8 @@ label carriage_2_start:
     $ transition_to_next_carriage(carriage_1, carriage_2)
 
     scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
+
 
     "I step into the second carriage, trailing after Crow."
     "Having been through the first, you'd think I know exactly what to expect."
@@ -495,13 +497,6 @@ label carriage_2_end:
             
             "I nod curtly and continue, accepting what fate has next in store for me."
             
-            $ wait_time = time_until_next_beat(carriage_2)
-            pause wait_time
-            $ transition_to_next_carriage(carriage_2, carriage_3)
-
-    
-            scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
-
             jump carriage_3_start
         
         "Stop, I want to leave!":
