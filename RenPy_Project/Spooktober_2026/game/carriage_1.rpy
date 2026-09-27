@@ -10,11 +10,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
     show remy default at left
-    with moveinright
-    pause (1.5)
+    with easeinright
+    pause (1.0)
     
     show crow default at right
-    with moveinright
+    with easeinright
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
@@ -22,12 +22,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I hear a cat... on the train?"
     remy "Huh?"
 
-    show crow default at right
-    with move
-    pause (1.5)
-    
-    show juno default at left
-    with moveinleft
+    hide remy default
+    hide crow default
+    with slow_dissolve
+
+    show juno default at center
+    with slow_dissolve
 
     "I look past Crow's left to see a tuxedo cat dressed as a witch."
     "It's sitting on seat close to the next gangway door."
@@ -40,12 +40,13 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
     hide juno default
-    with moveoutleft
-    pause (1.5)
+    with slow_dissolve
+    pause (1.0)
 
-    show crow default at center
-    with move
-
+    show remy default at left
+    show crow default at right
+    with slow_dissolve
+    
     crow "Hmm hm! What an adorably sad cat!"
     remy "..."
 
@@ -59,36 +60,47 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     hide crow default
     with moveoutright
-    pause (2.0)
+    pause (1.0)
+
+    hide remy default
+    with moveoutright
 
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
-    show juno default at center
-    with easein
+    show remy default at left
+    with easeinleft
+    pause (1.0)
 
-    cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
+    show remy default at center
+    with move
+    pause (1.0)
+
+    show juno default at right
+    with easeinright
+
+    cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
     "The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
 
     remy "A-ah!" with vpunch
+
+    show remy default at left
+    with move
 
     "I jump back in surprise."
 
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
-    show juno at left
+    show juno default at center
     with move
-    pause (2.0)
+    pause (1.0)
 
     show crow default at right
     with moveinright
 
     crow "I mean, how would you react if a person suddenly made themselves known?"
-
-    hide juno default
-    with moveoutleft
 
     "Crow chuckles again."
 
@@ -102,8 +114,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     with moveoutright
     pause (1.0)
 
-    show juno default
-    with moveinleft
+    show juno default at right
+    with move
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
@@ -262,7 +274,7 @@ label look_for_toy:
     with moveoutright
     pause (1.0)
 
-    show juno default at left
+    show juno default at right
     with moveinleft
     
     "We both look at the cat, whose pupils are now dilated and body set to pounce."
@@ -397,7 +409,7 @@ label juno_belly_rubs:
     
     "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
     
-    show juno default at left
+    show juno default at right
     with move
     pause (1.0)
 
@@ -621,7 +633,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     crow "Hey."
 
-    show juno default at left
+    show juno default at center
     with move
     pause (1.0)
 
@@ -661,7 +673,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     "She yawns and sits to look at me."
 
     show juno default
-    with moveinleft
+    with moveinright
 
     "One more for the road."
 
@@ -676,7 +688,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
     hide juno default
-    with moveoutleft
+    with moveoutright
     pause (2.0)
 
     show crow default
