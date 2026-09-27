@@ -67,13 +67,13 @@ define thoughts = Character("Remy (thinking)")
 define remy_message = Character("Remy (Message)")
 
 image remy default:
-    "pc_placeholder"
+    "remy_default"
 
 # Crow
 define crow = Character("Crow")
 
 image crow default:
-    "pc_default"
+    "pc_default.png"
 
 # Juno
 define juno = Character("Juno")
@@ -86,7 +86,10 @@ define madge = Character("Aunt Madge")
 define madge_message = Character("Aunt Madge (Message)")
 
 image madge default:
-    "pc_default"
+    "madge_default.png"
+
+image madge costume:
+    "madge_costume.png"
 
 # Ambrose
 define ambrose = Character("Ambrose")
