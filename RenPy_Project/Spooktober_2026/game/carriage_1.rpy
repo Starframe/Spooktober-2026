@@ -149,7 +149,7 @@ label let_juno_sniff:
 
     hide juno default
     with moveoutright
-    pause (2.0)
+    pause (1.0)
 
     show crow default at right
     with moveinright
@@ -159,7 +159,7 @@ label let_juno_sniff:
 
     hide crow default
     with moveoutright
-    pause (1.5)
+    pause (1.0)
 
     show juno default at right
     with moveinright
@@ -241,51 +241,76 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
 label look_for_toy:
 
     "I almost forgot she was looking for something under one of the seats."
-    "Maybe if I give her {i}whatever it is{/i} she'll trust me a little more."
+    "Maybe if I give her {color=#16c75e}{i}whatever it is{/i}{/color} she'll trust me a little more."
     "As I stand back up-"
     
     cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
     remy "{size=-5}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
+
+    show juno default at center
+    with move
+
+    show crow default at right
+    with moveinright
     
     crow "...?"
     
     "We all exchange glances before I crouch down to check under the seats."
 
+    hide crow default
     hide juno default
-    with moveoutleft
+    with slow_dissolve
+
+    hide remy default
+    with moveoutbottom
 
     "It doesn't take long to find a cat toy somehow lodged under the seat."
 
     # show the toy here (scene change?)
     
-    "It's one of those spring toys. It's green, like her eyes. Seems like a perfect choice for her."
+    "It's one of those {color=#16c75e}spring toys{/color}. It's green, like her eyes. Seems like a perfect choice for her."
 
     # scene bg carriage_1 (if scene change happens)
+
+    show remy default at left
+    with moveintop
     
     "I stand back up and turn to the cat and Crow."
     
-    show crow default
+    show crow default at right
     with moveinright
     
     crow "Cats really play with shit like that?"
     remy "Yes, cats really play with shit like this. They even like crumbled up plastic."
     crow "Did you people run out of mice or something?"
     cat "Mrrr?" # Is that my toy?"
-    
+
+    hide remy default
     hide crow default
-    with moveoutright
+    with slow_dissolve
     pause (1.0)
 
-    show juno default at right
-    with moveinleft
+    show juno default
+    with slow_dissolve
     
     "We both look at the cat, whose pupils are now dilated and body set to pounce."
     
+    hide juno default
+    with slow_dissolve
+
+    show remy default at left    
     show crow default at right
-    with moveinright
+    with slow_dissolve
         
     crow "Oh. My. Goodness. What a darling."
+
+    hide crow default
+    with moveoutright
+
+    show juno default at right
+    with moveinright
+
     cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
     remy "This girl is talkative. You really want this thing, huh?"
     cat "Ekekekekekek!" # Yes I want the spring!"
@@ -294,9 +319,6 @@ label look_for_toy:
     crow "What a lovely voice~"
     cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
     
-    hide crow default
-    with moveoutright
-
     "She's constantly chirping."
     
     menu juno_interactions_2:
@@ -567,19 +589,56 @@ label leave_juno_1: # Note: leaves this carriage early
     remy "Then let's get a move on. This was a waste of time."
     
     "Crow shrugs. We walk to the gangway door, trying to walk as far as possible from the cat to prevent scaring her further."
+
+    hide crow default
+    with moveoutright
+
+    show remy default at center
+    with move
+
+    show juno default at left
+    with slow_dissolve
     
     cat "Grrrrrrr..." # "Yeah... walk away you cowards."
     remy "I'm sorry, girlie..."
+
+    show remy default at right
+    with move
+    pause (1.0)
+    hide remy default
+    with moveoutright
     
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
     
     cat "Mrreow?" # "Wait... only they would call me that..."
-    
+
+    hide juno default
+    with slow_dissolve
+    pause (1.5)
+
+    show crow default at left
+    with moveinleft
+    pause (0.5)
+    show crow default at center
+    with move
+
+    cat "Mrrrrreow...?"
+
+    show remy default at left
+    with moveinleft
+    pause (0.5)
+
+    show crow default at right
+    with move
+
+    cat "......eow?"
+        
     "The cat's sad meows fade as we walk through the door."
     
     hide remy default
     hide crow default
     with slow_dissolve
+    pause (1.0)
     
     jump carriage_1_end
 
