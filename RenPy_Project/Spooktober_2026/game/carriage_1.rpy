@@ -9,7 +9,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
-    show crow default at center
+    show remy default at left
+    with moveinright
+    pause (1.5)
+    
+    show crow default at right
     with moveinright
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
@@ -60,7 +64,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
-    show juno default	at center
+    show juno default at center
     with easein
 
     cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
