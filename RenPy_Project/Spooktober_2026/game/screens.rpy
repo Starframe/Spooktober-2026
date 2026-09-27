@@ -100,9 +100,17 @@ style frame:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
+ 
+    # Play sound when advancing dialogue
+    python:
 
-    #REMINDER: If we comment this out, there is no sound when we advance a dialogue window
-    key "dismiss" action [Play("sound", audio.activate_sound), Return()]
+        def dismiss_callback():
+
+            renpy.play(audio.dialogue_advance_sound)
+
+            return True
+
+        config.say_allow_dismiss = dismiss_callback 
 
     window: 
 
@@ -227,12 +235,16 @@ screen input(prompt):
     style_prefix "input"
 
     window:
+        yalign 0.9
+        xalign 0.05
+        background Image("gui/button/choice_idle_background.png")
 
         vbox:
+            ysize 90
             xanchor gui.dialogue_text_xalign
             xpos gui.dialogue_xpos
             xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
+            ypos 0.25
 
             text prompt style "input_prompt"
             input id "input"
