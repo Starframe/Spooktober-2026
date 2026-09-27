@@ -9,8 +9,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
-    # show crow default at center
-    # with moveinright
+    show crow default at center
+    with moveinright
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
@@ -18,12 +18,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I hear a cat... on the train?"
     remy "Huh?"
 
-    # show crow default at right
-    # with move
-    # pause (1.5)
+    show crow default at right
+    with move
+    pause (1.5)
     
-    # show juno default at left
-    # with moveinleft
+    show juno default at left
+    with moveinleft
 
     "I look past Crow's left to see a tuxedo cat dressed as a witch."
     "It's sitting on seat close to the next gangway door."
@@ -35,12 +35,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
-    # hide juno default
-    # with moveoutleft
-    # pause (1.5)
+    hide juno default
+    with moveoutleft
+    pause (1.5)
 
-    # show crow default at center
-    # with move
+    show crow default at center
+    with move
 
     crow "Hmm hm! What an adorably sad cat!"
     remy "..."
@@ -53,15 +53,15 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     "I ignore Crow's chuckles."
 
-    # hide crow default
-    # with moveoutright
-    # pause (2.0)
+    hide crow default
+    with moveoutright
+    pause (2.0)
 
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
-    # show juno default	at center
-    # with easein
+    show juno default	at center
+    with easein
 
     cat "HIIISS!" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
@@ -74,17 +74,17 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
-    # show juno at left
-    # with move
-    # pause (2.0)
+    show juno at left
+    with move
+    pause (2.0)
 
-    # show crow default at right
-    # with moveinright
+    show crow default at right
+    with moveinright
 
     crow "I mean, how would you react if a person suddenly made themselves known?"
 
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
 
     "Crow chuckles again."
 
@@ -94,12 +94,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "Interestingly, the cat doesn't seem to notice Crow. Or mind Crow."
     "She's been staring daggers at me the whole time."
 
-    # hide crow default
-    # with moveoutright
-    # pause (1.0)
+    hide crow default
+    with moveoutright
+    pause (1.0)
 
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
@@ -128,22 +128,22 @@ label let_juno_sniff:
 
     remy "See? I'm not gonna do anything. It's ok."
 
-    # hide juno default
-    # with moveoutleft
-    # pause (2.0)
+    hide juno default
+    with moveoutleft
+    pause (2.0)
 
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
 
     crow "Hm! I'm surprised she can smell you. Cats have sharper senses than I recall."
     remy "Yeah, but she's still defensive."
 
-    # hide crow default
-    # with moveoutright
-    # pause (1.5)
+    hide crow default
+    with moveoutright
+    pause (1.5)
 
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
 
     "What else can I do to show I'm not scary?"
     
@@ -190,12 +190,12 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     cat "HISS!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
-    # hide juno default
-    # with moveoutleft
-    # pause (1.5)
+    hide juno default
+    with moveoutleft
+    pause (1.5)
 
-    # show crow default at right
-    # with moveinright
+    show crow default at right
+    with moveinright
     
     crow "Well, what did you expect to happen? She was demanding you piss off."
     
@@ -209,12 +209,12 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     
     "I'm not sure how, but Crow's smirking through their beak."
     
-    # hide crow default
-    # with moveoutright
-    # pause (1.0)
+    hide crow default
+    with moveoutright
+    pause (1.0)
 
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
     
     jump juno_interactions_1
 
@@ -233,8 +233,8 @@ label look_for_toy:
     
     "We all exchange glances before I crouch down to check under the seats."
 
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
 
     "It doesn't take long to find a cat toy somehow lodged under the seat."
 
@@ -246,25 +246,25 @@ label look_for_toy:
     
     "I stand back up and turn to the cat and Crow."
     
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
     
     crow "Cats really play with shit like that?"
     remy "Yes, cats really play with shit like this. They even like crumbled up plastic."
     crow "Did you people run out of mice or something?"
     cat "Mrrr?" # Is that my toy?"
     
-    # hide crow default
-    # with moveoutright
-    # pause (1.0)
+    hide crow default
+    with moveoutright
+    pause (1.0)
 
-    # show juno default at left
-    # with moveinleft
+    show juno default at left
+    with moveinleft
     
     "We both look at the cat, whose pupils are now dilated and body set to pounce."
     
-    # show crow default at right
-    # with moveinright
+    show crow default at right
+    with moveinright
         
     crow "Oh. My. Goodness. What a darling."
     cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
@@ -275,8 +275,8 @@ label look_for_toy:
     crow "What a lovely voice~"
     cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
     
-    # hide crow default
-    # with moveoutright
+    hide crow default
+    with moveoutright
 
     "She's constantly chirping."
     
@@ -297,19 +297,19 @@ label give_juno_toy:
     
     cat "Merp!"
     
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
     
     "She leaps for the toy! Her paws barely miss it as it smacks an adjacent seat."
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
     
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
     
     cat "Mah!"
     
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
     
     "She makes a silly noise as you grabs the toy with her mouth."
     "She freezes before wiggling her head and throwing the toy in the air."
@@ -318,23 +318,23 @@ label give_juno_toy:
     "After a bit, she comes to me with the toy in her mouth."
     "She knows how to play fetch? Who programmed that?"
     
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
     
     cat "...meow." # Throw it again, peasant.
     remy "Ok, imma throw it again!"
     
     "And I do."
     
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
 
-    # show juno default
-    # with moveinleft
-    # pause (2.0)
+    show juno default
+    with moveinleft
+    pause (2.0)
 
     "...she slows down before laying on her side, exposing her belly."
   
@@ -393,26 +393,26 @@ label juno_belly_rubs:
     
     "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
     
-    # show juno default at left
-    # with move
-    # pause (1.0)
+    show juno default at left
+    with move
+    pause (1.0)
 
-    # show crow default at right
-    # with moveinright
+    show crow default at right
+    with moveinright
     
     crow "Overwhelmed, are we?"
     remy "Yes, shut up. She's the softest kitty in the world."
     crow "'She's the softest kitty in the world,' HAHAHAHA!"
     
-    # hide crow default
-    # with moveoutright
+    hide crow default
+    with moveoutright
     
     "I ignore Crow and keep petting until-"
     
     cat "Myak!" # Ok stop petting me! I'm good!
 
-    # show juno default at center
-    # with move
+    show juno default at center
+    with move
     
     "She feigns a bite. She's clearly done with the pets."
     
@@ -439,8 +439,8 @@ label look_at_collar_2:
 
     "The cat remains relaxed as I reach for the name tag."
 
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
 
     "'Madge' is facing up. There's a phone number with it."
     "Nothing I can do with that."
@@ -456,8 +456,8 @@ label look_at_collar_2:
         
     remy "{size=-5}...Juno...{/size}"
 
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
 
     juno "Mrrrrrrreow?" # Did you say my name?
     
@@ -477,14 +477,16 @@ label look_at_collar_2:
         juno "Mrrrreooow!" # Remyyyyyy!
         remy "Oh my GOD! Juno! {i}Juno{/i}!"
         
-        # hide juno default
+        hide juno default
+        with moveoutbottom
         
         "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}."
         "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my tears."
         remy "Juno! Juno! Juno!"
         "Can't help myself from repeating Juno's name. It feels like everything is coming back."
         
-        # show juno default
+        show juno default
+        with moveinbottom
         
         "She's always been a cat with confidence, so I gave her a name befitting a queen: Juno."
         "I place her on my lap and scratch under her chin. It's her favorite spot."
@@ -501,14 +503,15 @@ label look_at_collar_2:
         remy "Oh? So your name is Juno?"
         juno "Mrrrreow! Meow! Meow!" # Yes! Remy, it's me! It's Juno!
         
-        # hide juno default
+        hide juno default
+        with moveoutbottom
         
         "Juno leaps onto my lap and paws at me. She wants more pets."
         "So I give her more pets."
         "I scratch behind her ears. Plasteel on metal doesn't sound too bad."
         
-        # show juno default
-        # with moveinbottom
+        show juno default
+        with moveinbottom
         
         juno "{i}Purrrrrr....{/i}"
         
@@ -523,12 +526,12 @@ label leave_juno_1: # Note: leaves this carriage early
     
     remy "I'm... gonna leave you be. I scared you enough already..."
 
-    # hide juno default
-    # with moveoutleft
-    # pause (1.5)
+    hide juno default
+    with moveoutleft
+    pause (1.5)
 
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
 
     crow "Giving up already? I thought you liked cats?"
     remy "Look I {i}do{/i}! I like cats enough to know when to leave them alone!"
@@ -555,7 +558,8 @@ label leave_juno_1: # Note: leaves this carriage early
     
     "The cat's sad meows fade as we walk through the door."
     
-    # hide crow default
+    hide crow default
+    with slow_dissolve
     
     jump carriage_1_end
 
@@ -567,15 +571,15 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     remy "Sweet dreams."
     
-    # hide juno default
-    # with moveoutleft
+    hide juno default
+    with moveoutleft
     
     "As I straighten up and turn to Crow..."
     
     cat "..mrrrrow?" # ...huh? Are you leaving already?
     
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
     
     "...the tired cat looks up at me with a sad expression."
     
@@ -587,12 +591,12 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     "She makes an attempt to get up, but she ends up adjusting her position with a big yawn. She closes her eyes and falls sound asleep."
     
-    # hide juno default
-    # with moveoutleft
-    # pause (2.0)
+    hide juno default
+    with moveoutleft
+    pause (2.0)
 
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
     
     remy "{size=-5}Guess it's time to go now?{/size}"
     crow "{size=-5}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
@@ -600,8 +604,8 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     "With a quiet chuckle, Crow opens the next gangway door."
     
-    # hide crow default
-    # with moveoutright
+    hide crow default
+    with moveoutright
     
     "As I follow, I hear her robotic snores. It's a familiar sound. But it's best to leave her be."
     "Her snores fade as we walk through the door."
@@ -613,12 +617,12 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     crow "Hey."
 
-    # show juno default at left
-    # with move
-    # pause (1.0)
+    show juno default at left
+    with move
+    pause (1.0)
 
-    # show crow default at right
-    # with moveinright
+    show crow default at right
+    with moveinright
 
     "Crow kneels down to pet Juno's back."
 
@@ -641,19 +645,19 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     crow "Maybe in the event she passes, but not now. She's got more life to live."
 
-    # hide crow default
-    # with moveoutright
+    hide crow default
+    with moveoutright
 
     "I look down at Juno. She looks back at me before jumping off my lap."
 
-    # hide juno default
-    # with moveoutbottom
+    hide juno default
+    with moveoutbottom
     
     "She returns to her seat, kneading what little cushion there is."
     "She yawns and sits to look at me."
 
-    # show juno default
-    # with moveinleft
+    show juno default
+    with moveinleft
 
     "One more for the road."
 
@@ -667,19 +671,19 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     remy "Sweet dreams, Juno."
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
-    # hide juno default
-    # with moveoutleft
-    # pause (2.0)
+    hide juno default
+    with moveoutleft
+    pause (2.0)
 
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
 
     "I stand up and look to Crow, who's already at the end of the carriage."
     "As Crow opens the next gangway door, I hear her robotic snores. It's a familiar sound."
     "Her snores fade as we walk through the door."
 
-    # hide crow default
-    # with moveoutright
+    hide crow default
+    with moveoutright
 
     jump carriage_1_end
 
@@ -688,8 +692,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
     
     "In the gangway connection, Crow stops and turns to me."
     
-    # show crow default
-    # with moveinright
+    show crow default
+    with moveinright
     
     crow "I'm afraid that's all you have for that carriage."
     crow "I know leaving an adorable cat can be hard, but there's much more ahead."
@@ -702,8 +706,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             
             "I quietly follow Crow to the next carriage."
             
-            # hide crow default
-            # with moveoutright
+            hide crow default
+            with moveoutright
 
             jump carriage_2_start
         
@@ -715,8 +719,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
             "Hastily, I make my way through it without saying goodbye."
             
-            # hide crow default
-            # with moveoutright
+            hide crow default
+            with slow_dissolve
 
             #TODO - Add audio and transition
             jump bad_ending
