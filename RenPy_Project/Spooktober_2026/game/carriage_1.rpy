@@ -210,7 +210,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     remy "Ow?! Sorry!"
     
     hide juno default
-    with moveoutleft
+    with moveoutright
     pause (1.0)
 
     show crow default at right
@@ -232,8 +232,8 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     with moveoutright
     pause (1.0)
 
-    show juno default
-    with moveinleft
+    show juno default at right
+    with moveinright
     
     jump juno_interactions_1
 
@@ -264,6 +264,7 @@ label look_for_toy:
 
     hide remy default
     with moveoutbottom
+    pause (1.0)
 
     "It doesn't take long to find a cat toy somehow lodged under the seat."
 
@@ -274,7 +275,7 @@ label look_for_toy:
     # scene bg carriage_1 (if scene change happens)
 
     show remy default at left
-    with moveintop
+    with moveinbottom
     
     "I stand back up and turn to the cat and Crow."
     
