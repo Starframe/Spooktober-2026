@@ -28,7 +28,7 @@ init python:
 define ending_bad_from_c1 = EndingMusic(85,  "audio/end_chugs_85.ogg",  "audio/end_trans_85_85.ogg")
 define ending_bad_from_c2 = EndingMusic(100, "audio/end_chugs_100.ogg", "audio/end_trans_100_85.ogg")
 define ending_bad_from_c3 = EndingMusic(125, "audio/end_chugs_125.ogg", "audio/end_trans_125_85.ogg")
-define ending_neutral     = EndingMusic(125, None,                      "audio/end_trans_125_85.ogg")
+define ending_neutral     = EndingMusic(125, None,                      "audio/end_trans_neutral.ogg")
 define ending_good        = EndingMusic(125, None,                      "audio/end_trans_good.ogg")
 
 default current_carriage_num = 0
