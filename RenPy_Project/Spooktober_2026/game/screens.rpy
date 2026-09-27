@@ -352,49 +352,65 @@ style quick_button_text:
 ## to other menus, and to start the game.
 
 screen navigation():
-
     vbox:
-        style_prefix "navigation" 
 
-        xpos gui.navigation_xpos
+        spacing gui.button_group_spacing
         yalign 0.5
+        xpos gui.navigation_xpos
 
-        spacing gui.navigation_spacing
+        vbox:
+            style_prefix "navigation" 
+            spacing gui.navigation_spacing
+            
+            if main_menu:
 
-        if main_menu:
+                textbutton _("Start"):
+                    action Start() 
+                    activate_sound audio.game_start_sound
 
-            textbutton _("Start"):
-                action Start() 
-                activate_sound audio.game_start_sound
+            else:
 
-        else:
+                textbutton _("Save") action ShowMenu("save")
 
-            textbutton _("Save") action ShowMenu("save")
+            textbutton _("Load") action ShowMenu("load")
 
-        textbutton _("Load") action ShowMenu("load")
+        vbox:
+            style_prefix "navigation" 
+            spacing gui.navigation_spacing
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+            textbutton _("Preferences") action ShowMenu("preferences")
 
-        if _in_replay:
+            if not main_menu:
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+                textbutton _("Main Menu") action MainMenu()
 
-        elif not main_menu:
+            textbutton _("Credits") action ShowMenu("about")
 
-            textbutton _("Main Menu") action MainMenu()
 
-        textbutton _("Credits") action ShowMenu("about")
+        vbox:
 
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
+            style_prefix "navigation"
+            spacing gui.navigation_spacing        
 
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
+            if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
+
+                ## Help isn't necessary or relevant to mobile devices.
+                textbutton _("Help") action ShowMenu("help")
+
+            textbutton _("Report Bug"):
+                action OpenURL("https://oasis-tellurium-521.notion.site/3e8bcc929c9280dbb725ccee523a187f?pvs=105")
+
 
         if renpy.variant("pc"):
+            
+            vbox:
 
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+                style_prefix "navigation"
+                spacing gui.navigation_spacing
+
+                ## The quit button is banned on iOS and unnecessary on Android and
+                ## Web.
+                textbutton _("Quit") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -509,17 +525,33 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                                 action SetScreenVariable("device", "gamepad")
                                 style "return_button"
 
-
                 vbox:
                     yalign 1.0
-                    textbutton _("Return"):
-                        style "return_button"
-                        action Return()
-                    
+                    spacing gui.button_group_spacing
+
                     if not main_menu:
-                        textbutton _("Main Menu"): 
+
+                        vbox:
+
+                            spacing gui.navigation_spacing
+                            textbutton _("Report Bug"):
+                                style "return_button"
+                                action OpenURL("https://oasis-tellurium-521.notion.site/3e8bcc929c9280dbb725ccee523a187f?pvs=105")
+
+                    vbox:
+
+                        spacing gui.navigation_spacing
+
+                        textbutton _("Return"):
                             style "return_button"
-                            action MainMenu()
+                            action Return()
+
+                    
+                        if not main_menu:
+                            textbutton _("Main Menu"): 
+                                style "return_button"
+                                action MainMenu()
+                      
 
 
                 

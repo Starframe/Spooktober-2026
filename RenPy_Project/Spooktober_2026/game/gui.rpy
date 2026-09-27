@@ -285,6 +285,9 @@ define gui.page_spacing = 0
 ## The spacing between file slots.
 define gui.slot_spacing = 15
 
+## The spacing between groups of buttons
+define gui.button_group_spacing = 33
+
 ## The position of the main menu text.
 define gui.main_menu_text_xalign = 0.0
 
