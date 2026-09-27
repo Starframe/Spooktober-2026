@@ -113,8 +113,8 @@ screen say(who, what):
         else:
 
             id "window"
-            xalign 0.05
             yalign 0.9
+            xalign 0.05
         
         # dialogue window content and style
         if who is not None:

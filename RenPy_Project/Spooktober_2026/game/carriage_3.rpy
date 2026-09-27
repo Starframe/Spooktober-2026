@@ -44,7 +44,6 @@ label carriage_3_start:
 
 label carriage_3_actions:
     menu:
-        remy "What should I check out first?"
 
         "Investigate the keyboard, something sings to me about it." if not visited_keyboard:
             $ carriage_3_actions_taken += 1

@@ -46,7 +46,6 @@ label carriage_2_start:
 
     menu carriage_2_actions: # Player can do two actions within the scene. Other actions not taken are lost afterward.
         set carriage_2_menuset
-        remy "What should I do?"
 
         "Check on the sleeping woman." if carriage_2_actions_taken == 1:
             $ carriage_2_actions_taken += 1
