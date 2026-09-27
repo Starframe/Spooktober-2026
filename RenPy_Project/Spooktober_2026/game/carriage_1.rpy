@@ -9,12 +9,12 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
-    show remy default at left
-    with easeinright
-    pause (1.0)
-    
     show crow default at right
-    with easeinright
+    with slow_dissolve
+    pause (1.0)
+
+    show remy default at left
+    with slow_dissolve
 
     "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
@@ -59,11 +59,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I ignore Crow's chuckles."
 
     hide crow default
-    with moveoutright
+    with slow_dissolve
     pause (1.0)
 
     hide remy default
-    with moveoutright
+    with slow_dissolve
 
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
@@ -71,6 +71,9 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show remy default at left
     with easeinleft
     pause (1.0)
+    
+    show juno default at right
+    with easeinright
 
     show remy default at center
     with move
@@ -93,8 +96,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
-    show juno default at center
-    with move
+    hide juno default
+    with moveoutright
     pause (1.0)
 
     show crow default at right
@@ -115,7 +118,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     pause (1.0)
 
     show juno default at right
-    with move
+    with moveinright
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
@@ -145,10 +148,10 @@ label let_juno_sniff:
     remy "See? I'm not gonna do anything. It's ok."
 
     hide juno default
-    with moveoutleft
+    with moveoutright
     pause (2.0)
 
-    show crow default
+    show crow default at right
     with moveinright
 
     crow "Hm! I'm surprised she can smell you. Cats have sharper senses than I recall."
@@ -158,8 +161,8 @@ label let_juno_sniff:
     with moveoutright
     pause (1.5)
 
-    show juno default
-    with moveinleft
+    show juno default at right
+    with moveinright
 
     "What else can I do to show I'm not scary?"
     
@@ -203,12 +206,12 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
     
-    cat "HISS!" with hpunch # Don't do that!! Who said you had permission!"
+    cat "{size=+5}HISS{/size}!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
     hide juno default
     with moveoutleft
-    pause (1.5)
+    pause (1.0)
 
     show crow default at right
     with moveinright
@@ -223,7 +226,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     remy "Goddamn... this is weird."
     crow "It's really not."
     
-    "I'm not sure how, but Crow's smirking through their beak."
+    "I'm not sure how, but Crow's smirking."
     
     hide crow default
     with moveoutright
@@ -543,10 +546,10 @@ label leave_juno_1: # Note: leaves this carriage early
     remy "I'm... gonna leave you be. I scared you enough already..."
 
     hide juno default
-    with moveoutleft
-    pause (1.5)
+    with slow_dissolve
+    pause (1.0)
 
-    show crow default
+    show crow default at right
     with moveinright
 
     crow "Giving up already? I thought you liked cats?"
@@ -574,6 +577,7 @@ label leave_juno_1: # Note: leaves this carriage early
     
     "The cat's sad meows fade as we walk through the door."
     
+    hide remy default
     hide crow default
     with slow_dissolve
     
@@ -708,8 +712,9 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
     
     "In the gangway connection, Crow stops and turns to me."
     
-    show crow default
-    with moveinright
+    show remy default at left
+    show crow default at right
+    with slow_dissolve
     
     crow "I'm afraid that's all you have for that carriage."
     crow "I know leaving an adorable cat can be hard, but there's much more ahead."
@@ -723,7 +728,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             "I quietly follow Crow to the next carriage."
             
             hide crow default
-            with moveoutright
+            hide remy default
+            with slow_dissolve
 
             jump carriage_2_start
         
@@ -738,6 +744,6 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             hide crow default
             with slow_dissolve
 
-            #TODO - Add audio and transition
+            # TODO - Add audio and transition
             jump bad_ending
     
