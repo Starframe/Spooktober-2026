@@ -7,6 +7,9 @@ transform carriage_supersaturated:
 transform carriage_tinted_glitch:
     matrixcolor TintMatrix("#FF3AF0") * SaturationMatrix(2.5)
 
+transform carriage_default:
+    matrixcolor IdentityMatrix()
+
 
 label carriage_3_start:
 
@@ -124,19 +127,19 @@ label go_to_keyboard:
 
         #flicker costumes as they change to regular
     show ambrose default at right
-    show alana default at left
+    show alana default at center
     pause 0.1
     show ambrose costume at right
-    show alana costume at left
+    show alana costume at center
     pause 0.1
     show ambrose default at right
-    show alana default at left
+    show alana default at center
     pause 0.1
     show ambrose costume at right
-    show alana costume at left
+    show alana costume at center
     pause 0.1
     show ambrose default at right
-    show alana default at left
+    show alana default at center
     
     crow "Now this is interesting."
     
@@ -147,7 +150,7 @@ label go_to_keyboard:
     "Each knot sparks an explosion of ones and zeros in front of me"
     "A technicolor landscape of flashing colors and numbers."
 
-    show bg carriage_3
+    show bg carriage_3 at carriage_default 
     with Dissolve(1.0)
 
     "As the knotting slows, the flashes of color slowly settle back into the known reality of the carriage." 
