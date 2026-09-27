@@ -1,8 +1,9 @@
 label good_ending:
 
-    # Placeholder for audio transition
+    $ ending = ending_good
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
     # If there's no time to do a different train background for the ending, we can use bg train_start.
 
     show remy default at center
@@ -89,6 +90,11 @@ label good_ending:
 
     scene black
     with fade
+
+    $ renpy.music.stop(channel="music", fadeout=0.0)   # the drop
+    pause 1.5
+    $ play_ending_transition(ending)
+    pause 5.0 # Will need to update to the length of our transition clip
 
     "The end."
 

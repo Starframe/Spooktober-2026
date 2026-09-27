@@ -1,3 +1,13 @@
+transform carriage_desaturated:
+    matrixcolor SaturationMatrix(0.0)
+
+transform carriage_supersaturated:
+    matrixcolor SaturationMatrix(2.5)
+
+transform carriage_tinted_glitch:
+    matrixcolor TintMatrix("#FF3AF0") * SaturationMatrix(2.5)
+
+
 label carriage_3_start:
 
     $ wait_time = time_until_next_beat(carriage_2)
@@ -5,6 +15,11 @@ label carriage_3_start:
     $ transition_to_next_carriage(carriage_2, carriage_3)
 
     scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
+    $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
+
+    show ambrose costume at right
+    show alana costume at left
+    with slow_dissolve
 
     "The door groans in protest as it slides shut behind me."
 
@@ -26,6 +41,10 @@ label carriage_3_start:
     crow "Find the source of that music."
     crow "Put the final pieces together."
     crow "Don't look at me like that, Chop-chop, time's ticking."
+
+    hide crow default
+    with slow_dissolve
+
 
     "Crow steps into the shadows, leaving me alone in the studio. I take a deep breath and begin to explore the space."
 
@@ -54,11 +73,19 @@ label carriage_3_actions:
             $ carriage_3_actions_taken += 1
             jump go_to_couch
 
-        "Approach the producer at his desk.":
+        "Approach the producer at his desk." if not remembers_ambrose:
             $ carriage_3_actions_taken += 1
             jump go_to_ambrose
 
-        "Approach the girl at the window":
+        "Approach Ambrose at his desk." if remembers_ambrose:
+            $ carriage_3_actions_taken += 1
+            jump go_to_ambrose
+
+        "Approach the girl at the window" if not remembers_alana:
+            $ carriage_3_actions_taken += 1
+            jump go_to_alana
+
+        "Approach Alana at the window" if remembers_alana:
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
@@ -74,6 +101,9 @@ label carriage_3_actions:
 
 label go_to_keyboard:
 
+    show bg carriage_3 at carriage_desaturated
+    with Dissolve(1.0)
+
     "A sense of longing sweeps across my soul as I step towards the keyboard."
     "The memory of once connecting deeply with the instrument on a profound level—notes"
     "Pulses, and chords all syncing seamlessly with my mind—floods back."
@@ -88,7 +118,26 @@ label go_to_keyboard:
     "Shivers of energy radiate up and down my arms."
     "The familiar sensation of syncing my consciousness with a mechanical device floods my nervous system."
 
-    "... CONNECTION ESTABLISHED .."
+    "{b}{size=+5}... CONNECTION ESTABLISHED ...{/size}{/b}"
+
+    show bg carriage_3 at carriage_supersaturated, carriage_tinted_glitch
+    with Pixellate(0.3, 8)
+
+        #flicker costumes as they change to regular
+    show ambrose default at right
+    show alana default at left
+    pause 0.1
+    show ambrose costume at right
+    show alana costume at left
+    pause 0.1
+    show ambrose default at right
+    show alana default at left
+    pause 0.1
+    show ambrose costume at right
+    show alana costume at left
+    pause 0.1
+    show ambrose default at right
+    show alana default at left
     
     crow "Now this is interesting."
     
@@ -98,6 +147,10 @@ label go_to_keyboard:
 
     "Each knot sparks an explosion of ones and zeros in front of me"
     "A technicolor landscape of flashing colors and numbers."
+
+    show bg carriage_3
+    with Dissolve(1.0)
+
     "As the knotting slows, the flashes of color slowly settle back into the known reality of the carriage." 
     "The keyboard no longer looks in disarray"
     "Wires are neatly packed away, and the connection port glistens as if fresh off the sales floor."
@@ -114,7 +167,7 @@ label go_to_keyboard:
 
     crow "A ghost in the machine, what a novel idea."
 
-    alana "No, it can't be."
+    alana "{b}{size=+5}No, it can't be.{/size}{/b}"
 
     "... the note sustains a moment longer before I release the" 
     "A melancholic reverb tail dances through the space"
@@ -138,11 +191,13 @@ label go_to_keyboard:
     
     "Both pause, staring at me."
 
+    pause(1.0)
+
     alana "Tune your specs Ambrose, you see it right?"
 
     "I can see Ambrose fidgeting with his temple, fingers dialing in some setting in his cybernetic implant."
 
-    ambrose "Alana, are you seeing what I am seeing?"
+    ambrose "{i}Alana, are you seeing what I am seeing?{/i}"
 
 
     $ remembers_alana = True
@@ -150,6 +205,7 @@ label go_to_keyboard:
     $ visited_keyboard = True
     $ twins_trust += 2
     $ check_studio_music() 
+
 
     jump carriage_3_actions
 
@@ -201,8 +257,11 @@ label go_to_couch:
 
         "The memory of nights spent cuddled up on the couch..."
         "Notes of bubblegum and vanilla radiating off her sweater and hair completely overwhelms my senses."
-        "A deep ache radiates from my heart and my glitching form pauses..." 
-        "~~shimmering of pink and blue~~"
+        "A deep ache radiates from my heart and my glitching form pauses..."
+
+        with Fade(0.3, 0.1, 0.3, color="#FF6FCF")
+        with Fade(0.3, 0.1, 0.3, color="#36CDD4")
+        
         "...Alana..." 
         "The fearless, smart, and creative girl who stole my heart, while simultaneously nicking my wallet at that fateful club three years ago."
         
@@ -254,6 +313,7 @@ label go_to_ambrose:
         "Ambrose freezes mid-sentence as his eyes track from the smashed journal on the floor up to my glitching form."
 
         ambrose "So it wasn't a glitch..." 
+        pause(1.0)
         ambrose "Remy? It's really you?"
 
         $ alana_shocked = False
@@ -265,10 +325,10 @@ label go_to_ambrose:
     if holds_lucky_object and not ambrose_drop_done:
         "A rather weighty thud surprises Ambrose as I drop the Nonctothrom, right on top of a day-old pizza slice sitting on his desk."
 
-        ambrose "What the actual?!"
+        ambrose "{color=#36CDD4}{b}{size=+5}What the actual...?!{/size}{/b}{/color}"
 
         "I stifle a laugh as Ambrose nearly falls out of his chair in shock, knocking a slider to max on the mixing console."
-        "An ear-splitting shriek hums as a feedback loop causes Ambrose to swing wildly at the faders in an attempt to quell the noise."
+        "An ear-splitting shriek hums as a feedback loop causes Ambrose to swing wildly at the faders in an attempt to quell the noise." with hpunch
 
         alana "Ugh, get it together, 'BRO'..."
 
@@ -310,6 +370,7 @@ label ambrose_after_rant:
         ambrose "She is right, though. You really left us in a bad spot."
 
         "..."
+        pause(1.0)
         "A quick flick of the wrist and Ambrose tosses the smashed journal into the bin under his desk."
 
         ambrose "Well, I guess it's not like you died on purpose. But still, this sucks."
@@ -340,17 +401,19 @@ label proceed_to_ambrose_mixing:
         $ ambrose_angry = False
         $ twins_trust += 1
         $ check_studio_music() 
-        "Ambrose yanks his headphones off, throwing them in anger onto the desk."
+        "Ambrose yanks his headphones off, throwing them in anger onto the desk." with hpunch
         "The plastic cracks against the wood."
 
-        ambrose "O.M.G. the high end is completely washed out, Remy!" 
+        ambrose "{b}{size=+5}O.M.G. the high end is completely washed out, Remy!{/size}{/b}"
         ambrose "You left the drum bus ungrouped and the master is clipping!"
         ambrose "Now you expect me to clean up this muddy mix by myself?"
-        ambrose "You always did this, leaving mid-mixdown!"
+        ambrose "{b}{size=+5}You always did this, leaving mid-mixdown!{/size}{/b}"
         ambrose "I swear you did this on purpose."
         ambrose "You stepped into the net, fried your core, and left me to drag this album across the finish line alone."
 
         remy "Ambrose, I didn't have a choice..."
+
+        pause(1.0)
 
         ambrose "Don't talk! Your audio profile is artifacting anyway." 
         ambrose "You're just static, Remy. You're just noise in my ears."
@@ -376,9 +439,12 @@ label proceed_to_ambrose_mixing:
             "Instinct takes over and my hands slide upward, separating frequencies and pulling down the clipping master volume."
             "The suffocating mud disappears instantly. A crisp, driving, thunderous rhythm erupts from the studio subwoofers shaking the floorboards."
 
-            ambrose "What the actual...?!" 
+            pause(1.5)
+
+            ambrose "{color=#36CDD4}{b}{size=+5}What the actual...?!{/size}{/b}{/color}"
             ambrose "The drum bus just grouped itself?" 
             ambrose "No, that compression chain on the rack is..."
+            pause(0.5)
             ambrose "Remy...? If you're haunting this deck, do that again. Please. I can't finish this album without you."
 
             jump carriage_3_actions
@@ -407,17 +473,20 @@ label go_to_alana:
     if alana_angry:
         "Alana glares directly at me, her ocular implants flashing a sharp, volatile crimson. The thin techno journals sitting near her shimmer violently twisting like jagged shapes oriented directly at me."
 
-        alana "You absolute piece of trash, how dare you come back?" 
+        alana "{b}{size=+5}You absolute piece of trash, how dare you come back?{/size}{/b}"
         alana "Glitching and dragging us all right back into the pain of losing you!"
         alana "You were never supposed to come back!"
         alana "You were supposed to just go and leave us alone with more work than we could manage" 
         alana "And now we have to deal with this shit as well!"
-        alana "I hate you! I hate what you did to us! We can't pay rent, we are eating stale pizza,"
-        alana "and Ambrose hasn't finished a track in three days! THREE DAYS!"
+        alana "{b}{size=+5}I hate you! I hate what you did to us!{/size}{/b} We can't pay rent, we are eating stale pizza, and Ambrose hasn't finished a track in three days! THREE DAYS!"
         
         "..."
+        pause(1.0)
 
         "The journals strewn around her light up in reds and oranges reflecting Alana's rising temper."
+
+        with vpunch
+
         "They practically rattle with the energy in the room." 
         "I can see the raw anger welling up inside her."
 
@@ -426,20 +495,24 @@ label go_to_alana:
         "Suddenly, her shoulders slump." 
         "The journal lights fade out completely, and she collapses against the window sill mindlessly toying with an empty can. A tear slides painfully down her crystalline face."
         
-        alana "I..I miss you, Remy."
+        alana "{i}I..I miss you, Remy.{/i}"
 
         "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories"
         "Late nights setting up shows,"
         "Walks in nearby parks waiting for a set."
         "..."
+        pause(1.0)
+        
         "Sitting in green rooms and laughing at Ambrose together or sharing a quick kiss before walking out to the decks."
 
         "Longing shatters my heart. My glitches become grayscale and erratic as warmth, anger, and fear all smash together in a digital ocean swirling around me."
         "I reach out to comfort her, to hold her close and tell her everything will be okay."
         "She turns away and stares back out the window. As my hand passes through her shoulder."
         "..."
+        pause(1.0)
         "She didn't even shiver."
         "..."
+        pause(1.0)
 
         $ twins_trust += 1
         $ alana_angry = False
@@ -484,7 +557,9 @@ label alana_denial:
     "I can see the processes executing in her chipped eye set. Little ants of light flicker up and down her arm and fingers."
 
     alana "If you're really here, prove it." 
-    alana "The lead synth melody for the bridge—the one we argued about for three hours."
+    alana "The lead synth melody for the bridge..."
+    pause(0.5)
+    alana "The one we argued about for three hours."
     alana "What was the progression?"
     
     menu:
@@ -496,7 +571,7 @@ label alana_denial:
             "Streams of code emanate from my fingertips directly into the hardware moving the physical keys and faders on the synth."
             "A brilliant, soaring synth melody erupts from the studio monitors, perfectly harmonizing with the background bassline."
             
-            alana "The E-minor progression... with the delayed decay." 
+            alana "{color=#36CDD4}The E-minor progression... with the delayed decay.{/color}"
             alana "Oh god, it really is you."
 
             "She covers her mouth, tears instantly spilling over her fingers as the melody fills the space between us."
@@ -508,6 +583,7 @@ label alana_denial:
             $ check_studio_music()
             
             remy "Maybe it's better if she doesn't know..."
+            pause(1.0)
             alana "See? Static. Just noise in the system."
             
             jump carriage_3_actions
@@ -553,7 +629,10 @@ label alana_filler:
 
 
 label go_to_determine_outcome:
-
+    hide ambrose
+    hide alana
+    show crow default at right
+    with slow_dissolve
     if ((madge_trust + twins_trust) / 2) >= ending_threshold_neutral:
         if ((madge_trust + twins_trust) / 2) >= ending_threshold_good:
             crow "Hmm hm! I guess you really did know what you were doing." 
@@ -563,11 +642,9 @@ label go_to_determine_outcome:
 
         crow "A bit bitter, a bit sweet." 
         crow "They know you were here, but some ghosts are better left undisturbed."
-        $ stop_all_studio_music()
         jump neutral_ending
 
     else:
         crow "It's best we keep moving, kiddo. They seem to have forgotten already."
-        $ stop_all_studio_music()
         jump bad_ending
 

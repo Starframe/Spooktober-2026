@@ -7,8 +7,10 @@ init python:
         return span - (music_pos % span)
 
     def transition_to_next_carriage(from_carriage, to_carriage):
+        global current_carriage_num
+        current_carriage_num = to_carriage.number
         renpy.music.play(
-            from_carriage.music_transition, 
+            from_carriage.music_transition,
             channel='music',
             fadeout=from_carriage.transition_fade_out_duration,
             fadein=from_carriage.transition_fade_in_duration)
@@ -47,6 +49,22 @@ init python:
     def stop_all_studio_music():
         renpy.hide_screen("studio_layer_timer")
         renpy.music.stop(channel="music", fadeout=2.0)
+
+    def pick_bad_ending():
+        if current_carriage_num >= 3:
+            return ending_bad_from_c3
+        if current_carriage_num == 2:
+            return ending_bad_from_c2
+        return ending_bad_from_c1
+
+    def start_ending_loop(e):
+        if e.loop is not None:
+            renpy.music.play(e.loop, channel="music", loop=True, fadeout=0.01, fadein=0.01)
+
+    def play_ending_transition(e, next_loop=None):
+        renpy.music.play(e.transition, channel="music", fadeout=0.01, fadein=0.01)
+        if next_loop is not None:
+            renpy.music.queue(next_loop, channel="music", loop=True)
 
 screen studio_layer_timer(delay, target, fadein):
     timer delay action [Function(apply_studio_layer, target, fadein), Hide("studio_layer_timer")]

@@ -15,16 +15,32 @@ init python:
 define carriage_0 = Carriage(0, 85, "audio/c0_loop.ogg", "audio/c0_transition.ogg", 0.01, 0.01) #main menu/intro
 define carriage_1 = Carriage(1, 85, "audio/c1_loop.ogg", "audio/c1_transition.ogg", 0.01, 0.01)
 define carriage_2 = Carriage(2, 100, "audio/c2_loop.ogg", "audio/c2_transition.ogg", 0.01, 0.01)
-define carriage_3 = Carriage(3, 125, "audio/studio_bed_loop.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
+define carriage_3 = Carriage(3, 125, "audio/c3_studio_bed_loop.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
 
+init python:
+    class EndingMusic():
+        def __init__(self, bpm, loop, transition):
+            self.bpm = bpm              # bpm of the music playing when the ending starts
+            self.loop = loop            # None = keep whatever is already playing
+            self.transition = transition
 
+#TODO - fill in with proper audio files once we have them
+define ending_bad_from_c1 = EndingMusic(85,  "audio/end_chugs_85.ogg",  "audio/end_trans_85_85.ogg")
+define ending_bad_from_c2 = EndingMusic(100, "audio/end_chugs_100.ogg", "audio/end_trans_100_85.ogg")
+define ending_bad_from_c3 = EndingMusic(125, "audio/end_chugs_125.ogg", "audio/end_trans_125_85.ogg")
+define ending_neutral     = EndingMusic(125, None,                      "audio/end_trans_125_85.ogg")
+define ending_good        = EndingMusic(125, None,                      "audio/end_trans_good.ogg")
+
+default current_carriage_num = 0
+default came_from_ending = False
+default ending = None
 #-----------------------------------------------------------------------------------------------------------------------------------
 # VISUALS ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------
 
 # Transition between carriages management
 define transition_fade_in_time = 1
-define transition_hold_time = 5
+define transition_hold_time = 1
 define transition_fade_out_time = 1
 define transition_bg_color = '#000000'
 
@@ -177,7 +193,7 @@ default reach_through_done = False
 
 #Below ensures scaling musical thresholds based on how we tune the neutral and good endings
 define carriage_3_music_tiers = [
-    (0, "audio/studio_bed_loop.ogg"),
+    (0, "audio/c3_studio_bed_loop.ogg"),
     (2, "audio/studio_with_drums.ogg"),
     # (6, "audio/studio_third_layer.ogg"),
 ]
