@@ -79,7 +79,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show juno default at right
     with easeinright
 
-    cat {size=+5}"HIIISS!"{/size} # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
+    cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
     "The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
 
