@@ -14,11 +14,13 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show remy default at left
     with slow_dissolve
 
-    "As I follow Crow to a quieter carriage, I can't help but wonder how any of this is possible."
+    "As I follow Crow to a quieter- no, empty carriage-"
+    "-I can't help but wonder how any of this is possible."
     "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
+    "Why can't I remember-"
     cat "ekekek... mrrreow..."
-    "I hear a cat... on the train?"
     remy "Huh?"
+    "I hear a cat... on the train?"
 
     hide remy default
     hide crow default
