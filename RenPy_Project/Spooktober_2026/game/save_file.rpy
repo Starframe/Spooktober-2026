@@ -149,8 +149,8 @@ default remembers_alana = False
 
 ## Ending point thresholds
 # maybe a sum of madge and twins to then factor against these thresholds
-define ending_threshold_neutral = 3
-define ending_threshold_good = 5
+define ending_threshold_neutral = 11
+define ending_threshold_good = 21
 
 # INTRO
 default crow_intro_1_menuset = set()
