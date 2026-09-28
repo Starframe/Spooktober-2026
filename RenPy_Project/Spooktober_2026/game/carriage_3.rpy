@@ -272,8 +272,8 @@ label go_to_couch:
         $ holds_lucky_object = True
 
         "Warmth grazes the back of my head while I stare up at the ceiling, soaking in the memories locked in the couch."
-        juno "meow"
-        show juno default right
+        juno "Meow."
+        show juno default at right
         "Juno hops from the back of the couch with a gentle thup."
         "Executing a beautiful cat-cow stretch, Juno immediately starts pawing at a tear in the cushion."
 
@@ -698,8 +698,8 @@ label go_to_determine_outcome:
         linear 1.0 alpha 1.0
     with slow_dissolve
 
-    if ((madge_trust + twins_trust) / 2) >= ending_threshold_neutral:
-        if ((madge_trust + twins_trust) / 2) >= ending_threshold_good:
+    if ((juno_trust + madge_trust + twins_trust)) >= ending_threshold_neutral:
+        if ((juno_trust + madge_trust + twins_trust)) >= ending_threshold_good:
             crow "Hmm hm! I guess you really did know what you were doing." 
             crow "Found family... a very powerful thing indeed."
             $ play_studio_full_mix()
