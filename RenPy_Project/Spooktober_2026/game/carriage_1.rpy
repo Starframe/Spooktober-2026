@@ -799,7 +799,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
         "I can't go on!":
             remy "This is just too much."
             remy "I can't take it."
-            remy "Let me outta here!"
+            remy "{b}{size=+5}Let me outta here!{/size}{/b}"
             
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
             $ renpy.play(audio.door_open_sound)
