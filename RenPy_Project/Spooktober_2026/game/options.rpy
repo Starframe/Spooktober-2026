@@ -58,6 +58,11 @@ define gui.about = _p("""
 
 define build.name = "Lost_Tracks"
 
+## Web config. Disables/Enables browser specific input window
+## If False, Ren Py will use the custom input box defined by you, if true it will use browser functions to display an input window instead.
+define config.web_input = False
+
+
 
 ## Sounds and music ############################################################
 
@@ -119,6 +124,20 @@ define config.after_load_transition = None
 
 define config.end_game_transition = pixellate
 
+# Slow move transitions
+init python:
+    define.move_transitions("slow_move_1", 1.0)
+    define.move_transitions("slow_move_2", 2.0)
+
+define slow_enter_left = MoveTransition(3.0, enter=offscreenleft, enter_time_warp=_warper.easein)
+define slow_exit_right = MoveTransition(3.0, leave=offscreenright, leave_time_warp=_warper.easeout)
+
+define slow_dissolve = Dissolve(1.0)
+
+# Fade and flash transitions
+define fadehold = Fade(0.5, 1.0, 0.5)
+define flash = Fade(0.1, 0.0, 0.5, color="#fff")
+define blinking_light = MultipleTransition([False, flash, False, flash, False])
 
 ## A variable to set the transition used when the game starts does not exist.
 ## Instead, use a with statement after showing the initial scene.
