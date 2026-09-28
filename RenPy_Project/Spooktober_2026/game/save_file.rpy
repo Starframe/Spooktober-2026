@@ -62,7 +62,10 @@ define thoughts = Character("Remy (thinking)")
 define remy_message = Character("Remy (Message)")
 
 image remy default:
-    "remy_default"
+    "remy_default.png"
+
+image remy face:
+    "remy_face.png"
 
 # Crow
 define crow = Character("Crow")
