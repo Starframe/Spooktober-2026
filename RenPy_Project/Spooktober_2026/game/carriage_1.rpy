@@ -67,7 +67,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "It seems right but... why am I questioning that?"
 
     show remy default at left
-    with easeinleft
+    with slow_move_2inleft
     pause (1.0)
     
     show juno default at right
@@ -78,7 +78,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     pause (1.0)
 
     show juno default at right
-    with easeinright
+    with moveinright
 
     cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
@@ -592,10 +592,10 @@ label leave_juno_1: # Note: leaves this carriage early
     "Crow shrugs. We walk to the gangway door, trying to walk as far as possible from the cat to prevent scaring her further."
 
     hide crow default
-    with moveoutright
+    with slow_move_2outright
 
     show remy default at center
-    with move
+    with slow_move_1
 
     show juno default at left
     with slow_dissolve
@@ -604,10 +604,10 @@ label leave_juno_1: # Note: leaves this carriage early
     remy "I'm sorry, girlie..."
 
     show remy default at right
-    with move
+    with slow_move_1
     pause (1.0)
     hide remy default
-    with moveoutright
+    with slow_move_2outright
     
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
     $ renpy.play(audio.door_open_sound)
@@ -619,19 +619,19 @@ label leave_juno_1: # Note: leaves this carriage early
     pause (1.5)
 
     show crow default at left
-    with moveinleft
+    with slow_move_2inleft
     pause (0.5)
     show crow default at center
-    with move
+    with slow_move_1
 
     cat "Mrrrrreow...?"
 
     show remy default at left
-    with moveinleft
+    with slow_move_2inleft
     pause (0.5)
 
     show crow default at right
-    with move
+    with slow_move_1
 
     cat "......eow?"
         
