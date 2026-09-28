@@ -217,7 +217,9 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     
     "I ignore Crow's quip as I realize... her paw went {i}right through me{/i}."
     "I swear I felt the claws but... there's no marks."
-    "I know I'm dead but... that's so weird. I felt my pinch earlier plus now this but I'm incorporeal."
+    "I know I'm dead but... that's so weird."
+    "I felt my pinch earlier, but not that guy running through me."
+    "{i}But{/i} now this."
     
     remy "Goddamn... this is weird."
     crow "It's really not."
@@ -639,7 +641,7 @@ label leave_juno_1: # Note: leaves this carriage early
     hide remy default
     hide crow default
     with slow_dissolve
-    pause (1.0)
+    pause (2.0)
     
     jump carriage_1_end
 
@@ -691,6 +693,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     hide remy default
     hide crow default
     with slow_dissolve
+    pause (2.0)
        
     jump carriage_1_end
 
@@ -728,7 +731,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     crow "Maybe in the event she passes, but not now. She's got more life to live."
 
     hide crow default
-    with moveoutright
+    with slow_move_2outright
 
     "I look down at Juno. She looks back at me before jumping off my lap."
 
@@ -754,7 +757,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
     hide juno default
-    with moveoutright
+    with slow_dissolve
     pause (1.5)
 
     show crow default
@@ -769,6 +772,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     hide remy default
     hide crow default
     with slow_dissolve
+    pause (2.0)
 
     jump carriage_1_end
 
@@ -801,7 +805,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
         
         "I can't go on!":
             remy "This is just too much."
-            remy "I can't take it."
+            remy "{size=+2}I can't take it.{/size}"
             remy "{b}{size=+5}Let me outta here!{/size}{/b}"
             
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
