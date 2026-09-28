@@ -45,7 +45,7 @@ label carriage_3_start:
     scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
-    show crow default at center
+    show crow default at right
     with slow_dissolve
 
     

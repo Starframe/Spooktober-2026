@@ -92,12 +92,13 @@ label good_ending:
     with fade
 
     $ renpy.hide_screen("studio_layer_timer")
-    $ renpy.music.stop(channel="music", fadeout=0.0)   # the drop
-    pause 1.5
-    $ play_ending_transition(ending)
-    pause 5.0
 
     "The end."
+
+    $ wait_time = time_until_next_beat(ending)
+    $ renpy.pause(wait_time, hard=True)
+    $ play_ending_transition(ending)
+    $ renpy.pause(5.0, hard=True)
 
     call reset_run
 

@@ -818,6 +818,5 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             hide crow default
             with slow_dissolve
 
-            # TODO - Add audio and transition
             jump bad_ending
     

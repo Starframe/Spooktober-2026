@@ -62,7 +62,7 @@ init python:
             renpy.music.play(e.loop, channel="music", loop=True, fadeout=0.01, fadein=0.01)
 
     def play_ending_transition(e, next_loop=None):
-        renpy.music.play(e.transition, channel="music", fadeout=0.01, fadein=0.01)
+        renpy.music.play(e.transition, channel="music", loop=False, fadeout=0.01, fadein=0.01)
         if next_loop is not None:
             renpy.music.queue(next_loop, channel="music", loop=True)
 

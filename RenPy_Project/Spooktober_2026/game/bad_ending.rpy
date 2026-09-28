@@ -46,6 +46,11 @@ label bad_ending:
 
     "The end."
     
+    $ wait_time = time_until_next_beat(ending)
+    $ renpy.pause(wait_time, hard=True)
+    $ play_ending_transition(ending)
+    $ renpy.pause(5.0, hard=True)
+    
     call reset_run
     return
 
