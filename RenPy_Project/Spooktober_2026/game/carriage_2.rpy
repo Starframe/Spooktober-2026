@@ -640,10 +640,13 @@ label carriage_2_end:
             remy "{b}{size=+5}Let me out!{/size}{/b}"
             
             "With a quiet look of disappointment, Crow ushers me toward another door."
+            $ renpy.play(audio.door_open_sound)
             "Strange, I've never noticed that one before."
+            pause(0.5)
             "Hastily, I make my way through it without saying goodbye."
 
             hide remy default
             with moveoutleft
+            $ renpy.play(audio.door_close_sound)
             
             jump bad_ending

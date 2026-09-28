@@ -211,7 +211,7 @@ label meet_crow_1:
             
             jump intro_response_1
 
-        "Press Crow about your memory" if intro_memory_question == 1:
+        "Press Crow about your memory." if intro_memory_question == 1:
             $ intro_memory_question += 1
             remy "What's all this shade about my memory, huh?"
             
@@ -348,6 +348,8 @@ label intro_end:
             
             "We go through the gangway door."
 
+            $ renpy.play(audio.door_open_sound)
+
             hide crow default
             hide remy default
             with slow_dissolve
@@ -381,6 +383,7 @@ label intro_end:
             remy "Fine, I guess."
             
             "In silence, we go through the gangway door."
+            $ renpy.play(audio.door_open_sound)
             
             hide crow default
             hide remy default

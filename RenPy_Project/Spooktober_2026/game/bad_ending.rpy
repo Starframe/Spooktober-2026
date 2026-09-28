@@ -45,15 +45,8 @@ label bad_ending:
     with fade
 
     "The end."
-
-    jump ending_back_to_carriage_1
-
-label ending_back_to_carriage_1:
-    $ wait_time = time_until_next_beat(ending)
-    pause wait_time
-    $ play_ending_transition(ending, carriage_1.music_loop)
+    
     call reset_run
-    $ came_from_ending = True
     return
 
 label reset_run:
