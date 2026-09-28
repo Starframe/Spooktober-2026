@@ -215,10 +215,9 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     
     crow "Well, what did you expect to happen? She was demanding you piss off."
     
-    "I ignore Crow's quip as I realize... that didn't actually hurt."
-    "I didn't actually feel that."
-    "It's as if her paw passed {i}right through my hand{/i}."
-    "I know I'm dead but... that's so weird. I don't have a sense of touch despite my augmentation..."
+    "I ignore Crow's quip as I realize... her paw went {i}right through me{/i}."
+    "I swear I felt the claws but... there's no marks."
+    "I know I'm dead but... that's so weird. I felt my pinch earlier plus now this but I'm incorporeal."
     
     remy "Goddamn... this is weird."
     crow "It's really not."
