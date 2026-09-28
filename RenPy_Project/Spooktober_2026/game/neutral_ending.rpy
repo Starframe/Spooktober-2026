@@ -41,4 +41,6 @@ label neutral_ending:
 
     "The end."
 
+    call reset_run
+
     return

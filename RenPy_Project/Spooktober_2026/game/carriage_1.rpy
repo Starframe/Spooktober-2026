@@ -1,10 +1,8 @@
 label carriage_1_start: # assume all characters present are set to hidden at load
-    if came_from_ending:
-        $ came_from_ending = False
-    else:
-        $ wait_time = time_until_next_beat(carriage_0)
-        pause wait_time
-        $ transition_to_next_carriage(carriage_0, carriage_1)
+
+    $ wait_time = time_until_next_beat(carriage_0)
+    pause wait_time
+    $ transition_to_next_carriage(carriage_0, carriage_1)
 
     scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
@@ -610,7 +608,8 @@ label leave_juno_1: # Note: leaves this carriage early
     with moveoutright
     
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
-    
+    $ renpy.play(audio.door_open_sound)
+
     cat "Mrreow?" # "Wait... only they would call me that..."
 
     hide juno default
@@ -683,6 +682,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     remy "{i}Sigh.{/i}"
     
     "With a quiet chuckle, Crow opens the next gangway door."
+    $ renpy.play(audio.door_open_sound)
     
     hide crow default
     with moveoutright
@@ -760,6 +760,8 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "I stand up and look to Crow, who's already at the end of the carriage."
     "As Crow opens the next gangway door, I hear her robotic snores. It's a familiar sound."
+    $ renpy.play(audio.door_open_sound)
+
     "Her snores fade as we walk through the door."
 
     hide crow default
@@ -786,6 +788,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             remy "Ok."
             
             "I quietly follow Crow to the next carriage."
+            $ renpy.play(audio.door_open_sound)
             
             hide crow default
             hide remy default
@@ -799,7 +802,11 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             remy "Let me outta here!"
             
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
+            $ renpy.play(audio.door_open_sound)
+            pause(1.0)
+
             "Hastily, I make my way through it without saying goodbye."
+            $ renpy.play(audio.door_close_sound)
             
             hide crow default
             with slow_dissolve

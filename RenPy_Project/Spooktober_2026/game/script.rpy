@@ -348,6 +348,8 @@ label intro_end:
             
             "We go through the gangway door."
 
+            $ renpy.play(audio.door_open_sound)
+
             hide crow default
             hide remy default
             with slow_dissolve
@@ -381,6 +383,7 @@ label intro_end:
             remy "Fine, I guess."
             
             "In silence, we go through the gangway door."
+            $ renpy.play(audio.door_open_sound)
             
             hide crow default
             hide remy default

@@ -15,7 +15,7 @@ init python:
 define carriage_0 = Carriage(0, 85, "audio/c0_loop.ogg", "audio/c0_transition.ogg", 0.01, 0.01) #main menu/intro
 define carriage_1 = Carriage(1, 85, "audio/c1_loop.ogg", "audio/c1_transition.ogg", 0.01, 0.01)
 define carriage_2 = Carriage(2, 100, "audio/c2_loop.ogg", "audio/c2_transition.ogg", 0.01, 0.01)
-define carriage_3 = Carriage(3, 125, "audio/c3_studio_bed_loop.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
+define carriage_3 = Carriage(3, 125, "audio/c3_studio_loop_bed.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
 
 init python:
     class EndingMusic():
@@ -34,6 +34,11 @@ define ending_good        = EndingMusic(125, None,                      "audio/e
 default current_carriage_num = 0
 default came_from_ending = False
 default ending = None
+
+define audio.door_open_sound = "<volume 1.0>audio/sfx_door_open.ogg"
+define audio.door_close_sound = "<volume 1.0>audio/sfx_door_close.ogg"
+
+
 #-----------------------------------------------------------------------------------------------------------------------------------
 # VISUALS ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------

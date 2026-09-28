@@ -14,7 +14,7 @@ init python:
             channel='music',
             fadeout=from_carriage.transition_fade_out_duration,
             fadein=from_carriage.transition_fade_in_duration)
-        renpy.music.queue(to_carriage.music_loop, channel='music', loop=True)
+        renpy.music.queue(to_carriage.music_loop, channel='music', loop=True, clear_queue=False)
 
     def apply_studio_layer(target, fadein=0.05):
         current = renpy.music.get_playing(channel="music") or ""

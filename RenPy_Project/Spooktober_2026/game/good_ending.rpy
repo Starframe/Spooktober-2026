@@ -91,11 +91,14 @@ label good_ending:
     scene black
     with fade
 
+    $ renpy.hide_screen("studio_layer_timer")
     $ renpy.music.stop(channel="music", fadeout=0.0)   # the drop
     pause 1.5
     $ play_ending_transition(ending)
-    pause 5.0 # Will need to update to the length of our transition clip
+    pause 5.0
 
     "The end."
+
+    call reset_run
 
     return
