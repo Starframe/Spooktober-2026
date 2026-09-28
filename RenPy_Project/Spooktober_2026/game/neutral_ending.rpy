@@ -9,7 +9,7 @@ label neutral_ending:
     show remy default at center
     with slow_dissolve
 
-    "The train has finally come to a stop."
+    "The train has finally come to a stop." # Train coming to a stop sound #TODO - Clara
     "I guess I should get off here if I want to move on."
     "Crow looks at me expectantly."
     "It's dark outside, not a single trace of light."

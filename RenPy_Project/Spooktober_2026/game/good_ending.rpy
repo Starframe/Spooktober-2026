@@ -9,7 +9,7 @@ label good_ending:
     show remy default at center
     with slow_dissolve
 
-    "The train slowly comes to a halt."
+    "The train slowly comes to a halt." # Train coming to a stop sound #TODO - Clara
     "Looks like I made it to my next stop after all."
     "I stretch my arms out and yawn."
     "It's been a long journey, but am I ready to leave it all behind?"
@@ -22,7 +22,7 @@ label good_ending:
     with slow_dissolve
 
     "From afar, I see Juno, resting happily with the spring in her mouth."
-    "She peers in my direction and lets out a soft meow as the toy drops to the ground."
+    "She peers in my direction and lets out a soft meow as the toy drops to the ground." # Cat meow #TODO - Clara
 
     hide juno toy # Placeholder name
     with slow_dissolve
@@ -31,7 +31,7 @@ label good_ending:
     show madge default
     with slow_dissolve
 
-    "Aunt Madge on the other hand is still fast asleep, though she appears more at ease now."
+    "Aunt Madge on the other hand is still fast asleep, though she appears more at ease now." # Woman snoring #TODO - Clara
     "The phone is nowhere in sight."
     "Maybe she'll be better off without it."
 
@@ -43,7 +43,7 @@ label good_ending:
     show ambrose default at right
     with slow_dissolve
 
-    "Closest to me are Alana and Ambrose, hunched over the desk, giggling excitedly to each other."
+    "Closest to me are Alana and Ambrose, hunched over the desk, giggling excitedly to each other." # Maybe a sound that's tied to them from Carriage 3 that you can reuse here? #TODO - Clara
     "They share a pair of headphones and an inside secret only they know."
 
     hide alana default

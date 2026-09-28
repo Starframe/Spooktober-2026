@@ -51,9 +51,9 @@ label carriage_2_start:
     
     with blinking_light
     
-    "I can just about make out the faint strains of music coming from it."
+    "I can just about make out the faint strains of music coming from it." # Phone ring tone (it should be rather faint since it's far away here) #TODO - Clara
     "It sounds like a song I might recognize."
-    "Over in the distance, an older woman has drifted off to sleep." 
+    "Over in the distance, an older woman has drifted off to sleep." # Woman snoring #TODO - Clara
     "She's probably exhausted at this late hour from all the festivities."
     "Her snoring carries across the carriage, coming and going like waves."
 
@@ -112,7 +112,7 @@ label go_to_woman:
     show madge costume at right
     with slow_dissolve
 
-    "I tread over lightly to the sleeping woman, taking care not to disturb her."
+    "I tread over lightly to the sleeping woman, taking care not to disturb her." # Woman snoring #TODO - Clara
     "Her head bobs in time to the heavy rattling in her throat."
     "Every now and then, she mutters a slew of words fervently like a prayer."
     "What makes it comical is that she's wearing a set of devil horns and a red cape."
@@ -124,15 +124,15 @@ label go_to_woman:
     remy "How long ago was that?"
     remy "Wait, do I know this lady?"
 
-    "A loud snore breaks me out of my reverie."
+    "A loud snore breaks me out of my reverie." # Woman snoring (if possible loud and sharp) #TODO - Clara
 
     if remembers_madge == True:
-        sleeping_woman "zZZzzzZZ..."
+        sleeping_woman "zZZzzzZZ..." # Woman snoring (Note: I'm putting this in every zzz line, but not sure if that's too much and gets annoying. I'll let you decide.) #TODO - Clara
         sleeping_woman "Maybe those twins could help."
         sleeping_woman "Weren't you together with..."
-        sleeping_woman "Zzzz-ZZZ?"
+        sleeping_woman "Zzzz-ZZZ?" # Woman snoring #TODO - Clara
         sleeping_woman "Music..."
-        sleeping_woman "zzZZ..."
+        sleeping_woman "zzZZ..." # Woman snoring #TODO - Clara
 
         "And then it hits me."
 
@@ -175,24 +175,24 @@ label go_to_woman:
         jump go_to_carriage_2_interlude
 
     else:
-        sleeping_woman "zzzZZZ..."
+        sleeping_woman "zzzZZZ..." # Woman snoring #TODO - Clara
         sleeping_woman "Were you out late with those kids again?"
-        sleeping_woman "zZZzzz..."
+        sleeping_woman "zZZzzz..." # Woman snoring #TODO - Clara
         sleeping_woman "They're bad news."
-        sleeping_woman "Zzzz-ZZzzz..."
+        sleeping_woman "Zzzz-ZZzzz..." # Woman snoring #TODO - Clara
         sleeping_woman "Especially Al..."
-        sleeping_woman "zzZZ..."
+        sleeping_woman "zzZZ..." # Woman snoring #TODO - Clara
         sleeping_woman "That electronic racket..."
         sleeping_woman "N-n-noise..."
         sleeping_woman "Back in my day..."
-        sleeping_woman "ZZZ-Zzzz..."
+        sleeping_woman "ZZZ-Zzzz..." # Woman snoring #TODO - Clara
 
         remy "Hello?"
         remy "{b}{size=+5}Hellooo?{/size}{/b}"
         remy "Can you hear me?"
 
         "She doesn't respond."
-        "Turning away, she continues sleeping."
+        "Turning away, she continues sleeping." # Woman snoring #TODO - Clara
 
         hide madge costume
         hide remy default
@@ -206,8 +206,8 @@ label go_to_light:
     show remy default at left
     with slow_move_2inleft
 
-    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light
-    "The notes grow sharper and more intense as I arrive."
+    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light # Phone ring tone #TODO - Clara
+    "The notes grow sharper and more intense as I arrive." # Phone ring tone (louder and clearer) #TODO - Clara
     "{i}'What'cha listenin' to?'{/i}"
     "{i}'Elevator music?'{/i}"
     "The accusation rings loud and clear in my ears, and I clench my fists."
@@ -229,7 +229,7 @@ label go_to_light:
     remy "There's better ways to hit up your friends."
     remy "Hmm... there's one missed call."
 
-    with hpunch # Phone vibrating sound
+    with hpunch # Phone vibrating sound #TODO - Clara
     pause(0.5)
 
     remy "Oh, a new message?"
@@ -282,7 +282,7 @@ label open_phone:
     remy "Thanks, {i}Madge{/i}."
     remy "Whoever you are."
 
-    with hpunch # Phone vibrating sound
+    with hpunch # Phone vibrating sound #TODO - Clara
     pause(0.5)
 
     show madge unknown at right # Placeholder name

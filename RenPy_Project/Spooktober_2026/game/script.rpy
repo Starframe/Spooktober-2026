@@ -46,7 +46,7 @@ label start:
     "This ugly megalopolis of concrete, smoke and metal."
     "I watch it breathe."
 
-    "All of a sudden, a commotion erupts."
+    "All of a sudden, a commotion erupts." # Commotion noise #TODO - Clara
 
     show remy default at left
     with move
@@ -66,7 +66,7 @@ label start:
 
 
 label check_commotion:
-    "I get up from my seat and head over to the source of the commotion."
+    "I get up from my seat and head over to the source of the commotion." # Commotion noise (gets louder) #TODO - Clara
     "Turns out it's just a bunch of drunk kids fighting over scrap."
     "At some point, they reach a stalemate, to the other passengers' relief."
     "Until one of them comes charging in my direction, electricity sparking from his eyes with rage."
