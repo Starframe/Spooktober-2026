@@ -68,7 +68,7 @@ image remy default:
 define crow = Character("Crow")
 
 image crow default:
-    "pc_default.png"
+    "crow_default.png"
 
 # Juno
 define juno = Character("Juno")
@@ -85,6 +85,9 @@ image madge default:
 
 image madge costume:
     "madge_costume.png"
+
+image madge icon:
+    "madge_icon.png"
 
 # Ambrose
 define ambrose = Character("Ambrose")
