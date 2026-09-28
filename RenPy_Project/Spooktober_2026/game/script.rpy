@@ -211,7 +211,7 @@ label meet_crow_1:
             
             jump intro_response_1
 
-        "Press Crow about your memory" if intro_memory_question == 1:
+        "Press Crow about your memory." if intro_memory_question == 1:
             $ intro_memory_question += 1
             remy "What's all this shade about my memory, huh?"
             
