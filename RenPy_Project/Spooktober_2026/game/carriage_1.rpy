@@ -31,7 +31,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "It's sitting on seat close to the next gangway door."
     "A portion of the cat has white fur, possibly synthetic."
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
-    "The cat focusing at something under the opposite seat."
+    "The cat focusing on something under the opposite seat."
     "I can't see what it sees. Its tail is impatiently flicking back and forth."
     "That's cute as shit."
 
@@ -112,9 +112,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "She's been staring daggers at me the whole time."
 
     hide crow default
-    with moveoutright
-    pause (1.0)
-
+    with slow_move_2outright
+    
     show juno default at right
     with moveinright
     
