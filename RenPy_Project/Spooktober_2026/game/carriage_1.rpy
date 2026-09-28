@@ -16,8 +16,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     "As I follow Crow to a quieter- no, empty carriage-"
     "-I can't help but wonder how any of this is possible."
-    "Why {i}can't{/i} I remember how I got here? Why {i}can't{/i} I remember the past day?"
-    "Why can't I remember-"
+    "Why can't I remember how I got here? Why can't I remember the previous day?"
+    "Why {i}can't{/i} I remember-"
     cat "ekekek... mrrreow..."
     remy "Huh?"
     "I hear a cat... on the train?"
@@ -29,7 +29,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show juno default at center
     with slow_dissolve
 
-    "I look past Crow's left to see a tuxedo cat dressed as a witch."
+    "I look past Crow to see a tuxedo cat dressed as a witch."
     "It's sitting on seat close to the next gangway door."
     "A portion of the cat has white fur, possibly synthetic."
     "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
