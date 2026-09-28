@@ -7,12 +7,15 @@
     with Pause(2)
 
     hide splash spooktober with teleport
+    with Pause(1)
+
+    scene grey with dissolve
+    with Pause(1)
+
+    show splash logo with dissolve
     with Pause(2)
 
-    show text "{size=+33}{color=#36CDD4}LOST TRACKS{/color}" with dissolve
-    with Pause(2)
-
-    hide text with teleport
+    hide splash logo with teleport
     with Pause(1)
 
     with teleport
