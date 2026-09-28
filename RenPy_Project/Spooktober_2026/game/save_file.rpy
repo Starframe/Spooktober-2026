@@ -77,6 +77,9 @@ image remy glitch:
 image remy face:
     "remy_face.png"
 
+image remy face fullbody:
+    "remy_face_fullbody.png"
+
 # Crow
 define crow = Character("Crow")
 

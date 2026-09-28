@@ -6,14 +6,24 @@ label neutral_ending:
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
     # If there's no time to do a different train background for the ending, we can use bg train_start.
 
-    show remy default at center
+    show remy default at left
     with slow_dissolve
 
     "The train has finally come to a stop." # Train coming to a stop sound #TODO - Clara
     "I guess I should get off here if I want to move on."
+
+    show crow default at right
+    with slow_dissolve
+
     "Crow looks at me expectantly."
     "It's dark outside, not a single trace of light."
     "Should I go?"
+
+    hide crow default
+    with slow_dissolve
+
+    show remy default at center
+    with slow_move_2
 
     "I understand now, what Crow was trying to show me."
     "That I have no place among the living."
