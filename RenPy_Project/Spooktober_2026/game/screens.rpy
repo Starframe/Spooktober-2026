@@ -373,8 +373,15 @@ screen navigation():
     vbox:
 
         spacing gui.button_group_spacing
-        yalign 0.5
+        #yalign 1.0
         xpos gui.navigation_xpos
+        ypos 157
+        
+        if main_menu:
+            vbox:
+                add logo_menu:
+                    xalign 0.0
+                    #xysize (500,500)
 
         vbox:
             style_prefix "navigation" 
