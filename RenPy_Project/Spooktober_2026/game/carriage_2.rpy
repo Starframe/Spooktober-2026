@@ -285,7 +285,7 @@ label open_phone:
     with hpunch # Phone vibrating sound #TODO - Clara
     pause(0.5)
 
-    show madge unknown at right # Placeholder name
+    show madge icon at right
     with slow_dissolve
 
     unknown_message "It's been over a year now."
@@ -334,7 +334,7 @@ label open_phone:
             $ madge_trust -= 1
 
             hide remy default
-            hide madge unknown # Placeholder name
+            hide madge icon
             with slow_dissolve
 
             jump go_to_carriage_2_interlude
@@ -395,7 +395,7 @@ label phone_section_1:
             "Phone disconnects." with slow_teleport_1
             
             hide remy default
-            hide madge unknown # Placeholder name
+            hide madge icon
             with slow_dissolve
 
             jump go_to_carriage_2_interlude
@@ -453,7 +453,7 @@ label phone_section_2:
             "Phone disconnects." with slow_teleport_1
 
             hide remy default
-            hide madge unknown # Placeholder name
+            hide madge icon
             with slow_dissolve
 
             jump go_to_carriage_2_interlude
@@ -481,7 +481,7 @@ label phone_section_3:
             remy_message "And I'll be here too, just not in the way you're used to."
             remy_message "But didn't you always say, {i}'Goodbyes aren't forever'{/i}?"
 
-            hide madge unknown # Placeholder name
+            hide madge icon
 
             show madge default at right
             with slow_dissolve
@@ -523,7 +523,7 @@ label phone_section_3:
             "Phone disconnects." with slow_teleport_1
 
             hide remy default
-            hide madge unknown # Placeholder name
+            hide madge icon
             with slow_dissolve
 
             jump go_to_carriage_2_interlude
@@ -539,7 +539,7 @@ label phone_section_3:
                 "Phone disconnects." with slow_teleport_1
 
                 hide remy default
-                hide madge unknown # Placeholder name
+                hide madge icon
                 with slow_dissolve
 
                 jump go_to_carriage_2_interlude
@@ -551,7 +551,7 @@ label phone_section_3:
                 "Phone disconnects." with slow_teleport_1
 
                 hide remy default
-                hide madge unknown # Placeholder name
+                hide madge icon
                 with slow_dissolve
 
                 jump go_to_carriage_2_interlude
