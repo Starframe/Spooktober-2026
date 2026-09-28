@@ -54,6 +54,11 @@ define slow_exit_right = MoveTransition(3.0, leave=offscreenright, leave_time_wa
 
 define slow_dissolve = Dissolve(1.0)
 
+# Fade and flash transitions
+define fadehold = Fade(0.5, 1.0, 0.5)
+define flash = Fade(0.1, 0.0, 0.5, color="#fff")
+define blinking_light = MultipleTransition([False, flash, False, flash, False])
+
 image splash spooktober:
     "splash_spooktober.png"
 
@@ -108,10 +113,8 @@ image alana default:
 image alana costume:
     "alana_costume.png"
 
-# Cat
-define cat = Character("Cat")
-
 # One-off / Secondary
+define cat = Character("Cat")
 define unknown_message = Character("Unknown (Message)")
 define sleeping_woman = Character("Sleeping Woman")
 

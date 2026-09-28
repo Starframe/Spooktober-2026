@@ -7,7 +7,12 @@ label carriage_2_start:
     scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
 
+    show crow default at right
+    with slow_move_2inleft
 
+    show remy default at left
+    with slow_move_2inleft
+    
     "I step into the second carriage, trailing after Crow."
     "Having been through the first, you'd think I know exactly what to expect."
     "But I was still hesitant."
@@ -38,38 +43,75 @@ label carriage_2_start:
     crow "See if anything in here jogs your memory, even a little."
     crow "Chop-chop, time's a wastin'."
 
+    hide crow default
+    with slow_move_2outright
+
     "Then, I'm left on my own as my senses adjust to the surroundings."
     "A bright light flashes repeatedly from a seat nearby."
+    
+    with blinking_light
+    
     "I can just about make out the faint strains of music coming from it."
     "It sounds like a song I might recognize."
-    "Over in the distance, an older woman has drifted off to sleep."
+    "Over in the distance, an older woman has drifted off to sleep." 
     "She's probably exhausted at this late hour from all the festivities."
     "Her snoring carries across the carriage, coming and going like waves."
 
-    menu carriage_2_actions: # Player can do two actions within the scene. Other actions not taken are lost afterward.
+label carriage_2_actions:
+
+    show remy default at center
+    with fadehold
+
+    menu: # Player can do two actions within the scene. Other actions not taken are lost afterward.
         set carriage_2_menuset
 
         "Check on the sleeping woman." if carriage_2_actions_taken == 1:
             $ carriage_2_actions_taken += 1
             $ madge_trust += 1
+
+            hide remy default
+            with slow_dissolve
+            pause(1.0)
+
             jump go_to_woman
 
         "Investigate the flashing light.":
             $ carriage_2_actions_taken += 1
             $ madge_trust += 2
+
+            hide remy default
+            with slow_dissolve
+            pause(1.0)
+
             jump go_to_light
 
         "Wait and see if anything transpires.":
             $ carriage_2_actions_taken += 1
+            
+            hide remy default
+            with slow_dissolve
+
             jump go_to_carriage_2_interlude
 
         "Complain to Crow.":
             $ carriage_2_actions_taken += 1
             $ madge_trust -= 1
+
+            hide remy default
+            with slow_dissolve
+            pause(1.0)
+
             jump go_to_crow_2
 
 
 label go_to_woman:
+
+    show remy default at left
+    with slow_enter_left
+
+    show madge costume at right
+    with slow_dissolve
+
     "I tread over lightly to the sleeping woman, taking care not to disturb her."
     "Her head bobs in time to the heavy rattling in her throat."
     "Every now and then, she mutters a slew of words fervently like a prayer."
@@ -95,6 +137,18 @@ label go_to_woman:
         "And then it hits me."
 
         remy "Aunt Madge!"
+
+        show black with dissolve
+        pause 0.1
+        hide black with dissolve
+        pause 0.2
+        show black with dissolve
+        pause 0.3
+        hide black with dissolve
+        pause 0.2
+        show black with dissolve
+        pause 1.0
+        hide black with dissolve
         
         "She jolts awake, eyes darting around frantically."
 
@@ -114,6 +168,10 @@ label go_to_woman:
 
         "Releasing a deep breath, she closes her eyes and falls back to sleep peacefully."
 
+        hide madge costume
+        hide remy default
+        with slow_dissolve
+
         jump go_to_carriage_2_interlude
 
     else:
@@ -130,17 +188,25 @@ label go_to_woman:
         sleeping_woman "ZZZ-Zzzz..."
 
         remy "Hello?"
-        remy "{size=+5}Hellooo?{/size}"
+        remy "{b}{size=+5}Hellooo?{/size}{/b}"
         remy "Can you hear me?"
 
         "She doesn't respond."
         "Turning away, she continues sleeping."
 
+        hide madge costume
+        hide remy default
+        with slow_dissolve
+
         jump go_to_carriage_2_interlude
 
 
 label go_to_light:
-    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop."
+
+    show remy default at left
+    with slow_move_2inleft
+
+    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light
     "The notes grow sharper and more intense as I arrive."
     "{i}'What'cha listenin' to?'{/i}"
     "{i}'Elevator music?'{/i}"
@@ -150,9 +216,12 @@ label go_to_light:
     "Save for the sleeping woman at the back and Crow, who's eyeing me curiously."
     "I wonder what that's all about."
 
-    scene bg phone # (POTENTIAL PLACEHOLDER) Will finalize more later.
+    scene bg phone with fadehold # Placeholder name
+    
+    show remy default at left
+    with slow_dissolve
 
-    remy "Is that... an old phone...?"
+    remy "Is that... {i}an old phone{/i}...?"
     remy "Wow, when was the last time I saw one of these?"
     remy "No one really uses them anymore."
     remy "It's either holos or neurals nowadays..."
@@ -160,7 +229,8 @@ label go_to_light:
     remy "There's better ways to hit up your friends."
     remy "Hmm... there's one missed call."
 
-    show phone vibrates # (POTENTIAL PLACEHOLDER) Will finalize more later.
+    with hpunch # Phone vibrating sound
+    pause(0.5)
 
     remy "Oh, a new message?"
     remy "I really shouldn't pry..."
@@ -189,12 +259,18 @@ label go_to_light:
 
                         remy "Well, I guess that's enough fun for tonight."
 
+                        hide remy default
+                        with slow_dissolve
+
                         jump go_to_carriage_2_interlude
 
         "Leave the phone alone.":
             $ madge_trust -= 1
 
             remy "I don't have any use for this junk."
+
+            hide remy default
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -206,14 +282,18 @@ label open_phone:
     remy "Thanks, {i}Madge{/i}."
     remy "Whoever you are."
 
+    with hpunch # Phone vibrating sound
+    pause(0.5)
+
+    show madge unknown at right # Placeholder name
+    with slow_dissolve
+
     unknown_message "It's been over a year now."
     unknown_message "Can you believe it?"
     unknown_message "Time flies."
 
     remy "No shit."
     remy "{i}Wait{/i}, who's this?"
-
-    show phone vibrates # (POTENTIAL PLACEHOLDER) Will finalize more later.
 
     unknown_message "I wish I could see you again..."
     unknown_message "Just once."
@@ -223,8 +303,8 @@ label open_phone:
 
     unknown_message "I feel as if I'm forgetting pieces of you."
     unknown_message "How you look like gets blurrier in my head."
-    unknown_message "Your features..."
-    unknown_message "Eroding like a weathered rock..."
+    unknown_message "Your features..." with slow_teleport_1
+    unknown_message "Eroding like a weathered rock..." with slow_teleport_2
 
     menu phone_response_1:
         "Find out the stranger's identity.":
@@ -252,6 +332,10 @@ label open_phone:
 
         "Put down the phone and leave.":
             $ madge_trust -= 1
+
+            hide remy default
+            hide madge unknown # Placeholder name
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -308,7 +392,11 @@ label phone_section_1:
             unknown_message "I understand."
             unknown_message "After everything that happened, you probably don't want to speak with me again."
 
-            "Phone disconnects."
+            "Phone disconnects." with slow_teleport_1
+            
+            hide remy default
+            hide madge unknown # Placeholder name
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -362,7 +450,11 @@ label phone_section_2:
             unknown_message "I'm so sorry."
             unknown_message "Please forgive me."
 
-            "Phone disconnects."
+            "Phone disconnects." with slow_teleport_1
+
+            hide remy default
+            hide madge unknown # Placeholder name
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -389,6 +481,11 @@ label phone_section_3:
             remy_message "And I'll be here too, just not in the way you're used to."
             remy_message "But didn't you always say, {i}'Goodbyes aren't forever'{/i}?"
 
+            hide madge unknown # Placeholder name
+
+            show madge default at right
+            with slow_dissolve
+
             madge_message "Remy!"
             madge_message "You finally recall everything now, don't you?"
             madge_message "It's been ages where I've felt nothing but grief."
@@ -405,7 +502,11 @@ label phone_section_3:
             madge_message "Well, goodbye, {i}boo{/i}..."
             madge_message "But not forever."
 
-            "Phone disconnects."
+            "Phone disconnects." with slow_teleport_1
+
+            hide remy default
+            hide madge default
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -419,7 +520,11 @@ label phone_section_3:
             unknown_message "You'll answer back."
             unknown_message "Won't you?"
 
-            "Phone disconnects."
+            "Phone disconnects." with slow_teleport_1
+
+            hide remy default
+            hide madge unknown # Placeholder name
+            with slow_dissolve
 
             jump go_to_carriage_2_interlude
 
@@ -431,7 +536,11 @@ label phone_section_3:
                 unknown_message "There's never been anyone at the end of the line."
                 unknown_message "I'm all alone."
 
-                "Phone disconnects."
+                "Phone disconnects." with slow_teleport_1
+
+                hide remy default
+                hide madge unknown # Placeholder name
+                with slow_dissolve
 
                 jump go_to_carriage_2_interlude
 
@@ -439,12 +548,19 @@ label phone_section_3:
                 unknown_message "I guess that's it, then?"
                 unknown_message "We didn't even get to say goodbye."
 
-                "Phone disconnects."
+                "Phone disconnects." with slow_teleport_1
+
+                hide remy default
+                hide madge unknown # Placeholder name
+                with slow_dissolve
 
                 jump go_to_carriage_2_interlude
 
 
 label go_to_carriage_2_interlude:
+
+    scene bg carriage_2 with fadehold
+
     "The train rumbles, rocking and swaying gently to its side."
 
     if carriage_2_actions_taken <= 1:
@@ -458,18 +574,24 @@ label go_to_carriage_2_interlude:
         "Crow's whistling echoes around the corner."
         "It's time."
 
-
         jump carriage_2_end
 
 
 label go_to_crow_2:
+
+    show crow default at right
+    with slow_dissolve
+
+    show remy default at left
+    with slow_move_2inleft
+
     "I confront Crow, demanding to know what the deal is."
 
     remy "Hey, what's up with all this cryptic bullshit, huh?"
     remy "Why do I have to go around like Scooby-Doo and figure out some mystery case?"
     remy "Oh, is this what this is?"
     remy "A murder mystery?"
-    remy "Hah!"
+    remy "{size=+5}Hah!{/size}"
     remy "You got me."
     remy "Gimme a break already."
 
@@ -482,10 +604,19 @@ label go_to_crow_2:
     "Crow activates an integrated digital audio workstation."
     "Listening intently, Crow ignores you."
 
+    hide crow default
+    hide remy default
+    with slow_dissolve
+
     jump go_to_carriage_2_interlude
 
 
 label carriage_2_end:
+
+    show crow default at right
+    show remy default at left
+    with slow_dissolve
+
     crow "I'm afraid that's all you have for this carriage."
     crow "I hope you're slowly piecing things together, but we need to press on."
     
@@ -496,16 +627,23 @@ label carriage_2_end:
             remy "Gotcha."
             
             "I nod curtly and continue, accepting what fate has next in store for me."
+
+            hide crow default
+            hide remy default
+            with slow_dissolve
             
             jump carriage_3_start
         
         "Stop, I want to leave!":
             remy "This is just too much."
             remy "I can't take it."
-            remy "{size=+5}Let me out!{/size}"
+            remy "{b}{size=+5}Let me out!{/size}{/b}"
             
             "With a quiet look of disappointment, Crow ushers me toward another door."
             "Strange, I've never noticed that one before."
             "Hastily, I make my way through it without saying goodbye."
+
+            hide remy default
+            with moveoutleft
             
             jump bad_ending

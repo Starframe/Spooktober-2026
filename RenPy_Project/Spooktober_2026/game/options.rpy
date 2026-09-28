@@ -89,7 +89,11 @@ define config.main_menu_music = "audio/main_menu.ogg"
 ## These variables set transitions that are used when certain events occur.
 ## Each variable should be set to a transition, or None to indicate that no
 ## transition should be used.
+
 define teleport = ImageDissolve("imagedissolve teleport.png", 0.5,1)
+define slow_teleport_1 = ImageDissolve("imagedissolve teleport.png", 1,2)
+define slow_teleport_2 = ImageDissolve("imagedissolve teleport.png", 2,3)
+
 
 ## Entering or exiting the game menu.
 
