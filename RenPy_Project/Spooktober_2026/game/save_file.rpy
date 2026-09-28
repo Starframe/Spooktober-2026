@@ -69,6 +69,9 @@ define remy_message = Character("Remy (Message)")
 image remy default:
     "remy_default.png"
 
+image remy glitch:
+    "remy_glitch.png"
+
 image remy face:
     "remy_face.png"
 

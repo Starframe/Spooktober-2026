@@ -6,7 +6,7 @@ label good_ending:
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
     # If there's no time to do a different train background for the ending, we can use bg train_start.
 
-    show remy default at center
+    show remy face at center
     with slow_dissolve
 
     "The train slowly comes to a halt." # Train coming to a stop sound #TODO - Clara
@@ -14,7 +14,7 @@ label good_ending:
     "I stretch my arms out and yawn."
     "It's been a long journey, but am I ready to leave it all behind?"
 
-    hide remy default
+    hide remy face
     with slow_dissolve
     pause(0.5)
 
@@ -51,7 +51,7 @@ label good_ending:
     with slow_dissolve
     pause(0.5)
 
-    show remy default at left
+    show remy face at left
     with slow_dissolve
 
     "I still can't believe it."
@@ -80,12 +80,12 @@ label good_ending:
 
     "Climbing down the steps of the train, I wade into the dense night..."
 
-    show remy default at right
+    show remy face at right
     with slow_move_2
 
     "Letting the darkness engulf me and take me home."
 
-    hide remy default
+    hide remy face
     with slow_dissolve
 
     scene black
