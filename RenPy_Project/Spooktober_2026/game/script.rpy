@@ -142,8 +142,8 @@ label meet_crow_1:
 
     "I freeze on the spot like a deer in headlights."
     "The person, {i}no{/i}, creature, towers over me, like a gargantuan dark cloud."
-    "Dressed like a member of the corvid family with sharp eyes, a long beak and obsidian wings."
-    "A raven?"
+    "Dressed like a member of the corvid family with sharp eyes, a long beak and electric blue wings."
+    "A mecha raven?"
     "Almost as if my thoughts could be read, the creature's head shakes in disappointment."
 
     crow "Honestly!"
