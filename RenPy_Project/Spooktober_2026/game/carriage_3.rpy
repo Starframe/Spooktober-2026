@@ -273,7 +273,7 @@ label go_to_couch:
 
         "Warmth grazes the back of my head while I stare up at the ceiling, soaking in the memories locked in the couch."
         juno "Meow."
-        show juno default at right
+        show juno default at right # this can be juno with no hat and no toy OR juno with the hat and no toy
         "Juno hops from the back of the couch with a gentle thup."
         "Executing a beautiful cat-cow stretch, Juno immediately starts pawing at a tear in the cushion."
 
