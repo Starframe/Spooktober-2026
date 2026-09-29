@@ -1,6 +1,13 @@
 label neutral_ending:
-    $ ending = ending_neutral
+    $ ending = ending_neutral_from_c3
     $ renpy.hide_screen("studio_layer_timer")
+
+    $ renpy.music.stop(channel="music", fadeout=0.5)
+    $ renpy.pause(0.5, hard=True)
+
+    $ wait_time = time_until_next_beat(ending)
+    $ renpy.pause(wait_time, hard=True)
+    $ start_ending_loop(ending)
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
@@ -9,7 +16,7 @@ label neutral_ending:
     show remy default at left
     with slow_dissolve
 
-    "The train has finally come to a stop." # Train coming to a stop sound #TODO - Clara
+    "The train has finally come to a stop."
     "I guess I should get off here if I want to move on."
 
     show crow default at right
@@ -51,11 +58,8 @@ label neutral_ending:
 
     "The end."
 
-    $ wait_time = time_until_next_beat(ending)
-    $ renpy.pause(wait_time, hard=True)
-    $ play_ending_transition(ending)
-    $ renpy.pause(5.0, hard=True)
+    $ renpy.music.stop(channel="music", fadeout=2.0)
+    pause 2.0
 
     call reset_run
-
     return

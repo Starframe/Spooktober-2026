@@ -49,7 +49,9 @@ label start:
     "This ugly megalopolis of concrete, smoke and metal."
     "I watch it breathe."
 
-    "All of a sudden, a commotion erupts." # Commotion noise #TODO - Clara
+    play sound "audio/sfx_commotion.ogg" loop volume 1.0
+    $ renpy.music.set_audio_filter("sound", af.Lowpass(800), replace=True)
+    "All of a sudden, a commotion erupts."
 
     show remy default at left
     with move
@@ -64,12 +66,15 @@ label start:
         "Ignore it.":
             remy "Whatever, I know better than to get involved in something that doesn't concern me."
             remy "Gonna keep my head down and mind my own business."
+
+            stop sound fadeout 1.0
             
             jump ignore_commotion
 
 
 label check_commotion:
-    "I get up from my seat and head over to the source of the commotion." # Commotion noise (gets louder) #TODO - Clara
+    $ renpy.music.set_audio_filter("sound", af.Lowpass(4000), replace=True, duration=3.0)
+    "I get up from my seat and head over to the source of the commotion."
     "Turns out it's just a bunch of drunk kids fighting over scrap."
     "At some point, they reach a stalemate, to the other passengers' relief."
     "Until one of them comes charging in my direction, electricity sparking from his eyes with rage."
@@ -79,9 +84,11 @@ label check_commotion:
     remy "{size=+2}What the f—{/size}" with hpunch # screen shake
 
     "But the guy doesn't even bump into me."
+    $ renpy.music.set_audio_filter("sound", af.Lowpass(800), replace=True, duration=1.0)
     "He passes right through me!"
 
     remy "{size=+5}What the hell's going on?!{/size}"
+    stop sound fadeout 0.5
 
     "Spinning around, I see the guy continuing to stomp down the aisle, not giving a shit if I exist."
     "I turn back and lurch forward, stumbling across the carriage."

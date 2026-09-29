@@ -1,11 +1,23 @@
+init python:
+    snore_sounds = [
+        "audio/sfx_snoring_woman.ogg",
+        "audio/sfx_snoring_woman002.ogg",
+        "audio/sfx_snoring_woman003.ogg",
+        "audio/sfx_snoring_woman004.ogg"
+    ]
+
+
 label carriage_2_start:
 
     $ wait_time = time_until_next_beat(carriage_1)
-    pause wait_time
-    $ transition_to_next_carriage(carriage_1, carriage_2)
+    $ renpy.pause(wait_time, hard=True)
 
-    scene bg carriage_2 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
-    $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
+    scene black with Dissolve(transition_fade_out_time)
+    $ transition_to_next_carriage(carriage_1, carriage_2)
+    $ renpy.pause(transition_hold_time, hard=True)
+
+    scene bg carriage_2 with Dissolve(transition_fade_in_time)
+    $ renpy.pause(transition_fade_in_time, hard=True)
 
     show crow default at right
     with slow_move_2inleft
@@ -51,11 +63,18 @@ label carriage_2_start:
     
     with blinking_light
     
-    "I can just about make out the faint strains of music coming from it." # Phone ring tone (it should be rather faint since it's far away here) #TODO - Clara
+    play sound "audio/sfx_phone_ringtone_distant.ogg" volume vol_phone loop
+    "I can just about make out the faint strains of music coming from it."
+
     "It sounds like a song I might recognize."
-    "Over in the distance, an older woman has drifted off to sleep." # Woman snoring #TODO - Clara
+    stop sound fadeout 1.0 #stop ringtone 
+    
+    "Over in the distance, an older woman has drifted off to sleep."
+    play sound (renpy.random.choice(snore_sounds)) volume vol_snore loop
+
     "She's probably exhausted at this late hour from all the festivities."
     "Her snoring carries across the carriage, coming and going like waves."
+    stop sound fadeout 1.0
 
 label carriage_2_actions:
 
@@ -112,7 +131,9 @@ label go_to_woman:
     show madge costume at right
     with slow_dissolve
 
-    "I tread over lightly to the sleeping woman, taking care not to disturb her." # Woman snoring #TODO - Clara
+    "I tread over lightly to the sleeping woman, taking care not to disturb her."
+    play sound "audio/sfx_snoring_woman002.ogg" volume vol_snore
+
     "Her head bobs in time to the heavy rattling in her throat."
     "Every now and then, she mutters a slew of words fervently like a prayer."
     "What makes it comical is that she's wearing a set of devil horns and a red cape."
@@ -124,15 +145,26 @@ label go_to_woman:
     remy "How long ago was that?"
     remy "Wait, do I know this lady?"
 
-    "A loud snore breaks me out of my reverie." # Woman snoring (if possible loud and sharp) #TODO - Clara
+    "A loud snore breaks me out of my reverie."
+    play sound "audio/sfx_snoring_woman_annoying.ogg" volume vol_snore
 
     if remembers_madge == True:
-        sleeping_woman "zZZzzzZZ..." # Woman snoring (Note: I'm putting this in every zzz line, but not sure if that's too much and gets annoying. I'll let you decide.) #TODO - Clara
+        play sound (renpy.random.choice(snore_sounds)) volume vol_snore loop
+        sleeping_woman "zZZzzzZZ..." 
+        stop sound fadeout 1.0
+        
         sleeping_woman "Maybe those twins could help."
         sleeping_woman "Weren't you together with..."
-        sleeping_woman "Zzzz-ZZZ?" # Woman snoring #TODO - Clara
+
+        play sound (renpy.random.choice(snore_sounds)) volume vol_snore loop
+        sleeping_woman "Zzzz-ZZZ?"
+        stop sound fadeout 1.0
+
         sleeping_woman "Music..."
-        sleeping_woman "zzZZ..." # Woman snoring #TODO - Clara
+
+        play sound (renpy.random.choice(snore_sounds)) volume vol_snore loop
+        sleeping_woman "zzZZ..."
+        stop sound fadeout 1.0
 
         "And then it hits me."
 
@@ -175,24 +207,35 @@ label go_to_woman:
         jump go_to_carriage_2_interlude
 
     else:
-        sleeping_woman "zzzZZZ..." # Woman snoring #TODO - Clara
+        play sound (renpy.random.choice(snore_sounds)) volume vol_snore loop #optionally we could play it everytime the zzz show up, but for now lets try just looping
+        sleeping_woman "zzzZZZ..."
+
         sleeping_woman "Were you out late with those kids again?"
-        sleeping_woman "zZZzzz..." # Woman snoring #TODO - Clara
+
+        sleeping_woman "zZZzzz..."
+
         sleeping_woman "They're bad news."
-        sleeping_woman "Zzzz-ZZzzz..." # Woman snoring #TODO - Clara
+
+        sleeping_woman "Zzzz-ZZzzz..."
+
         sleeping_woman "Especially Al..."
-        sleeping_woman "zzZZ..." # Woman snoring #TODO - Clara
+
+        sleeping_woman "zzZZ..."
+
         sleeping_woman "That electronic racket..."
         sleeping_woman "N-n-noise..."
         sleeping_woman "Back in my day..."
-        sleeping_woman "ZZZ-Zzzz..." # Woman snoring #TODO - Clara
+
+        sleeping_woman "ZZZ-Zzzz..."
+        
 
         remy "Hello?"
         remy "{b}{size=+5}Hellooo?{/size}{/b}"
         remy "Can you hear me?"
 
         "She doesn't respond."
-        "Turning away, she continues sleeping." # Woman snoring #TODO - Clara
+        "Turning away, she continues sleeping."
+        stop sound fadeout 1.0 #stop the snoring
 
         hide madge costume
         hide remy default
@@ -206,12 +249,21 @@ label go_to_light:
     show remy default at left
     with slow_move_2inleft
 
-    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light # Phone ring tone #TODO - Clara
-    "The notes grow sharper and more intense as I arrive." # Phone ring tone (louder and clearer) #TODO - Clara
+    $ renpy.music.set_volume(0.2, delay=2.0, channel="music")
+    play phone "audio/sfx_phone_ringtone_close.ogg" loop 
+    $ renpy.music.set_audio_filter("phone", af.Lowpass(400), replace=True)
+    "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light
+    $ renpy.music.set_audio_filter("phone", af.Lowpass(4000), replace=True, duration=2.0)
+    "The notes grow sharper and more intense as I arrive."
     "{i}'What'cha listenin' to?'{/i}"
     "{i}'Elevator music?'{/i}"
+    stop phone fadeout 0.5
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="music")
     "The accusation rings loud and clear in my ears, and I clench my fists."
+
+    play sound "audio/sfx_ghostly_laughter.ogg" volume vol_ghostly_laughter
     "A peal of laughter follows."
+
     "But when I turn around, there's no one there."
     "Save for the sleeping woman at the back and Crow, who's eyeing me curiously."
     "I wonder what that's all about."
@@ -229,7 +281,8 @@ label go_to_light:
     remy "There's better ways to hit up your friends."
     remy "Hmm... there's one missed call."
 
-    with hpunch # Phone vibrating sound #TODO - Clara
+    play sound "audio/sfx_phone_vibrate.ogg" volume vol_phone
+    with hpunch 
     pause(0.5)
 
     remy "Oh, a new message?"
@@ -282,7 +335,8 @@ label open_phone:
     remy "Thanks, {i}Madge{/i}."
     remy "Whoever you are."
 
-    with hpunch # Phone vibrating sound #TODO - Clara
+    play sound "audio/sfx_phone_vibrate.ogg" volume vol_phone
+    with hpunch
     pause(0.5)
 
     show madge icon at right

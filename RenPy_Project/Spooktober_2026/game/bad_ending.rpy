@@ -3,8 +3,12 @@
 label bad_ending:
     $ ending = pick_bad_ending()
     $ renpy.hide_screen("studio_layer_timer")
+
+    $ renpy.music.stop(channel="music", fadeout=0.5)
+    $ renpy.pause(0.5, hard=True)
+
     $ wait_time = time_until_next_beat(ending)
-    pause wait_time
+    $ renpy.pause(wait_time, hard=True)
     $ start_ending_loop(ending)
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
@@ -45,12 +49,10 @@ label bad_ending:
     with fade
 
     "The end."
-    
-    $ wait_time = time_until_next_beat(ending)
-    $ renpy.pause(wait_time, hard=True)
-    $ play_ending_transition(ending)
-    $ renpy.pause(5.0, hard=True)
-    
+
+    $ renpy.music.stop(channel="music", fadeout=2.0)
+    pause 2.0
+
     call reset_run
     return
 
