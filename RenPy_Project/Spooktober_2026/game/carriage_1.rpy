@@ -264,7 +264,11 @@ label look_for_toy:
 
     # show the toy here (scene change?)
     
-    "It's one of those {color=#16c75e}spring toys{/color}. It's {color=#16c75e}green{/color}, like her eyes. Seems like a perfect choice for her."
+    "It's one of those {color=#16c75e}balls from a tower of tracks{/color}."
+    "I'm guessing she smacked it out of the tower? Who knows."
+    "The ball is {color=#16c75e}green{/color} and shaped like a potion."
+    "How fitting for the holiday."
+    "Actually, when looking at it more closely, the green matches her {color=#16c75e}eyes{/color}."
 
     # scene bg carriage_1 (if scene change happens)
 
@@ -351,7 +355,7 @@ label give_juno_toy:
     
     "She makes a silly noise as you grabs the toy with her mouth."
     "She freezes before wiggling her head and throwing the toy in the air."
-    # "She ends up dropping her witch hat in the process. Guess it wasn't attached too well." (if we don't have the art for this)
+    "She ends up dropping her witch hat in the process. Guess it wasn't attached too well." # change to juno without the hat and with the toy
     "But seems like she knows how to makes her own fun."
     "After a bit, she comes to me with the toy in her mouth."
     "She knows how to play fetch? Who programmed that?"
@@ -377,7 +381,8 @@ label give_juno_toy:
     show juno default at center
     with slow_move_1
 
-    "...she slows down before laying on her side, exposing her belly."
+    "...she slows down before laying on her side, exposing her belly." # switch to juno without the toy or hat
+    "The toy rolls down the carriage as she lets go of it."
   
     jump juno_interactions_3
 
@@ -405,7 +410,7 @@ label play_with_juno:
     remy "Hahaha! Tough little girlie, aren't ya?"
     
     "She answers with another paw swipe, smacking my hand in the process." with hpunch
-    # "And losing her witch hat. Guess it wasn't attached too well." (if we don't have the art for this)
+    "And losing her witch hat. Guess it wasn't attached too well." # switch to Juno without the toy or hat
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
     "...she slows down before laying on her side, exposing her belly."
@@ -747,7 +752,8 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     juno "{i}Purr.{/i}" # Purr.
 
     "She walks in a circle before curling into a tight loaf. She yawns once more and her eyes slowly blink to a close."
-    "I grab her toy and lay it next to her."
+    "I grab her toy and leave the hat. She was never a fan of hats."
+    "I lay the toy next to her."
 
     remy "Sweet dreams, Juno."
     juno "...mrrr...mrr.." # ...thanks...Remy...
