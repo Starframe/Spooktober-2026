@@ -246,6 +246,8 @@ label go_to_woman:
 
 label go_to_light:
 
+    scene bg phone_wide with slow_dissolve
+
     show remy default at left
     with slow_move_2inleft
 
@@ -255,6 +257,10 @@ label go_to_light:
     "Heading toward the blinking light, I hear a nostalgic synthwave tune playing in a loop." with blinking_light
     $ renpy.music.set_audio_filter("phone", af.Lowpass(4000), replace=True, duration=2.0)
     "The notes grow sharper and more intense as I arrive."
+
+    scene bg phone_ringing_mid
+    with slow_dissolve
+
     "{i}'What'cha listenin' to?'{/i}"
     "{i}'Elevator music?'{/i}"
     stop phone fadeout 0.5
@@ -268,10 +274,7 @@ label go_to_light:
     "Save for the sleeping woman at the back and Crow, who's eyeing me curiously."
     "I wonder what that's all about."
 
-    scene bg phone with fadehold # Placeholder name
-    
-    show remy default at left
-    with slow_dissolve
+    scene bg phone_ringing_closeup with slow_dissolve
 
     remy "Is that... {i}an old phone{/i}...?"
     remy "Wow, when was the last time I saw one of these?"
@@ -285,13 +288,22 @@ label go_to_light:
     with hpunch 
     pause(0.5)
 
+    scene bg phone_locked_mid with slow_dissolve
+
     remy "Oh, a new message?"
     remy "I really shouldn't pry..."
     remy "But this phone..."
     remy "It feels familiar?"
 
+    scene bg phone_wide with fadehold
+
+    show remy default at left
+    with slow_dissolve
+
     menu investigate_phone_1:
         "Swipe open the phone.":
+            scene bg phone_locked_mid with slow_dissolve
+            
             $ phone_pass = renpy.input("Password?", length=5)
             $ phone_pass = phone_pass.strip().lower()
 
@@ -301,6 +313,8 @@ label go_to_light:
                 jump open_phone
             
             else:
+                scene bg phone_locked_closeup with slow_dissolve
+                
                 "Incorrect password."
 
                 menu investigate_phone_2:
@@ -311,8 +325,7 @@ label go_to_light:
                         $ madge_trust -= 1
 
                         remy "Well, I guess that's enough fun for tonight."
-
-                        hide remy default
+                        
                         with slow_dissolve
 
                         jump go_to_carriage_2_interlude
@@ -329,7 +342,13 @@ label go_to_light:
 
 
 label open_phone:
+
+    scene bg phone_wide with slow_dissolve
+
     "Phone unlocked."
+
+    show remy default at left
+    with slow_dissolve
 
     remy "Hey, that did it."
     remy "Thanks, {i}Madge{/i}."
