@@ -81,11 +81,9 @@ label carriage_3_start:
     show alana costume at center
     with slow_dissolve
 
-    "Mumbling comes from one corner of the room, and I can see a figure hunched over a keyboard." 
-    "They stare incessantly at the computer monitor" 
-    "tweaking, adjusting and starting and stopping the music constantly."
-    "Behind, a young woman flexed her hand and stares out the smudged window.." 
-    "seemingly wishing the rain to come inside."
+    "Mumbling comes from one side of the carriage, and I can see a figure hunched over a keyboard." 
+    "They stare incessantly at the computer monitor tweaking, adjusting and starting and stopping the music constantly."
+    "Behind, a young woman flexed her hand and stares out the smudged window, seemingly wishing the rain to come inside."
     "A stack of blinking tech to her side begs for her attention, willingly being ignored."
     "Perched haphazardly to my right, an old weathered keyboard lays broken and mid repair." 
     "Wires strewn across the floor, seemingly searching for a place to call home."
@@ -549,7 +547,7 @@ label go_to_alana:
 
         with vpunch
 
-        "They practically rattle with the energy in the room." 
+        "They practically rattle with the energy in the carriage." 
         "I can see the raw anger welling up inside her."
 
         "..."
