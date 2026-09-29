@@ -26,7 +26,7 @@ label good_ending:
     with slow_dissolve
     pause(0.5)
 
-    show juno toy # Placeholder name
+    show juno default toy
     with slow_dissolve
 
     "From afar, I see Juno, resting happily with the spring in her mouth."
@@ -34,7 +34,7 @@ label good_ending:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She peers in my direction and lets out a soft meow as the toy drops to the ground."
 
-    hide juno toy # Placeholder name
+    hide juno default toy
     with slow_dissolve
     pause(0.5)
 
