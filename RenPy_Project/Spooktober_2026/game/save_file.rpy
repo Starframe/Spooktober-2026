@@ -89,8 +89,17 @@ image crow default:
 # Juno
 define juno = Character("Juno")
 
-image juno default:
-    "pc_default"
+image juno default: # with hat and no toy
+    "pc_default" # replace with "juno_costume"
+
+# image juno costume default: # with the hat and toy
+    # "juno_costume_default"
+
+# image juno toy # with no hat but with toy
+    # "juno_toy"
+
+# image juno: # with no hat and no toy
+    # "juno"
 
 # Madge
 define madge = Character("Aunt Madge")
