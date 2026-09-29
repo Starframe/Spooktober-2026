@@ -183,7 +183,7 @@ image bg carriage_1 = "images/carriage_1.png"
 default juno_1_menuset = set()
 default juno_3_menuset = set()
 
-default try_to_pet = False
+default play_with_cat = False
 default find_password = False
 
 # CARRIAGE 2
