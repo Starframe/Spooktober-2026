@@ -26,7 +26,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     hide crow default
     with slow_dissolve
 
-    show juno default at center
+    show juno default at right
     with slow_dissolve
 
     "I look past Crow to see a tuxedo cat dressed as a witch."
@@ -60,9 +60,6 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I ignore Crow's chuckles."
 
     hide crow default
-    with slow_dissolve
-    pause (1.0)
-
     hide remy default
     with slow_dissolve
 
@@ -78,10 +75,6 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     
     show remy default at center
     with slow_move_1
-    pause (1.0)
-
-    show juno default at right
-    with moveinright
 
     cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
@@ -98,7 +91,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
     hide juno default
-    with slow_move_2outright
+    with slow_dissolve
     pause (1.0)
 
     show crow default at right
@@ -118,7 +111,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     with slow_move_2outright
     
     show juno default at right
-    with moveinright
+    with slow_dissolve
     
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
@@ -162,7 +155,7 @@ label let_juno_sniff:
     pause (1.0)
 
     show juno default at right
-    with moveinright
+    with slow_dissolve
 
     "What else can I do to show I'm not scary?"
     
@@ -234,7 +227,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     pause (1.0)
 
     show juno default at right
-    with moveinright
+    with slow_dissolve
     
     jump juno_interactions_1
 
@@ -570,7 +563,7 @@ label leave_juno_1: # Note: leaves this carriage early
 
     "I stand still."
     
-    remy "I'm... gonna leave you be. I scared you enough already..."
+    remy "I'm... gonna leave you be. I scared you enough already."
 
     hide juno default
     with slow_dissolve
