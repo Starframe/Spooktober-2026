@@ -141,7 +141,7 @@ label let_juno_sniff:
     remy "See? I'm not gonna do anything. It's ok."
 
     hide juno default
-    with slow_move_2outright
+    with slow_dissolve
     pause (1.0)
 
     show crow default at right
@@ -274,6 +274,7 @@ label look_for_toy:
 
     show remy default at left
     with moveinbottom
+    pause (1.0)
     
     "I stand back up and turn to the cat and Crow."
     
@@ -281,7 +282,7 @@ label look_for_toy:
     with moveinright
     
     crow "Cats really play with shit like that?"
-    remy "Yes, cats really play with shit like this. They even like crumbled up plastic."
+    remy "Yes, {i}cats really play with shit like this{/i}. They even like crumbled up plastic."
     crow "Did you people run out of mice or something?"
     cat "Mrrr?" # Is that my toy?"
 
@@ -310,10 +311,10 @@ label look_for_toy:
     pause (1.0)
 
     show juno default at right
-    with moveinright
+    with slow_dissolve
 
     cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
-    remy "This girl is talkative. You really want this thing, huh?"
+    remy "This girl is talkative! You really want this thing, huh?"
     cat "Ekekekekekek!" # Yes I want the spring!"
     remy "This thing's the golden ticket, huh?"
     cat "Ekek." # Yes.
@@ -335,15 +336,18 @@ label look_for_toy:
 
 label give_juno_toy:
 
-    "Given how much this cat has been defensive, I toss the toy in her direction."
+    "Given how much this cat has been defensive, I toss the ball in her direction."
     
     cat "Merp!"
     
     hide juno default
     with moveoutleft
     
-    "She leaps for the toy! Her paws barely miss it as it smacks an adjacent seat."
+    "She leaps for it! Her paws barely miss it as it smacks an adjacent seat."
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
+
+    hide remy default
+    with slow_dissolve
     
     show juno default
     with moveinleft
@@ -353,16 +357,20 @@ label give_juno_toy:
     hide juno default
     with moveoutright
     
-    "She makes a silly noise as you grabs the toy with her mouth."
-    "She freezes before wiggling her head and throwing the toy in the air."
+    "She makes a silly noise as you grabs it with her mouth."
+    "She freezes before wiggling her head and throwing it in the air."
     "She ends up dropping her witch hat in the process. Guess it wasn't attached too well." # change to juno without the hat and with the toy
     "But seems like she knows how to makes her own fun."
-    "After a bit, she comes to me with the toy in her mouth."
-    "She knows how to play fetch? Who programmed that?"
+
+    show remy default at left
+    with slow_dissolve
     
     show juno default at right
     with moveinright
-    
+
+    "After a bit, she comes to me with the ball in her mouth."
+    "She knows how to play fetch? Who programmed that?"
+   
     cat "...meow." # Throw it again, peasant.
     remy "Ok, imma throw it again!"
     
@@ -375,41 +383,44 @@ label give_juno_toy:
     "We play fetch for a while until..."
 
     show juno default at right
-    with moveinright
+    with moveinleft
     pause (1.0)
 
     show juno default at center
     with slow_move_1
 
     "...she slows down before laying on her side, exposing her belly." # switch to juno without the toy or hat
-    "The toy rolls down the carriage as she lets go of it."
+    "The ball rolls down the carriage as she lets go of it."
   
     jump juno_interactions_3
 
 
 label play_with_juno:
 
-    "I slowly walk over to her, leading with the spring."
+    $ play_with_cat = True
+
+    "I slowly walk over to her, leading with the ball."
     
     show juno default at center
-    with move
+    with slow_move_1
 
     "She lowers her body into a stronger pounce form and her fiberoptics light up."
     "And she wiggles. She's so ready to play."
         
     remy "Ha!"
     
-    "I move the toy side to side quickly. She follows the toy intently, sinking lower and lower into the seat."
+    "I move the ball side to side quickly. She follows it intently, sinking lower and lower into the seat."
     "I kneel and lean in closer until-"
     "{size=+10}BAP!{/size}" with hpunch
-    "She smacks the toy!"
-    "I don't jump back. I keep waving the toy around her while she swipes at it. Her exicted mews and name tag's jingles fill the silence of the train."
+    "She smacks it!"
+    "I don't jump back. I keep waving the ball around her while she swipes at it."
+    "Her exicted mews and name tag's jingles fill the silence of the train."
     "She sneaks in a couple bites in attempt to it from me."
     "But she's not getting it! It's mine!"
 
     remy "Hahaha! Tough little girlie, aren't ya?"
     
-    "She answers with another paw swipe, smacking my hand in the process." with hpunch
+    "She answers with another paw swipe, phantom-smacking my hand in the process." with hpunch
     "And losing her witch hat. Guess it wasn't attached too well." # switch to Juno without the toy or hat
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
@@ -436,7 +447,7 @@ menu juno_interactions_3:
 
 label juno_belly_rubs:
 
-    "With my free hand, I go right for her belly for pets!"
+    "I go right for her belly for pets!"
     "Even if it's synthetic, her belly fur is so soft."
     
     cat "{i}Purrrrrrr... purrrrrr.{/i}"
@@ -500,7 +511,7 @@ label look_at_collar_2:
         pass
         
     "I flip it around to check for another name."
-    "It reads {i}Juno{/i}."
+    "It reads {color=#16c75e}{i}Juno{/i}{/color}."
 
     show remy default at left
     show juno default at center
@@ -527,14 +538,27 @@ label look_at_collar_2:
         remy "Oh my GOD! Juno! {i}Juno{/i}!"
              
         "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}." with vpunch
-        "This is the one time I'm happy to be a ghost, because I won't get Juno wet with my tears."
+        "I don't even realize that I can interact with her now. Maybe remembering her allowed this?"
+        "Hopefully I don't get ghost tears all over her. But..."
+
         remy "Juno! Juno! Juno!"
-        "Can't help myself from repeating Juno's name. It feels like everything is coming back."
+
+        "...can't help myself from repeating Juno's name. It feels like everything is coming back."
 
         hide remy default
         with slow_dissolve
 
         "She's always been a cat with confidence, so I gave her a name befitting a queen: Juno."
+
+        if play_with_cat == True:
+            "When I play with her like this, you wouldn't know she usually acts more regal and demanding."
+            "Demanding pets, demanding playtime, demanding treats-"
+            "-laying in her fancy pet bed regally, I could go on."
+
+        else:
+            "The way she demands to play fetch like I owe it to her..."
+            "The way she meows with authority..."
+            "Queen."
 
         show remy default at left
         with slow_dissolve
@@ -653,7 +677,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     "Maybe I should leave her alone for now."
 
     show remy default at left
-    with move
+    with slow_move_1
     
     remy "Sweet dreams."
  
@@ -687,7 +711,14 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     show remy default at center
     with move
-    
+
+    if play_with_cat == True:
+        remy "Oh! Hang on a sec."
+        "I put down the ball. It's hers, not mine."
+
+    else:
+        pass
+
     "As I follow, I hear her robotic snores. It's a familiar sound. But it's best to leave her be."
     "Her snores fade as we walk through the door."
 
@@ -708,7 +739,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     pause (1.0)
 
     show crow default at right
-    with moveinright
+    with slow_dissolve
 
     "Crow kneels down to pet Juno's back."
 
@@ -742,18 +773,29 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     "She returns to her seat, kneading what little cushion there is."
     "She yawns and sits to look at me."
 
-    show juno default
+    show juno default at right
     with moveinright
 
     "One more for the road."
+
+    show remy default at center
+    with slow_move_1
 
     "I scratch her head for the last time."
 
     juno "{i}Purr.{/i}" # Purr.
 
+    show remy default at left
+    with slow_move_1
+
     "She walks in a circle before curling into a tight loaf. She yawns once more and her eyes slowly blink to a close."
-    "I grab her toy and leave the hat. She was never a fan of hats."
-    "I lay the toy next to her."
+
+    if play_with_cat == False:
+        "I grab her toy and leave the hat. She was never a fan of hats."
+        "I lay it next to her."
+
+    else:      
+        "I lay her toy next to her."
 
     remy "Sweet dreams, Juno."
     juno "...mrrr...mrr.." # ...thanks...Remy...
@@ -762,8 +804,8 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     with slow_dissolve
     pause (1.5)
 
-    show crow default
-    with moveinright
+    show crow default at right
+    with slow_dissolve
 
     "I stand up and look to Crow, who's already at the end of the carriage."
     "As Crow opens the next gangway door, I hear her robotic snores. It's a familiar sound."
