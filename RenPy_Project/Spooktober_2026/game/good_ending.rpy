@@ -12,7 +12,6 @@ label good_ending:
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
-    # If there's no time to do a different train background for the ending, we can use bg train_start.
 
     show remy face fullbody at center
     with slow_dissolve
