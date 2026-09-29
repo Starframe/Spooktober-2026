@@ -115,11 +115,11 @@ label carriage_3_actions:
             $ carriage_3_actions_taken += 1
             jump go_to_ambrose
 
-        "Approach the girl at the window" if not remembers_alana:
+        "Approach the girl at the window." if not remembers_alana:
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
-        "Approach Alana at the window" if remembers_alana:
+        "Approach Alana at the window." if remembers_alana:
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
