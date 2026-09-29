@@ -121,7 +121,7 @@ define juno = Character("Juno")
 image juno default: # no costume, no toy
     "juno_default.png"
 
-image juno toy: # no costume, with toy
+image juno default toy: # no costume, with toy
     "juno_toy.png"
 
 image juno costume: # with costume, no toy

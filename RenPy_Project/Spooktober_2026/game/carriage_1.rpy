@@ -61,7 +61,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     hide crow default
     with slow_dissolve
 
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
 
     "I look past Crow to see a tuxedo cat dressed as a witch."
@@ -75,7 +75,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.0)
 
@@ -102,7 +102,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
 
     show remy default at left
@@ -128,7 +128,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.0)
 
@@ -148,7 +148,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     hide crow default
     with slow_move_2outright
     
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
     
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
@@ -179,7 +179,7 @@ label let_juno_sniff:
 
     remy "See? I'm not gonna do anything. It's ok."
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.0)
 
@@ -193,7 +193,7 @@ label let_juno_sniff:
     with moveoutright
     pause (1.0)
 
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
 
     "What else can I do to show I'm not scary?"
@@ -243,7 +243,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     cat "{size=+5}HISS{/size}!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
-    hide juno default
+    hide juno costume
     with moveoutright
     pause (1.0)
 
@@ -267,7 +267,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     with slow_move_2outright
     pause (1.0)
 
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
     
     jump juno_interactions_1
@@ -286,7 +286,7 @@ label look_for_toy:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
 
-    show juno default at center
+    show juno costume at center
     with slow_move_1
 
     show crow default at right
@@ -297,7 +297,7 @@ label look_for_toy:
     "We all exchange glances before I crouch down to check under the seats."
 
     hide crow default
-    hide juno default
+    hide juno costume
     with slow_dissolve
 
     hide remy default
@@ -337,12 +337,12 @@ label look_for_toy:
     with slow_dissolve
     pause (1.0)
 
-    show juno default
+    show juno costume
     with slow_dissolve
     
     "We both look at the cat, whose pupils are now dilated and body set to pounce."
     
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (0.5)
 
@@ -356,7 +356,7 @@ label look_for_toy:
     with slow_move_2outright
     pause (1.0)
 
-    show juno default at right
+    show juno costume at right
     with slow_dissolve
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
@@ -395,7 +395,7 @@ label give_juno_toy:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Merp!"
     
-    hide juno default
+    hide juno costume
     with moveoutleft
     
     "She leaps for it! Her paws barely miss it as it smacks an adjacent seat."
@@ -406,13 +406,13 @@ label give_juno_toy:
     hide remy default
     with slow_dissolve
     
-    show juno default
+    show juno costume
     with moveinleft
     
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mah!"
     
-    hide juno default
+    hide juno costume
     with moveoutright
     
     "She makes a silly noise as you grabs it with her mouth."
@@ -423,7 +423,7 @@ label give_juno_toy:
     show remy default at left
     with slow_dissolve
     
-    show juno default at right
+    show juno costume at right
     with moveinright
 
     "After a bit, she comes to me with the ball in her mouth."
@@ -435,17 +435,17 @@ label give_juno_toy:
     
     "And I do."
     
-    hide juno default
+    hide juno costume
     with moveoutleft
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
 
-    show juno default at right
+    show juno costume at right
     with moveinleft
     pause (1.0)
 
-    show juno default at center
+    show juno costume at center
     with slow_move_1
 
     "...she slows down before laying on her side, exposing her belly." # switch to juno without the toy or hat
@@ -460,7 +460,7 @@ label play_with_juno:
 
     "I slowly walk over to her, leading with the ball."
     
-    show juno default at center
+    show juno costume at center
     with slow_move_1
 
     "She lowers her body into a stronger pounce form and her fiberoptics light up."
@@ -560,7 +560,7 @@ label look_at_collar_2:
     "The cat remains relaxed as I reach for the name tag."
 
     hide remy default
-    hide juno default
+    hide juno costume
     with slow_dissolve
 
     if find_password == False:
@@ -580,7 +580,7 @@ label look_at_collar_2:
     "It reads {color=#16c75e}{i}Juno{/i}{/color}."
 
     show remy default at left
-    show juno default at center
+    show juno costume at center
     with slow_dissolve
         
     remy "{size=-5}...Juno...{/size}"
@@ -668,7 +668,7 @@ label leave_juno_1: # Note: leaves this carriage early
     
     remy "I'm... gonna leave you be. I scared you enough already."
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.0)
 
@@ -697,7 +697,7 @@ label leave_juno_1: # Note: leaves this carriage early
     show remy default at center
     with slow_move_1
 
-    show juno default at left
+    show juno costume at left
     with slow_dissolve
     
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
@@ -716,7 +716,7 @@ label leave_juno_1: # Note: leaves this carriage early
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrreow?" # "Wait... only they would call me that..."
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.5)
 
@@ -777,7 +777,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     "She makes an attempt to get up, but she ends up adjusting her position with a big yawn. She closes her eyes and falls sound asleep."
     
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (2.0)
 
@@ -816,7 +816,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     crow "Hey."
 
-    show juno default at center
+    show juno costume at center
     with move
     pause (1.0)
 
@@ -852,13 +852,13 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "I look down at Juno. She looks back at me before jumping off my lap."
 
-    hide juno default
+    hide juno costume
     with moveoutbottom
     
     "She returns to her seat, kneading what little cushion there is."
     "She yawns and sits to look at me."
 
-    show juno default at right
+    show juno costume at right
     with moveinright
 
     "One more for the road."
@@ -889,7 +889,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
-    hide juno default
+    hide juno costume
     with slow_dissolve
     pause (1.5)
 
