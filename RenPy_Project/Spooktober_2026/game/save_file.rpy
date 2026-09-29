@@ -118,17 +118,17 @@ image crow default:
 # Juno
 define juno = Character("Juno")
 
-image juno default: # with hat and no toy
-    "pc_default" # replace with "juno_costume"
+image juno default: # no costume, no toy
+    "juno_default.png"
 
-# image juno costume default: # with the hat and toy
-    # "juno_costume_default"
+image juno toy: # no costume, with toy
+    "juno_toy.png"
 
-# image juno toy # with no hat but with toy
-    # "juno_toy"
+image juno costume: # with costume, no toy
+    "juno_costume.png"
 
-# image juno: # with no hat and no toy
-    # "juno"
+image juno costume toy: # with costume, with toy
+    "juno_costume_toy.png"
 
 # Madge
 define madge = Character("Aunt Madge")
@@ -227,6 +227,7 @@ default phone_no_response = 0
 
 # CARRIAGE 3
 image bg carriage_3 = "images/carriage_3.png"
+
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
 
