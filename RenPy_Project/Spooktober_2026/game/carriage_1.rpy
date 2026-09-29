@@ -1,11 +1,44 @@
+init python:
+    cat_sounds = [
+        "audio/sfx_cat_meow-000.ogg",
+        "audio/sfx_cat_meow-001.ogg",
+        "audio/sfx_cat_meow-002.ogg",
+        "audio/sfx_cat_meow-003.ogg",
+        "audio/sfx_cat_meow-004.ogg",
+        "audio/sfx_cat_meow-005.ogg"
+    ]
+    cat_purr_sounds = [
+        "audio/sfx_cat_purr-001.ogg",
+        "audio/sfx_cat_purr-002.ogg",
+        "audio/sfx_cat_purr-003.ogg",
+        "audio/sfx_cat_purr-004.ogg"
+    ]
+    cat_growl_sounds = [
+        "audio/sfx_cat_growl-001.ogg",
+        "audio/sfx_cat_growl-002.ogg",
+        "audio/sfx_cat_growl-003.ogg",
+        "audio/sfx_cat_growl-004.ogg",
+        "audio/sfx_cat_growl-005.ogg"
+    ]
+    cat_collar_sounds = [
+        "audio/sfx_cat_collar-001.ogg",
+        "audio/sfx_cat_collar-002.ogg",
+        "audio/sfx_cat_collar-003.ogg",
+        "audio/sfx_cat_collar-004.ogg"
+    ]
+
+
 label carriage_1_start: # assume all characters present are set to hidden at load
 
     $ wait_time = time_until_next_beat(carriage_0)
-    pause wait_time
-    $ transition_to_next_carriage(carriage_0, carriage_1)
+    $ renpy.pause(wait_time, hard=True)
 
-    scene bg carriage_1 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
-    $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
+    scene black with Dissolve(transition_fade_out_time)
+    $ transition_to_next_carriage(carriage_0, carriage_1)
+    $ renpy.pause(transition_hold_time, hard=True)
+
+    scene bg carriage_1 with Dissolve(transition_fade_in_time)
+    $ renpy.pause(transition_fade_in_time, hard=True)
 
     show crow default at right
     with slow_dissolve
@@ -18,6 +51,8 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "-I can't help but wonder how any of this is possible."
     "Why can't I remember how I got here? Why can't I remember the previous day?"
     "Why {i}can't{/i} I remember-"
+    
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "ekekek... mrrreow..."
     remy "Huh?"
     "I hear a cat... on the train?"
@@ -37,6 +72,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I can't see what it sees. Its tail is impatiently flicking back and forth."
     "That's cute as shit."
 
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
     hide juno default
@@ -78,6 +114,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
+    play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     "The cat suddenly turns to me with her ears lowered. Her collar jingles with her sudden movement."
 
     remy "A-ah!" with vpunch
@@ -87,6 +124,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     "I jump back in surprise."
 
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
@@ -113,6 +151,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show juno default at right
     with slow_dissolve
     
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
     remy "I promise I will not hurt you."
     
@@ -183,6 +222,7 @@ label look_at_collar_1:
     "Maybe if I call her name? Hopefully her fiberoptics are for more than just looks."
     
     "I look closely at her collar for her name tag."
+    play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     "The name tag is quite dated. A simple gold disk with a name and phone number imprinted on it."
     
     remy "'M..Madge?' Strange name for a cat."
@@ -199,6 +239,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     "I instinctively raise my hand to pet her. Maybe she trusts me enough for pets?"
     "As my hand reaches towards her head, she swipes!"
     
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "{size=+5}HISS{/size}!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
@@ -238,8 +279,11 @@ label look_for_toy:
     "Maybe if I give her {color=#16c75e}{i}whatever it is{/i}{/color} she'll trust me a little more."
     "As I stand back up-"
     
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrr..." # What are you doing moving like that? What are you planning on doing..?
     remy "{size=-5}Ohmyfuckinggod{/size} I swear I'm not gonna hurt you. Stop being a such drama queen."
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
 
     show juno default at center
@@ -284,6 +328,8 @@ label look_for_toy:
     crow "Cats really play with shit like that?"
     remy "Yes, {i}cats really play with shit like this{/i}. They even like crumbled up plastic."
     crow "Did you people run out of mice or something?"
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrrr?" # Is that my toy?"
 
     hide remy default
@@ -313,12 +359,20 @@ label look_for_toy:
     show juno default at right
     with slow_dissolve
 
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+    queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Ekekekek. Ekekekek." # I want it but you're holding it. Please give me my toy."
     remy "This girl is talkative! You really want this thing, huh?"
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Ekekekekekek!" # Yes I want the spring!"
     remy "This thing's the golden ticket, huh?"
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Ekek." # Yes.
     crow "What a lovely voice~"
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+    queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Ekekekekek ekekekek." # I want the spring so bad. I don't care about whatever Crow just said."
     
     "She's constantly chirping."
@@ -338,12 +392,15 @@ label give_juno_toy:
 
     "Given how much this cat has been defensive, I toss the ball in her direction."
     
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Merp!"
     
     hide juno default
     with moveoutleft
     
     "She leaps for it! Her paws barely miss it as it smacks an adjacent seat."
+    play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
+    queue sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
 
     hide remy default
@@ -352,6 +409,7 @@ label give_juno_toy:
     show juno default
     with moveinleft
     
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mah!"
     
     hide juno default
@@ -371,6 +429,7 @@ label give_juno_toy:
     "After a bit, she comes to me with the ball in her mouth."
     "She knows how to play fetch? Who programmed that?"
    
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "...meow." # Throw it again, peasant.
     remy "Ok, imma throw it again!"
     
@@ -412,7 +471,10 @@ label play_with_juno:
     "I move the ball side to side quickly. She follows it intently, sinking lower and lower into the seat."
     "I kneel and lean in closer until-"
     "{size=+10}BAP!{/size}" with hpunch
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She smacks it!"
+
     "I don't jump back. I keep waving the ball around her while she swipes at it."
     "Her exicted mews and name tag's jingles fill the silence of the train."
     "She sneaks in a couple bites in attempt to it from me."
@@ -450,6 +512,8 @@ label juno_belly_rubs:
     "I go right for her belly for pets!"
     "Even if it's synthetic, her belly fur is so soft."
     
+
+    play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     cat "{i}Purrrrrrr... purrrrrr.{/i}"
     
     "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
@@ -466,6 +530,7 @@ label juno_belly_rubs:
     
     "I ignore Crow and keep petting until-"
     
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Myak!" # Ok stop petting me! I'm good!
     
     "She feigns a bite. She's clearly done with the pets."
@@ -479,6 +544,7 @@ label juno_belly_rubs:
 label look_at_collar_2_split: # Not sure if it's better to have a short if/else section so the coverging dialogue isn't duplicated in this section.
 
     if find_password == True: # (slightly different dialogue if Remy checked the name tag already)
+        play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
         remy "Let's get a better look at your name tag. You don't seem like a 'Madge' to me."
 
         jump look_at_collar_2
@@ -519,6 +585,7 @@ label look_at_collar_2:
         
     remy "{size=-5}...Juno...{/size}"
 
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "Mrrrrrrreow?" # Did you say my name?
     
     "Juno tilts her head to look at me."
@@ -534,6 +601,8 @@ label look_at_collar_2:
         "Before I know it, tears are streaming down."
     
         remy "Juno!"
+
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Mrrrreooow!" # Remyyyyyy!
         remy "Oh my GOD! Juno! {i}Juno{/i}!"
              
@@ -566,6 +635,7 @@ label look_at_collar_2:
         "I place her on my lap and scratch under her chin. It's her favorite spot."
         "Juno makes biscuits in the air and purrs with an electric zing."
         
+        play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
         juno "{i}Purrrrrrrr... purrrrrrr.{/i}"
         
         "I could sit here forever."
@@ -575,12 +645,16 @@ label look_at_collar_2:
         
     else:
         remy "Oh? So your name is Juno?"
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+        queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+        queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Mrrrreow! Meow! Meow!" # Yes! Remy, it's me! It's Juno!
                 
         "Juno leaps onto my lap and paws at me. She wants more pets."
         "So I give her more pets."
         "I scratch behind her ears. Plasteel on metal doesn't sound too bad."
-             
+            
+        play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
         juno "{i}Purrrrrr....{/i}"
         
         "Juno purrs quietly. She's content."
@@ -626,6 +700,7 @@ label leave_juno_1: # Note: leaves this carriage early
     show juno default at left
     with slow_dissolve
     
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrrr..." # "Yeah... walk away you cowards."
     remy "I'm sorry, girlie..."
 
@@ -638,6 +713,7 @@ label leave_juno_1: # Note: leaves this carriage early
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
     $ renpy.play(audio.door_open_sound)
 
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrreow?" # "Wait... only they would call me that..."
 
     hide juno default
@@ -650,6 +726,7 @@ label leave_juno_1: # Note: leaves this carriage early
     show crow default at center
     with slow_move_1
 
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrrrrreow...?"
 
     show remy default at left
@@ -659,6 +736,9 @@ label leave_juno_1: # Note: leaves this carriage early
     show crow default at right
     with slow_move_1
 
+    $ chosen_cat_sound = "<from 0.2>" + renpy.random.choice(cat_sounds)
+
+    play sound chosen_cat_sound volume vol_cat_meow fadein 0.05
     cat "......eow?"
         
     "The cat's sad meows fade as we walk through the door."
@@ -683,10 +763,12 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
  
     "As I straighten up and turn to Crow..."
     
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "..mrrrrow?" # ...huh? Are you leaving already?
     
     "...the tired cat looks up at me with a sad expression."
     
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrrrrrrrrow..?" # Nooo you should.. stay..."
     
     "She can't keep her eyes open but she wants me to stay."
@@ -743,6 +825,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "Crow kneels down to pet Juno's back."
 
+    play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     juno "{i}Purrrrr.{/i}" # Two people petting me? This is the life."
     crow "I know I know, pets are wonderful, but-"
 
@@ -752,6 +835,8 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     remy "I can't stay here?"
     crow "Both you and Juno need to understand where you're at now. Giving her your last pets is a suitable goodbye, no?"
     remy "N-no I-"
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "Mew?" # Hm?
 
     "I don't have an answer. Crow's right. I-"
@@ -783,6 +868,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "I scratch her head for the last time."
 
+    play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     juno "{i}Purr.{/i}" # Purr.
 
     show remy default at left
@@ -798,6 +884,9 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
         "I lay her toy next to her."
 
     remy "Sweet dreams, Juno."
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+    queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
     hide juno default

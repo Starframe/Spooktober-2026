@@ -10,7 +10,7 @@ transform carriage_tinted_glitch:
 transform carriage_default:
     matrixcolor IdentityMatrix()
 
-define config.debug_sound = True
+#define config.debug_sound = True
 
 image ambrose glitch:
     "ambrose_costume.png"
@@ -40,10 +40,13 @@ label carriage_3_start:
 
     $ wait_time = time_until_next_beat(carriage_2)
     $ renpy.pause(wait_time, hard=True)
-    $ transition_to_next_carriage(carriage_2, carriage_3)
 
-    scene bg carriage_3 with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
-    $ renpy.pause (transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
+    scene black with Dissolve(transition_fade_out_time)
+    $ transition_to_next_carriage(carriage_2, carriage_3)
+    $ renpy.pause(transition_hold_time, hard=True)
+
+    scene bg carriage_3 with Dissolve(transition_fade_in_time)
+    $ renpy.pause(transition_fade_in_time, hard=True)
 
     show crow default at right
     with slow_dissolve
@@ -163,38 +166,54 @@ label go_to_keyboard:
 
     show ambrose glitch at right
     show alana glitch at center
+    show remy glitch at left:
+        xalign 0.0 
+        linear 1.0 alpha 0.5
 
     crow "Now this is interesting."
 
     show bg carriage_3 at carriage_desaturated
+    show remy default at left
     with Pixellate(0.3, 6)
 
     "A strange, intermittent pulse vibrates throughout me."
 
     show bg carriage_3 at carriage_tinted_glitch
+    show remy glitch at left:
+        xalign 0.0 
+        linear 1.0 alpha 0.5
     with Pixellate(0.3, 8)
 
     "Digital wires snake up my arm from the connection port"
 
     show bg carriage_3 at carriage_supersaturated
+    show remy default at left
     with Pixellate(0.3, 10)
 
     "Diving painlessly into my skin and knotting themselves around invisible bones."
 
     show bg carriage_3 at carriage_desaturated
+    show remy glitch at left:
+        xalign 0.0 
+        linear 1.0 alpha 0.5
     with Pixellate(0.3, 6)
 
     "Each knot sparks an explosion of ones and zeros in front of me"
 
     show bg carriage_3 at carriage_tinted_glitch
+    show remy default at left
     with Pixellate(0.3, 12)
 
     "A technicolor landscape of flashing colors and numbers."
 
     show bg carriage_3 at carriage_default
+    show remy glitch at left:
+        xalign 0.0
+        linear 1.0 alpha 0.5
     with Dissolve(1.0)
 
     show remy default at left:
+        xalign 0.0 
         linear 1.0 alpha 1.0
 
     "As the knotting slows, the flashes of color slowly settle back into the known reality of the carriage."
@@ -705,6 +724,7 @@ label go_to_determine_outcome:
 
         crow "A bit bitter, a bit sweet." 
         crow "They know you were here, but some ghosts are better left undisturbed."
+
         jump neutral_ending
 
     else:

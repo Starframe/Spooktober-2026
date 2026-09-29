@@ -1,6 +1,14 @@
 label good_ending:
 
     $ ending = ending_good
+    $ renpy.hide_screen("studio_layer_timer")
+
+    $ renpy.music.stop(channel="music", fadeout=0.5)
+    $ renpy.pause(0.5, hard=True)
+
+    $ wait_time = time_until_next_beat(ending)
+    $ renpy.pause(wait_time, hard=True)
+    $ start_ending_loop(ending)
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
@@ -9,7 +17,7 @@ label good_ending:
     show remy face fullbody at center
     with slow_dissolve
 
-    "The train slowly comes to a halt." # Train coming to a stop sound #TODO - Clara
+    "The train slowly comes to a halt."
     "Looks like I made it to my next stop after all."
     "I stretch my arms out and yawn."
     "It's been a long journey, but am I ready to leave it all behind?"
@@ -22,7 +30,9 @@ label good_ending:
     with slow_dissolve
 
     "From afar, I see Juno, resting happily with the spring in her mouth."
-    "She peers in my direction and lets out a soft meow as the toy drops to the ground." # Cat meow #TODO - Clara
+
+    play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+    "She peers in my direction and lets out a soft meow as the toy drops to the ground."
 
     hide juno toy # Placeholder name
     with slow_dissolve
@@ -31,7 +41,8 @@ label good_ending:
     show madge default
     with slow_dissolve
 
-    "Aunt Madge on the other hand is still fast asleep, though she appears more at ease now." # Woman snoring #TODO - Clara
+    play sound (renpy.random.choice(snore_sounds)) volume vol_snore fadeout 0.5
+    "Aunt Madge on the other hand is still fast asleep, though she appears more at ease now."
     "The phone is nowhere in sight."
     "Maybe she'll be better off without it."
 
@@ -43,7 +54,7 @@ label good_ending:
     show ambrose default at right
     with slow_dissolve
 
-    "Closest to me are Alana and Ambrose, hunched over the desk, giggling excitedly to each other." # Maybe a sound that's tied to them from Carriage 3 that you can reuse here? #TODO - Clara
+    "Closest to me are Alana and Ambrose, hunched over the desk, giggling excitedly to each other."
     "They share a pair of headphones and an inside secret only they know."
 
     hide alana default
@@ -91,15 +102,10 @@ label good_ending:
     scene black
     with fade
 
-    $ renpy.hide_screen("studio_layer_timer")
-
     "The end."
 
-    $ wait_time = time_until_next_beat(ending)
-    $ renpy.pause(wait_time, hard=True)
-    $ play_ending_transition(ending)
-    $ renpy.pause(5.0, hard=True)
+    $ renpy.music.stop(channel="music", fadeout=2.0)
+    pause 2.0
 
     call reset_run
-
     return

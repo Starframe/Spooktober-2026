@@ -1,35 +1,39 @@
 #-----------------------------------------------------------------------------------------------------------------------------------
-# MUSIC ZONE
+# AUDIO ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------
 init python:
     class Carriage():
-        def __init__(self, number, bpm, music_loop, music_transition, transition_fade_in_duration, transition_fade_out_duration):
+        def __init__(self, number, bpm, music_loop, music_transition, transition_fade_in_duration, transition_fade_out_duration, loop_volume=1.0, transition_volume=1.0):
             self.number = number
             self.bpm = bpm
             self.music_loop = music_loop
             self.music_transition = music_transition
             self.transition_fade_in_duration = transition_fade_in_duration
             self.transition_fade_out_duration = transition_fade_out_duration
+            self.loop_volume = loop_volume
+            self.transition_volume = transition_volume
 
 
-define carriage_0 = Carriage(0, 85, "audio/c0_loop.ogg", "audio/c0_transition.ogg", 0.01, 0.01) #main menu/intro
-define carriage_1 = Carriage(1, 85, "audio/c1_loop.ogg", "audio/c1_transition.ogg", 0.01, 0.01)
-define carriage_2 = Carriage(2, 100, "audio/c2_loop.ogg", "audio/c2_transition.ogg", 0.01, 0.01)
-define carriage_3 = Carriage(3, 125, "audio/c3_studio_loop_bed.ogg", "audio/c3_transition.ogg", 0.01, 0.01)
+define carriage_0 = Carriage(0, 85, "audio/c0_music.ogg", "audio/c0_transition.ogg", 0.01, 0.01, loop_volume=0.5, transition_volume=1.0)
+define carriage_1 = Carriage(1, 85, "audio/c1_music.ogg", "audio/c1_transition.ogg", 0.01, 0.01, loop_volume=0.125, transition_volume=1.0)
+define carriage_2 = Carriage(2, 100, "audio/c2_music.ogg", "audio/c2_transition.ogg", 0.01, 0.01, loop_volume=1.0, transition_volume=1.0)
+define carriage_3 = Carriage(3, 125, "audio/c3_music.ogg", "audio/c3_transition.ogg", 0.01, 0.01, loop_volume=1.0, transition_volume=1.0)
+define config.main_menu_music = carriage_0.music_loop
 
 init python:
     class EndingMusic():
-        def __init__(self, bpm, loop, transition):
+        def __init__(self, bpm, loop, transition, volume=1.0):
             self.bpm = bpm              # bpm of the music playing when the ending starts
             self.loop = loop            # None = keep whatever is already playing
             self.transition = transition
+            self.volume = volume
 
 #TODO - fill in with proper audio files once we have them
-define ending_bad_from_c1 = EndingMusic(85,  "audio/end_chugs_85.ogg",  "audio/end_trans_85_85.ogg")
-define ending_bad_from_c2 = EndingMusic(100, "audio/end_chugs_100.ogg", "audio/end_trans_100_85.ogg")
-define ending_bad_from_c3 = EndingMusic(125, "audio/end_chugs_125.ogg", "audio/end_trans_125_85.ogg")
-define ending_neutral     = EndingMusic(125, None,                      "audio/end_trans_neutral.ogg")
-define ending_good        = EndingMusic(125, None,                      "audio/end_trans_good.ogg")
+define ending_bad_from_c1           = EndingMusic(85,  "audio/end_chugs_85.ogg",  "audio/transition4_c1-end_bad.ogg")
+define ending_bad_from_c2           = EndingMusic(100, "audio/end_chugs_100.ogg", "audio/transition4_c2-end_bad.ogg")
+define ending_bad_from_c3           = EndingMusic(125, "audio/end_chugs_125.ogg", "audio/transition4_c3-end_bad.ogg")
+define ending_neutral_from_c3       = EndingMusic(125, None,                      "audio/end_trans_neutral.ogg")
+define ending_good                  = EndingMusic(125, None,                      "audio/end_trans_good.ogg")
 
 default current_carriage_num = 0
 default came_from_ending = False
@@ -38,6 +42,31 @@ default ending = None
 define audio.door_open_sound = "<volume 1.0>audio/sfx_door_open.ogg"
 define audio.door_close_sound = "<volume 1.0>audio/sfx_door_close.ogg"
 
+#Below ensures scaling musical thresholds based on how we tune the neutral and good endings
+define carriage_3_music_tiers = [
+    (0, "audio/c3_music_l0.ogg", 1.0),
+    (2, "audio/c3_music_l1.ogg", 1.0),
+]
+define carriage_3_full_mix = "audio/c3_full_mix.ogg"
+define carriage_3_full_mix_volume = 1.0
+define carriage_3_switch_beats = 1     # 1 = switch on the next beat, 4 = on the next bar
+define carriage_3_switch_lead = 0.0 
+
+# SFX category volumes
+default vol_cat_meow = 1.0
+default vol_cat_growl = 1.0
+default vol_cat_collar = 1.0
+default vol_cat_purr = 1.0
+default vol_snore = 1.0
+default vol_door = 1.0
+default vol_phone = 1.0
+default vol_ui_stinger = 1.0
+default vol_ghostly_laughter = 1.0
+
+init python:
+    renpy.music.register_channel(name="phone", mixer="sfx", loop=True)
+    
+    af = renpy.audio.filter
 
 #-----------------------------------------------------------------------------------------------------------------------------------
 # VISUALS ZONE
@@ -45,7 +74,7 @@ define audio.door_close_sound = "<volume 1.0>audio/sfx_door_close.ogg"
 
 # Transition between carriages management
 define transition_fade_in_time = 1
-define transition_hold_time = 1
+define transition_hold_time = 3
 define transition_fade_out_time = 1
 define transition_bg_color = '#000000'
 
@@ -215,15 +244,7 @@ default ambrose_drop_done = False
 default couch_reward_done = False
 default reach_through_done = False
 
-#Below ensures scaling musical thresholds based on how we tune the neutral and good endings
-define carriage_3_music_tiers = [
-    (0, "audio/c3_studio_bed_loop.ogg"),
-    (2, "audio/studio_with_drums.ogg"),
-    # (6, "audio/studio_third_layer.ogg"),
-]
-define carriage_3_full_mix = "audio/studio_full_mix.ogg"
-define carriage_3_switch_beats = 1     # 1 = switch on the next beat, 4 = on the next bar
-define carriage_3_switch_lead = 0.0 
+
 
 # ENDINGS
 ## TBA
