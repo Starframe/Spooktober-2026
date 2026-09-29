@@ -48,9 +48,10 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     with slow_dissolve
     
     crow "Hmm hm! What an adorably sad cat!"
-    remy "..."
-
+    
     "I turn to Crow nonchalantly."
+
+    remy "..."
 
     crow "What? She wants something too, can't you relate?"
     remy "I mean, don't we all?"
@@ -68,15 +69,15 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
+    show juno default at right
+    with slow_dissolve
+
     show remy default at left
     with slow_move_2inleft
     pause (1.0)
     
-    show juno default at right
-    with easeinright
-
     show remy default at center
-    with move
+    with slow_move_1
     pause (1.0)
 
     show juno default at right
@@ -97,7 +98,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
     hide juno default
-    with moveoutright
+    with slow_move_2outright
     pause (1.0)
 
     show crow default at right
@@ -147,7 +148,7 @@ label let_juno_sniff:
     remy "See? I'm not gonna do anything. It's ok."
 
     hide juno default
-    with moveoutright
+    with slow_move_2outright
     pause (1.0)
 
     show crow default at right
@@ -226,10 +227,10 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     remy "Goddamn... this is weird."
     crow "It's really not."
     
-    "I'm not sure how, but Crow's smirking."
+    "Crow's smirking."
     
     hide crow default
-    with moveoutright
+    with slow_move_2outright
     pause (1.0)
 
     show juno default at right
@@ -249,7 +250,7 @@ label look_for_toy:
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
 
     show juno default at center
-    with move
+    with slow_move_1
 
     show crow default at right
     with moveinright
@@ -308,7 +309,7 @@ label look_for_toy:
     crow "Oh. My. Goodness. What a darling."
 
     hide crow default
-    with moveoutright
+    with slow_move_2outright
     pause (1.0)
 
     show juno default at right
@@ -381,7 +382,7 @@ label give_juno_toy:
     pause (1.0)
 
     show juno default at center
-    with move
+    with slow_move_1
 
     "...she slows down before laying on her side, exposing her belly."
   
