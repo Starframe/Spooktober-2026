@@ -5,29 +5,28 @@ on:
   branches:
     - release
     - main
-    
+            
 jobs:
+  delete-runs:
+   runs-on: ubuntu-latest
+   permissions:
+     actions: write
+     contents: read
+   steps:
+     - name: Delete workflow runs
+       uses: Mattraks/delete-workflow-runs@v2
+       with:
+         token: ${{ github.token }}
+         repository: ${{ github.repository }}
+         retain_days: 0
+         keep_minimum_runs: 0
+         use_daily_retention: false
+         delete_workflow_by_state_pattern: "ALL"
+         delete_run_by_conclusion_pattern: "ALL"
+         dry_run: false
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Delete Old Artifacts
-      uses: actions/github-script@v6
-      id: artifact
-      with:
-       script: |
-        const res = await github.rest.actions.listArtifactsForRepo({
-          owner: context.repo.owner,
-          repo: context.repo.repo,
-        })
-
-        res.data.artifacts
-          .forEach(({ id }) => {
-            github.rest.actions.deleteArtifact({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              artifact_id: id,
-            })
-          })
     - uses: actions/checkout@v4
     - name: Install RenPy
       uses: PaxlavaGames/renpy-install@main
