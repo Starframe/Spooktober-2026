@@ -187,7 +187,7 @@ label go_to_woman:
         madge "Remy?"
         madge "Is that you?"
 
-        remy "Aunt Madge, it's me!"
+        remy "{color=#cc0000}Aunt Madge{/color}, it's me!"
         remy "It's me!"
         remy "Can you see me?"
 
@@ -218,7 +218,7 @@ label go_to_woman:
 
         sleeping_woman "Zzzz-ZZzzz..."
 
-        sleeping_woman "Especially Al..."
+        sleeping_woman "Especially {color=#cc0000}Al{/color}..."
 
         sleeping_woman "zzZZ..."
 
@@ -276,7 +276,7 @@ label go_to_light:
 
     scene bg phone_ringing_closeup with slow_dissolve
 
-    remy "Is that... {i}an old phone{/i}...?"
+    remy "Is that... {color=#cc0000}{i}an old phone{/i}{/color}...?"
     remy "Wow, when was the last time I saw one of these?"
     remy "No one really uses them anymore."
     remy "It's either holos or neurals nowadays..."
@@ -549,7 +549,7 @@ label phone_section_3:
             remy_message "I want to keep chatting too, but you need to let me go."
             remy_message "Just because you stop writing doesn't mean you'll forget."
             remy_message "It doesn't mean I'm not any closer."
-            remy_message "I remember you, {i}Aunt Madge{/i}."
+            remy_message "I remember you, {color=#cc0000}{i}Aunt Madge{/i}{/color}."
             remy_message "Through the good and the bad, you were there."
             remy_message "And I'll be here too, just not in the way you're used to."
             remy_message "But didn't you always say, {i}'Goodbyes aren't forever'{/i}?"

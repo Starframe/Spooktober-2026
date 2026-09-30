@@ -809,18 +809,31 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
 
 label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do in the carriage
 
-    crow "Hey."
-
-    show juno default at center
-    with slow_move_1
+    hide juno default
+    with slow_dissolve
 
     show crow default at right
     with slow_dissolve
 
+    crow "Hey."
+
     "Crow kneels down to pet Juno's back."
+
+    hide crow default
+    with slow_dissolve
+    
+    show juno default at center
+    with slow_dissolve
 
     play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     juno "{i}Purrrrr.{/i}" # Two people petting me? This is the life."
+
+    hide juno default
+    with slow_dissolve
+
+    show crow default at right
+    with slow_dissolve
+
     crow "I know I know, pets are wonderful, but-"
 
     "Crow turns to me with a stern yet understanding expression."
@@ -830,10 +843,22 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     crow "Both you and Juno need to understand where you're at now. Giving her your last pets is a suitable goodbye, no?"
     remy "N-no I-"
 
+    hide crow default
+    with slow_dissolve
+
+    show juno default at center
+    with slow_dissolve
+
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "Mew?" # Hm?
 
     "I don't have an answer. Crow's right. I-"
+
+    hide juno default
+    with slow_dissolve
+
+    show crow default at right
+    with slow_dissolve
 
     crow "You can't stay petting Juno for all eternity."
 
@@ -843,6 +868,9 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     hide crow default
     with slow_move_2outright
+
+    show juno default at center
+    with slow_dissolve
 
     "I look down at Juno. She looks back at me before jumping off my lap."
 
@@ -945,8 +973,8 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             "Hastily, I make my way through it without saying goodbye."
             play sound audio.door_close_sound
             
-            hide crow default
-            with slow_dissolve
+            hide remy default
+            with moveoutleft
 
             jump bad_ending
     
