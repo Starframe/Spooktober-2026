@@ -130,6 +130,7 @@ screen say(who, what):
         window: 
             id "window"
 
+            on "show" action Function(renpy.play, audio.dialogue_box_sound)
             # dialogue window alignment / placement
             if who != remy.name and who != remy_message.name and who is not None:
                 xalign 1.0

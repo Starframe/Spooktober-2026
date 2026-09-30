@@ -712,7 +712,7 @@ label leave_juno_1: # Note: leaves this carriage early
     with slow_dissolve
     
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
-    $ renpy.play(audio.door_open_sound)
+    play sound audio.door_open_sound
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrreow?" # "Wait... only they would call me that..."
@@ -796,7 +796,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
 
     "As I follow, I hear her robotic snores. It's a familiar sound. But it's best to leave her be."
 
-    $ renpy.play(audio.door_open_sound)
+    play sound audio.door_open_sound
     "Crow opens the gangway door. It's time to go."
     "Her snores fade as we walk through the door."
 
@@ -925,7 +925,7 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             remy "Ok."
             
             "I quietly follow Crow to the next carriage."
-            $ renpy.play(audio.door_open_sound)
+            play sound audio.door_open_sound
             
             hide crow default
             hide remy default
@@ -939,11 +939,11 @@ label carriage_1_end: # This is a space for the player to stop the story (going 
             remy "{b}{size=+5}Let me outta here!{/size}{/b}"
             
             "With a quiet look of disappointment, Crow ushers me toward another door that I've not noticed before."
-            $ renpy.play(audio.door_open_sound)
+            play sound audio.door_open_sound
             pause(1.0)
 
             "Hastily, I make my way through it without saying goodbye."
-            $ renpy.play(audio.door_close_sound)
+            play sound audio.door_close_sound
             
             hide crow default
             with slow_dissolve

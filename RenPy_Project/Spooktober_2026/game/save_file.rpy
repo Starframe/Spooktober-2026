@@ -7,25 +7,27 @@ init offset = -2
 define vol_c0 = 1.0
 define vol_c1 = 0.125
 define vol_c2 = 0.125
-define vol_c3 = 0.05
+define vol_c3 = 0.4
 
 define carriage_3_full_mix_volume = 1.0
 
 # SFX category volumes
-default vol_cat_meow = 3.0
-default vol_cat_growl = 3.0
+default vol_cat_meow = 2.0
+default vol_cat_growl = 2.0
 default vol_cat_collar = 3.0
-default vol_cat_purr = 3.0
+default vol_cat_purr = 2.0
 default vol_snore = 2.0
 default vol_door = 5.0
 default vol_phone = 1.0
 default vol_ui_stinger = 1.0
 default vol_ghostly_laughter = 1.8
+default vol_cello_stinger = 0.125
 
-define audio.hover_sound = "<volume 0.75>audio/ui_hover.ogg"
+define audio.hover_sound = "<volume 0.4>audio/ui_hover.ogg"
 define audio.activate_sound = "<volume 1.0>audio/ui_select_generic.ogg"
 define audio.game_start_sound = "<volume 1.0>audio/ui_select_start.ogg"
-define audio.dialogue_advance_sound = "<volume 1.0>audio/ui_select_generic.ogg"
+define audio.dialogue_advance_sound = "<volume 0.125>audio/ui_dialogue_popup.ogg"
+define audio.dialogue_box_sound = "<volume 0.125>audio/ui_dialogue_popup.ogg"
 
 define carriage_3_full_mix = "audio/c3_full_mix.ogg"
 define audio.door_open_sound = "<volume 1.0>audio/sfx_door_open.ogg"
@@ -70,7 +72,7 @@ init python:
 define ending_bad_from_c1           = EndingMusic(85,  "audio/end_c1_bad_looped.ogg",  "audio/transition4_c1-end_bad.ogg")
 define ending_bad_from_c2           = EndingMusic(100, "audio/end_c2_bad_looped.ogg", "audio/transition4_c2-end_bad.ogg")
 define ending_bad_from_c3           = EndingMusic(125, "audio/end_c3_bad_looped.ogg", "audio/transition4_c3-end_bad.ogg")
-define ending_neutral_from_c3       = EndingMusic(125, "audio/transition4_c3-end_neutral_5sec.ogg", "audio/end_trans_neutral.ogg")
+define ending_neutral_from_c3       = EndingMusic(125, "audio/end_c3_neutral_looped.ogg", "audio/transition4_c3-end_neutral_5sec.ogg")
 define ending_good                  = EndingMusic(125, "audio/transition4_c3-end_good_5sec.ogg", "audio/end_trans_good.ogg")
 
 default current_carriage_num = 0
