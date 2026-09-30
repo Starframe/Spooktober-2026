@@ -488,18 +488,22 @@ label go_to_ambrose:
 
         ambrose "Where the heck did this come from?"
 
-        "As he turns the Nonctothrom over in his hand he holds it up, staring briefly at it only to focus slowly on the glitching spectral form behind it."
+        "As he turns the Nonctothrom over in his hand he holds it up." 
+        "Staring briefly at it only to focus slowly on the glitching spectral form behind it."
 
         ambrose "I can't believe it, I must have my tuning off."
         ambrose "Alana, did you make any changes to our shared tune drive recently?"
 
-        "Ambrose seems to fidget with his hand and tries to calibrate his synapses waving sporadically and adjusting invisible knobs."
+        "Ambrose seems to fidget with his hand and tries to calibrate..." 
+        "His synapses waving sporadically and adjusting invisible knobs."
 
         ambrose "No, no... Remy? No way, that can't be you."
         ambrose "It must be a hiccup in the rendering synapse, crossed with a damaged memory matrix."
 
-        "He slumps back into his chair, a deep sadness etched across his face as he tries to work out the bugged code."
-        "He palms the toy in his hand, rolling it between his fingers while he furrows his eyebrows, intent on adjusting the tuning."
+        "He slumps back into his chair..." 
+        "A deep sadness etched across his face as he tries to work out the bugged code."
+        "He palms the toy in his hand..." 
+        "Rolling it between his fingers while he furrows his eyebrows, intent on adjusting the tuning."
 
         ambrose "Hmm, what the heck... it's all set correctly."
 
@@ -513,7 +517,8 @@ label go_to_ambrose:
 label ambrose_after_rant:
         ambrose "What the heck, Alana?! You trying to fry the whole deck?!"
 
-        "Ambrose rubs his eyes as he swivels around and stands from his chair. Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
+        "Ambrose rubs his eyes as he swivels around and stands from his chair." 
+        "Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
 
         ambrose "Hey man, let her be. You know how she gets. She just needs more time."
         ambrose "She is right, though. You really left us in a bad spot."
@@ -653,7 +658,8 @@ label go_to_alana:
         alana "You were never supposed to come back!"
         alana "You were supposed to just go and leave us alone with more work than we could manage"
         alana "And now we have to deal with this shit as well!"
-        alana "{b}{size=+5}I hate you! I hate what you did to us!{/size}{/b} We can't pay rent, we are eating stale pizza, and Ambrose hasn't finished a track in three days! THREE DAYS!" with hpunch
+        alana "{b}{size=+5}I hate you! I hate what you did to us!{/size}{/b}" with hpunch
+        alana "We can't pay rent, we are eating stale pizza, and Ambrose hasn't finished a track in three days! THREE DAYS!" 
 
         "..."
         pause(1.0)
@@ -668,19 +674,24 @@ label go_to_alana:
         "..."
 
         "Suddenly, her shoulders slump."
-        "The journal lights fade out completely, and she collapses against the window sill mindlessly toying with an empty can. A tear slides painfully down her crystalline face."
+        "The journal lights fade out completely, and she collapses against the window sill mindlessly toying with an empty can." 
+        "A tear slides painfully down her crystalline face."
 
         alana "{i}I..I miss you, Remy.{/i}"
 
-        "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories"
-        "Late nights setting up shows,"
+        "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories..."
+        "Late nights setting up shows..."
         "Walks in nearby parks waiting for a set."
         "..."
         pause(1.0)
 
         "Sitting in green rooms and laughing at Ambrose together or sharing a quick kiss before walking out to the decks."
 
-        "Longing shatters my heart. My glitches become grayscale and erratic as warmth, anger, and fear all smash together in a digital ocean swirling around me."
+        "Longing shatters my heart..." 
+        "My glitches become grayscale and erratic as warmth, anger, and fear all smash together..."
+        "A digital ocean swirling around me."
+        "..."
+
         "I reach out to comfort her, to hold her close and tell her everything will be okay."
         "She turns away and stares back out the window. As my hand passes through her shoulder."
         "..."
