@@ -99,13 +99,29 @@ style frame:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
+
+## @TODO Need to figure out, how to capture the master layer on a custom layer every time I draw a new say screen to be able to blur that
+#define bg_default = Composite(
+#    (1015, 107), # height & width of gui/textbox.png
+#    (0, 0), Transform("gui/textbox.png", blur=20.0), # background to blur
+#    (0, 0), AlphaMask(
+#        "gui/textbox.png",                           # foreground to keep sharp
+#        "gui/textbox_msk.png"                        # mask to limit blur area
+#    )
+#)
+
+define bg_default = Image("gui/textbox.png")
+define bg_default_large = Image("gui/textbox_large.png")
+
+define bg_narration_default = Image("gui/textbox_narration.png")
+define bg_narration_large = Image("gui/textbox_large_narration.png")
+
 screen say(who, what):
 
     # Play sound when advancing dialogue
     python:
 
         def dismiss_callback():
-
             renpy.play(audio.dialogue_advance_sound)
             return True
 
@@ -115,13 +131,11 @@ screen say(who, what):
             id "window"
 
             # dialogue window alignment / placement
-            if who != thoughts.name and who != remy.name and who != remy_message.name and who is not None:
-
+            if who != remy.name and who != remy_message.name and who is not None:
                 xalign 1.0
                 yalign 0.5
 
             else:
-
                 yalign 0.9
                 xalign 0.05
             
@@ -129,44 +143,35 @@ screen say(who, what):
             if who is not None:
 
                 window:
-                
                     id "namebox"
                     style "namebox"
                     text who id "who"
 
                 text what:
-
                     id "what"
                     xmaximum 700
                     ypos 56
 
                 if len(what) > 49:
-
                     ysize 158
+                    background bg_default_large   
 
-                    if who == "Remy (thinking)":
-                        background Image ("gui/textbox_large_thought.png")
-                    else:
-                        background Image("gui/textbox_large.png")  
-                else: 
-                    if who == "Remy (thinking)":
-                        background Image ("gui/textbox_thought.png")                         
+                else:
+                    background bg_default      
+
             else: 
-
                 # if no speaker, format like narration
-
                 text what:
-
                     id "what"
                     xmaximum 700
                     yalign 0.5
                 
                 if len(what) > 96:
-
                     ysize 158
-                    background Image("gui/textbox_large_narration.png")
+                    background bg_narration_large
+
                 else:
-                    background Image("gui/textbox_narration.png")
+                    background bg_narration_default
 
 
         ## If there's a side image, display it above the text. Do not display on the
@@ -193,7 +198,7 @@ style window:
     xsize 1015
     yalign gui.textbox_yalign
     ysize gui.textbox_height
-    background Image("gui/textbox.png", xalign=1.0, yalign=1.0)
+    background bg_default
 
 style namebox:
     xpos gui.name_xpos
