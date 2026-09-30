@@ -16,11 +16,6 @@ transform background_depth:
 transform remy_flipped:
     xzoom -1
 
-transform juno_reveal:
-    xalign 0.95
-    yalign 1.0
-    zoom 0.7
-
 transform glitch_flicker:
     alpha 1.0
     pause 0.04
