@@ -31,7 +31,7 @@ label good_ending:
     show juno default toy
     with slow_dissolve
 
-    "From afar, I see Juno, resting happily with the spring in her mouth."
+    "From afar, I see Juno, resting happily with the ball in her mouth."
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She peers in my direction and lets out a soft meow as the toy drops to the ground."
