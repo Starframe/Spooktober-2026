@@ -43,10 +43,12 @@ label carriage_3_start:
 
     scene black with Dissolve(transition_fade_out_time)
     $ transition_to_next_carriage(carriage_2, carriage_3)
+    $ renpy.music.set_audio_filter("music", af.Lowpass(400), replace=True)
     $ renpy.pause(transition_hold_time, hard=True)
 
     scene bg carriage_3 with Dissolve(transition_fade_in_time)
     $ renpy.pause(transition_fade_in_time, hard=True)
+
 
     show crow default at right
     with slow_dissolve
@@ -54,6 +56,7 @@ label carriage_3_start:
     
     "The door groans in protest as it slides shut behind me."
     $ renpy.play(audio.door_open_sound)
+    $ renpy.music.set_audio_filter("music", af.Lowpass(4000), replace=True, duration=2.0)
 
     crow "Now there is no hope of that door ever getting fixed.."
     
@@ -198,21 +201,21 @@ label go_to_keyboard:
     with Pixellate(0.3, 8)
 
     show ambrose glitch at right
-    show alana glitch at center
-    show remy glitch at left:
+    show alana glitch at left
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
 
     crow "Now this is interesting."
 
     show bg carriage_3 at carriage_desaturated
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 6)
 
     "A strange, intermittent pulse vibrates throughout me."
 
     show bg carriage_3 at carriage_tinted_glitch
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
     with Pixellate(0.3, 8)
@@ -220,13 +223,13 @@ label go_to_keyboard:
     "Digital wires snake up my arm from the connection port"
 
     show bg carriage_3 at carriage_supersaturated
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 10)
 
     "Diving painlessly into my skin and knotting themselves around invisible bones."
 
     show bg carriage_3 at carriage_desaturated
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
     with Pixellate(0.3, 6)
@@ -234,18 +237,18 @@ label go_to_keyboard:
     "Each knot sparks an explosion of ones and zeros in front of me"
 
     show bg carriage_3 at carriage_tinted_glitch
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 12)
 
     "A technicolor landscape of flashing colors and numbers."
 
     show bg carriage_3 at carriage_default
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0
         linear 1.0 alpha 0.5
     with Dissolve(1.0)
 
-    show remy default at left:
+    show remy default at center:
         xalign 0.0 
         linear 1.0 alpha 1.0
 
@@ -253,8 +256,8 @@ label go_to_keyboard:
     "The keyboard no longer looks in disarray"
     "Wires are neatly packed away, and the connection port glistens as if fresh off the sales floor."
 
-    hide ambrose default at right
-    hide alana default at center
+    hide ambrose default
+    hide alana default
     with Dissolve(0.3)
 
     show crow default at right
@@ -274,7 +277,7 @@ label go_to_keyboard:
     with Dissolve(0.3)
 
     show ambrose default at right
-    show alana default at center
+    show alana default at left
     with Dissolve(0.3)
     alana "{b}{size=+5}No, it can't be.{/size}{/b}"
 
@@ -317,6 +320,14 @@ label go_to_keyboard:
     $ check_studio_music() 
 
 
+    hide alana costume
+    hide alana default
+    hide alana glitch
+    hide ambrose costume
+    hide ambrose default
+    hide ambrose glitch
+    with Dissolve(0.3)
+    
     jump carriage_3_actions
 
 

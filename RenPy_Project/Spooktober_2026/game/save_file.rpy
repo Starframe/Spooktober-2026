@@ -4,10 +4,10 @@ init offset = -2
 # AUDIO ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------
 # Music catgroy volumes
-define vol_c0 = 1
+define vol_c0 = 1.0
 define vol_c1 = 0.125
 define vol_c2 = 0.125
-define vol_c3 = 1
+define vol_c3 = 0.05
 
 define carriage_3_full_mix_volume = 1.0
 
