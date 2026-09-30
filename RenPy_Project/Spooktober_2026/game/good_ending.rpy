@@ -28,7 +28,7 @@ label good_ending:
     with slow_dissolve
     pause(0.5)
 
-    show juno default toy
+    show juno default toy at center, juno_scale_only
     with slow_dissolve
 
     "From afar, I see Juno, resting happily with the ball in her mouth."
