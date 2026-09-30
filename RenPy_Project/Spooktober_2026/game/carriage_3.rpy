@@ -16,6 +16,11 @@ transform background_depth:
 transform remy_flipped:
     xzoom -1
 
+transform juno_reveal:
+    xalign 0.95
+    yalign 1.0
+    zoom 0.7
+
 transform glitch_flicker:
     alpha 1.0
     pause 0.04
@@ -346,7 +351,7 @@ label go_to_couch:
         play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Meow."
 
-        show juno costume at right # this can be juno with no hat and no toy OR juno with the hat and no toy
+        show juno costume at juno_reveal
         "Juno hops from the back of the couch with a gentle thup."
         "Executing a beautiful cat-cow stretch." 
         "Juno immediately starts pawing at a tear in the cushion."
