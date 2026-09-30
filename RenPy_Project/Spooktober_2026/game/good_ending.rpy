@@ -16,6 +16,9 @@ label good_ending:
     show remy face fullbody at center
     with slow_dissolve
 
+    play music "audio/c3_train_stop.ogg"
+    queue music "audio/c3_end_build.ogg"
+    queue music "audio/c3_end_loop.ogg" loop 
     "The train slowly comes to a halt."
     "Looks like I made it to my next stop after all."
     "I stretch my arms out and yawn."
@@ -28,7 +31,7 @@ label good_ending:
     show juno default toy
     with slow_dissolve
 
-    "From afar, I see Juno, resting happily with the spring in her mouth."
+    "From afar, I see Juno, resting happily with the ball in her mouth."
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She peers in my direction and lets out a soft meow as the toy drops to the ground."

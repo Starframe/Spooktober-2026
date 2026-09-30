@@ -34,11 +34,11 @@ define gui.about = _p("""
 
 {color=#36CDD4}Credits{/color}
 
-{color=#36CDD4}Nathania Wong{/color} {vspace=5} {space=33} Production {vspace=5} {space=33} Narrative
+{color=#36CDD4}Nathania Wong{/color} {vspace=5} {space=33} Production {vspace=5} {space=33} Narrative {vspace=5} {space=33} Programming Support
 
-{color=#36CDD4}Anita Hackstuhl{/color} {vspace=5} {space=33} Programming {vspace=5} {space=33} Tech Art (Pipeline, VFX) {vspace=5} {space=33} UI/UX {vspace=5} {space=33} 3D Art
+{color=#36CDD4}Anita Hackstuhl{/color} {vspace=5} {space=33} Programming {vspace=5} {space=33} Tech Art (Pipeline, VFX) {vspace=5} {space=33} UI/UX {vspace=5} {space=33} 3D Art {vspace=5} {space=33} Graphic Design
 
-{color=#36CDD4}Clara{/color} {vspace=5} {space=33} Audio {vspace=5} {space=33} Narrative
+{color=#36CDD4}Clara{/color} {vspace=5} {space=33} Production {vspace=5} {space=33} Audio {vspace=5} {space=33} Narrative
 
 {color=#36CDD4}Catmily23{/color} {vspace=5} {space=33} Game Design {vspace=5} {space=33} Narrative
 

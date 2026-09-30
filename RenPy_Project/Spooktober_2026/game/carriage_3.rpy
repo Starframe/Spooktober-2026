@@ -43,10 +43,12 @@ label carriage_3_start:
 
     scene black with Dissolve(transition_fade_out_time)
     $ transition_to_next_carriage(carriage_2, carriage_3)
+    $ renpy.music.set_audio_filter("music", af.Lowpass(400), replace=True)
     $ renpy.pause(transition_hold_time, hard=True)
 
     scene bg carriage_3 with Dissolve(transition_fade_in_time)
     $ renpy.pause(transition_fade_in_time, hard=True)
+
 
     show crow default at right
     with slow_dissolve
@@ -54,6 +56,7 @@ label carriage_3_start:
     
     "The door groans in protest as it slides shut behind me."
     $ renpy.play(audio.door_open_sound)
+    $ renpy.music.set_audio_filter("music", af.Lowpass(4000), replace=True, duration=2.0)
 
     crow "Now there is no hope of that door ever getting fixed.."
     
@@ -61,7 +64,7 @@ label carriage_3_start:
     
     crow "Nothing, nothing. Do you smell that?"
 
-    "I take a deep breath, the smell of stale pizza, mixed with fresh flowers emanate from across the space"
+    "I take a deep breath, the smell of stale pizza, mixed with fresh flowers emanate from across the space."
 
     crow "The scent of unresolved business."
 
@@ -80,8 +83,8 @@ label carriage_3_start:
 
     "Crow steps into the shadows, leaving me alone in the studio. I take a deep breath and begin to explore the space."
 
-    show ambrose costume at right
-    show alana costume at center
+    show ambrose costume at left
+    show alana costume at right
     with slow_dissolve
 
     "Mumbling comes from one side of the carriage, and I can see a figure hunched over a keyboard." 
@@ -96,39 +99,69 @@ label carriage_3_start:
 
 
 label carriage_3_actions:
+    $ carriage_3_actions_since_alana_denial += 1
     hide remy default
     with Dissolve(0.3)
-    
+
+    if remembers_ambrose:
+        show ambrose default at right
+        with Dissolve(0.3)
+    else:
+        show ambrose costume at right
+        with Dissolve(0.3)
+    if remembers_alana:
+        show alana default at left
+        with Dissolve(0.3)
+    else:
+        show alana costume at left
+        with Dissolve(0.3)
+
     menu:
         "Investigate the keyboard, something sings to me about it." if not visited_keyboard:
             $ carriage_3_actions_taken += 1
             jump go_to_keyboard
 
-        "Settle into the couch, perhaps something will come to me.":
+        "Settle into the couch, perhaps something will come to me." if not couch_reward_done:
             $ carriage_3_actions_taken += 1
             jump go_to_couch
 
-        "Approach the producer at his desk." if not remembers_ambrose:
+        "Approach the producer at his desk." if not visited_keyboard:
             $ carriage_3_actions_taken += 1
             jump go_to_ambrose
 
-        "Approach Ambrose at his desk." if remembers_ambrose:
+        "Approach Ambrose at his desk." if visited_keyboard and not reach_through_done:
             $ carriage_3_actions_taken += 1
             jump go_to_ambrose
 
-        "Approach the girl at the window." if not remembers_alana:
+        "Approach the girl at the window." if not visited_keyboard:
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
-        "Approach Alana at the window." if remembers_alana:
+        "Approach Alana at the window." if visited_keyboard and not alana_heard_mix:
             $ carriage_3_actions_taken += 1
             jump go_to_alana
 
         "Leave the studio." if visited_keyboard:
-            "The studio suddenly grows quiet."
-            "Ambient tracks humming perfectly in sync." 
-            "There's nothing left to uncover here."
+            if not reach_through_done and not alana_heard_mix:
+                "The studio's still a mess. Ambrose's mix is a wreck, and Alana barely looks at me."
+                "But maybe some things don't get fixed tonight."
+            elif not reach_through_done:
+                "Ambrose is still staring at that broken mix, but I've made my peace with Alana."
+            elif not alana_heard_mix:
+                "Alana's still guarded, but the mix Ambrose needed is finally right."
+            else:
+                "The studio suddenly grows quiet."
+                "Ambient tracks humming perfectly in sync." 
+                "There's nothing left to uncover here."
 
+            hide alana costume
+            hide alana default
+            hide ambrose costume
+            hide ambrose default
+            with Dissolve(0.3)
+
+            show crow default at right
+            with Dissolve(0.3)
             crow "Interesting, interesting..."
 
             jump go_to_determine_outcome
@@ -136,10 +169,13 @@ label carriage_3_actions:
 
 label go_to_keyboard:
 
-    show bg carriage_3 at carriage_desaturated
-    with Dissolve(1.0)
+    hide ambrose costume
+    hide ambrose default
+    hide alana costume
+    hide alana default
+    with Dissolve(0.3)
 
-    show remy default at left:
+    show remy default at center:
         alpha 0.0
         linear 0.5 alpha 0.5
 
@@ -165,21 +201,21 @@ label go_to_keyboard:
     with Pixellate(0.3, 8)
 
     show ambrose glitch at right
-    show alana glitch at center
-    show remy glitch at left:
+    show alana glitch at left
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
 
     crow "Now this is interesting."
 
     show bg carriage_3 at carriage_desaturated
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 6)
 
     "A strange, intermittent pulse vibrates throughout me."
 
     show bg carriage_3 at carriage_tinted_glitch
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
     with Pixellate(0.3, 8)
@@ -187,13 +223,13 @@ label go_to_keyboard:
     "Digital wires snake up my arm from the connection port"
 
     show bg carriage_3 at carriage_supersaturated
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 10)
 
     "Diving painlessly into my skin and knotting themselves around invisible bones."
 
     show bg carriage_3 at carriage_desaturated
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0 
         linear 1.0 alpha 0.5
     with Pixellate(0.3, 6)
@@ -201,18 +237,18 @@ label go_to_keyboard:
     "Each knot sparks an explosion of ones and zeros in front of me"
 
     show bg carriage_3 at carriage_tinted_glitch
-    show remy default at left
+    show remy default at center
     with Pixellate(0.3, 12)
 
     "A technicolor landscape of flashing colors and numbers."
 
     show bg carriage_3 at carriage_default
-    show remy glitch at left:
+    show remy glitch at center:
         xalign 0.0
         linear 1.0 alpha 0.5
     with Dissolve(1.0)
 
-    show remy default at left:
+    show remy default at center:
         xalign 0.0 
         linear 1.0 alpha 1.0
 
@@ -220,10 +256,11 @@ label go_to_keyboard:
     "The keyboard no longer looks in disarray"
     "Wires are neatly packed away, and the connection port glistens as if fresh off the sales floor."
 
-    show ambrose default at right
-    show alana default at center
+    hide ambrose default
+    hide alana default
     with Dissolve(0.3)
 
+    show crow default at right
     crow "Welcome back Remy. Seems like the cyber world is able to interface with those left here."
 
     remy "Interface?"
@@ -236,11 +273,18 @@ label go_to_keyboard:
 
     crow "A ghost in the machine, what a novel idea."
 
+    hide crow default
+    with Dissolve(0.3)
+
+    show ambrose default at right
+    show alana default at left
+    with Dissolve(0.3)
     alana "{b}{size=+5}No, it can't be.{/size}{/b}"
 
     "... the note sustains a moment longer before I release the" 
     "A melancholic reverb tail dances through the space"
 
+    $ play_on_beat("audio/c3_fsharp_stinger.ogg", carriage_3, volume=vol_ui_stinger)
     alana "F#, Stratinadia preset."
     alana "Ambrose, did you hear that?"
 
@@ -276,12 +320,21 @@ label go_to_keyboard:
     $ check_studio_music() 
 
 
+    hide alana costume
+    hide alana default
+    hide alana glitch
+    hide ambrose costume
+    hide ambrose default
+    hide ambrose glitch
+    with Dissolve(0.3)
+    
     jump carriage_3_actions
 
 
 label go_to_couch:
     hide remy default
     with Dissolve(0.3)
+
     "Walking over to the couch, propped up on apple boxes against the left side of the carriage."
     "The fabric is worn thin, and sinking into the cushions feels like falling back through time."
 
@@ -289,15 +342,21 @@ label go_to_couch:
         $ holds_lucky_object = True
 
         "Warmth grazes the back of my head while I stare up at the ceiling, soaking in the memories locked in the couch."
+
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Meow."
-        show juno default at right # this can be juno with no hat and no toy OR juno with the hat and no toy
+
+        show juno costume at right # this can be juno with no hat and no toy OR juno with the hat and no toy
         "Juno hops from the back of the couch with a gentle thup."
         "Executing a beautiful cat-cow stretch, Juno immediately starts pawing at a tear in the cushion."
 
         "{color=#36CDD4}{b}Item Acquired:{/b} You found your lucky Nonctothrom.{/color} The weighty, cool metallic object feels peacefully at home."
 
         remy "Juno, you saucy cat. You always did love digging into this couch. Thank you for hiding this for me."
-        hide juno default
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+
+        hide juno costume
+        with Dissolve(0.3)
 
     else:
         "The faint scent of old fabric and dust fills the air, but nothing immediately jumps out at me."
@@ -338,7 +397,13 @@ label go_to_couch:
         "...Alana..." 
         "The fearless, smart, and creative girl who stole my heart, while simultaneously nicking my wallet at that fateful club three years ago."
         
+        show crow default at right
+        with Dissolve(0.3)
+
         crow "Hmm hm! You two had a good thing going. She will never be the same after you left, kiddo."
+
+        hide crow default
+        with Dissolve(0.3)
 
         if not couch_reward_done:
             $ couch_reward_done = True
@@ -365,7 +430,7 @@ label go_to_couch:
 
     "I take a deep breath, pushing myself up off the soft cushions, and step back to the center of the studio."
 
-    show remy default at left
+    hide remy
     with Dissolve(0.3)
 
     jump carriage_3_actions
@@ -373,7 +438,13 @@ label go_to_couch:
 
 label go_to_ambrose:
     show remy default at left
-    with Dissolve(0.3)
+
+    if remembers_ambrose:
+        show ambrose default at right
+        with Dissolve(0.3)
+    else:
+        show ambrose costume at right
+        with Dissolve(0.3)
 
     if not visited_keyboard:
         "Unintelligible grumbling comes from the desk, something about a snare and a mix being too muddy."
@@ -533,7 +604,13 @@ label proceed_to_ambrose_mixing:
 
 label go_to_alana:
     show remy default at left
-    with Dissolve(0.3)
+    if remembers_alana:
+        show alana default at right
+        with Dissolve(0.3)
+    else:
+        show alana costume at right
+        with Dissolve(0.3)
+
 
     if not visited_keyboard:
         "I approach the girl at the window, but she doesn't even blink. Her eyes are fixed entirely on the rain outside. Her cybernetic implants gently pulsing a dull, rhythmic blue."
@@ -549,10 +626,18 @@ label go_to_alana:
         
         jump carriage_3_actions
 
-    if alana_angry:
+    if alana_angry and carriage_3_actions_since_alana_denial < 2:
+        "Alana won't look at me. She's still processing what just happened."
+        jump carriage_3_actions
+
+    if alana_angry and carriage_3_actions_since_alana_denial >= 2:
         "Alana glares directly at me, her ocular implants flashing a sharp, volatile crimson. The thin techno journals sitting near her shimmer violently twisting like jagged shapes oriented directly at me."
 
-        alana "{b}{size=+5}You absolute piece of trash, how dare you come back?{/size}{/b}"
+        if alana_stage == 2 and not alana_heard_mix:
+            alana "{b}{size=+5}You proved it's you, and that just makes this worse.{/size}{/b}"
+        else:
+            alana "{b}{size=+5}You absolute piece of trash, how dare you come back?{/size}{/b}"
+
         alana "Glitching and dragging us all right back into the pain of losing you!"
         alana "You were never supposed to come back!"
         alana "You were supposed to just go and leave us alone with more work than we could manage" 
@@ -710,10 +795,6 @@ label alana_filler:
 label go_to_determine_outcome:
     hide ambrose
     hide alana
-
-    show crow default at right:
-        linear 1.0 alpha 1.0
-    with slow_dissolve
 
     if ((juno_trust + madge_trust + twins_trust)) >= ending_threshold_neutral:
         if ((juno_trust + madge_trust + twins_trust)) >= ending_threshold_good:

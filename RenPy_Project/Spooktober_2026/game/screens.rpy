@@ -459,6 +459,9 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
+    #manually starting the music instead of using the settings.
+    on "show" action Function(renpy.music.play, "<volume %.2f>%s" % (carriage_0.loop_volume, carriage_0.music_loop), channel="music", loop=True)
+
     add gui.main_menu_background
 
     ## This empty frame darkens the main menu.
