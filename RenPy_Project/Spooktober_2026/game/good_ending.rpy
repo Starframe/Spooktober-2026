@@ -12,7 +12,6 @@ label good_ending:
 
     scene bg train_end with Fade(transition_fade_out_time, transition_hold_time, transition_fade_in_time, color=transition_bg_color)
     $ renpy.pause(transition_fade_out_time + transition_hold_time + transition_fade_in_time, hard=True)
-    # If there's no time to do a different train background for the ending, we can use bg train_start.
 
     show remy face fullbody at center
     with slow_dissolve
@@ -26,7 +25,7 @@ label good_ending:
     with slow_dissolve
     pause(0.5)
 
-    show juno toy # Placeholder name
+    show juno default toy
     with slow_dissolve
 
     "From afar, I see Juno, resting happily with the spring in her mouth."
@@ -34,7 +33,7 @@ label good_ending:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She peers in my direction and lets out a soft meow as the toy drops to the ground."
 
-    hide juno toy # Placeholder name
+    hide juno default toy
     with slow_dissolve
     pause(0.5)
 

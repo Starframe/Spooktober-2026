@@ -26,7 +26,7 @@ label start:
     # Play tutorial music
     $ renpy.music.play(carriage_0.music_loop, channel='music', fadein=0.05)
     
-    scene bg train_start # Placeholder name
+    scene bg train_start
     with fade
             
     show remy default at center

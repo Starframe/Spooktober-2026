@@ -118,17 +118,17 @@ image crow default:
 # Juno
 define juno = Character("Juno")
 
-image juno default: # with hat and no toy
-    "pc_default" # replace with "juno_costume"
+image juno default: # no costume, no toy
+    "juno_default.png"
 
-# image juno costume default: # with the hat and toy
-    # "juno_costume_default"
+image juno default toy: # no costume, with toy
+    "juno_toy.png"
 
-# image juno toy # with no hat but with toy
-    # "juno_toy"
+image juno costume: # with costume, no toy
+    "juno_costume.png"
 
-# image juno: # with no hat and no toy
-    # "juno"
+image juno costume toy: # with costume, with toy
+    "juno_costume_toy.png"
 
 # Madge
 define madge = Character("Aunt Madge")
@@ -209,6 +209,8 @@ image bg train_start = "images/train.png"
 # CARRIAGE 1
 image bg carriage_1 = "images/carriage_1.png"
 
+image bg juno_closeup = "images/carriage_1_juno_closeup.png"
+
 default juno_1_menuset = set()
 default juno_3_menuset = set()
 
@@ -217,6 +219,12 @@ default find_password = False
 
 # CARRIAGE 2
 image bg carriage_2 = "images/carriage_2.png"
+
+image bg phone_locked_closeup = "images/carriage_2_phone_locked_closeup.png"
+image bg phone_locked_mid = "images/carriage_2_phone_locked_mid.png"
+image bg phone_ringing_closeup = "images/carriage_2_phone_ringing_closeup.png"
+image bg phone_ringing_mid = "images/carriage_2_phone_ringing_mid.png"
+image bg phone_wide = "images/carriage_2_phone_wide.png"
 
 default carriage_2_menuset = set()
 default carriage_2_actions_taken = 0
@@ -227,6 +235,7 @@ default phone_no_response = 0
 
 # CARRIAGE 3
 image bg carriage_3 = "images/carriage_3.png"
+
 default carriage_3_menuset = set()
 default carriage_3_actions_taken = 0
 
@@ -245,8 +254,5 @@ default couch_reward_done = False
 default reach_through_done = False
 
 
-
 # ENDINGS
-## TBA
-
-# Placeholder variables
+image bg train_end = "images/train.png"
