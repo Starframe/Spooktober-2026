@@ -41,11 +41,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     $ renpy.pause(transition_fade_in_time, hard=True)
 
     show crow default at right
-    with slow_dissolve
+    with slow_move_2inleft
     pause (1.0)
 
     show remy default at left
-    with slow_dissolve
+    with slow_move_2inleft
 
     "As I follow Crow to a quieter- no, empty carriage-"
     "-I can't help but wonder how any of this is possible."
@@ -57,31 +57,28 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Huh?"
     "I hear a cat... on the train?"
 
+    scene bg juno_closeup
     hide remy default
-    hide crow default
-    with slow_dissolve
-
+    hide crow default  
     show juno costume at right
-    with slow_dissolve
+    with dissolve
 
     "I look past Crow to see a tuxedo cat dressed as a witch."
     "It's sitting on seat close to the next gangway door."
-    "A portion of the cat has white fur, possibly synthetic."
-    "The rest of its body is covered in dark, translucent plasteel, revealing a web of fiberoptic wires underneath."
-    "The cat focusing on something under the opposite seat."
-    "I can't see what it sees. Its tail is impatiently flicking back and forth."
+    "A portion of the cat has black fur, possibly synthetic."
+    "The rest of its body is covered in light, translucent plasteel, revealing a web of fiberoptic wires underneath."
+    "The cat is focusing on something under the opposite seat."
+    "I can't see what it is, but its tail is impatiently flicking back and forth."
     "That's cute as shit."
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "mrrreow..." # "I can't get to it... I'm frustrated. I want it. But I can't get to it..."
 
+    scene bg carriage_1
     hide juno costume
-    with slow_dissolve
-    pause (1.0)
-
     show remy default at left
     show crow default at right
-    with slow_dissolve
+    with dissolve
     
     crow "Hmm hm! What an adorably sad cat!"
     
@@ -102,15 +99,11 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     "I walk to the cat with the intent to give pets without thinking."
     "It seems right but... why am I questioning that?"
 
+    scene bg juno_closeup
     show juno costume at right
-    with slow_dissolve
+    with dissolve
 
-    show remy default at left
-    with slow_move_2inleft
-    pause (1.0)
-    
-    show remy default at center
-    with slow_move_1
+    "As I get closer-"
 
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
@@ -120,21 +113,18 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
     remy "A-ah!" with vpunch
 
-    show remy default at left
-    with move
-
     "I jump back in surprise."
 
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrowl..." # "Stay AWAY. I will bite or scratch your face to keep you AWAY."
     remy "Hey hey! I'm not gonna hurt you! Why would you think that?"
 
+    scene bg carriage_1
     hide juno costume
-    with slow_dissolve
-    pause (1.0)
-
+    show remy default at left
     show crow default at right
-    with moveinright
+    with dissolve
+    pause(0.5)
 
     crow "I mean, how would you react if a person suddenly made themselves known?"
 
@@ -143,18 +133,18 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     remy "Zip it, bird-for-brains."
 
     "Crow continues to chuckle, clearly enjoying the show."
-    "Interestingly, the cat doesn't seem to notice Crow. Or mind Crow."
+    "Interestingly, the cat doesn't seem to mind or even {i}notice{/i} Crow."
     "She's been staring daggers at me the whole time."
 
+    scene bg juno_closeup
+    hide remy default
     hide crow default
-    with slow_move_2outright
-    
     show juno costume at right
-    with slow_dissolve
+    with dissolve
     
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrrrrr..." # "GO AWAY. I don't trust you! Don't come near me!"
-    remy "I promise I will not hurt you."
+    remy "I promise {i}I will not hurt you{/i}."
     
     menu carriage_1_actions: # Actions for approaching Juno.
                 
@@ -167,12 +157,24 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
 
 
 label let_juno_sniff:
+ 
+    scene bg carriage_1
+    hide juno costume
+    show remy default at left
+    show crow default at right
+    with slow_dissolve
 
     "I wonder, don't cats like sniffing things they don't recognize?"
 
     remy "{size=-5}Maybe if I let her sniff me..?{/size}"
+    crow "{size=-5}Maybe something happens? Ohoho...{/size}"
 
-    "I kneel slighty to be closer to her level and slowly offer my index finger."
+    scene bg juno_closeup
+    hide remy default
+    show juno costume at right
+    with slow_dissolve
+
+    "Ignoring Crow, I kneel slighty to be closer to her level and slowly offer my index finger."
     "Her green eyes intently follow my finger. Her body language doesn't change as I get closer."
     "Maybe this was right?"
     "She sniffs my finger for a few seconds..."
@@ -180,21 +182,19 @@ label let_juno_sniff:
 
     remy "See? I'm not gonna do anything. It's ok."
 
+    scene bg carriage_1
     hide juno costume
-    with slow_dissolve
-    pause (1.0)
-
+    show remy default at left
     show crow default at right
-    with moveinright
+    with slow_dissolve
 
     crow "Hm! I'm surprised she can smell you. Cats have sharper senses than I recall."
     remy "Yeah, but she's still defensive."
 
-    hide crow default
-    with moveoutright
-    pause (1.0)
-
+    scene bg juno_closeup
     show juno costume at right
+    hide remy default
+    hide crow default
     with slow_dissolve
 
     "What else can I do to show I'm not scary?"
@@ -244,12 +244,11 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     cat "{size=+5}HISS{/size}!" with hpunch # Don't do that!! Who said you had permission!"
     remy "Ow?! Sorry!"
     
+    scene bg carriage_1
     hide juno costume
-    with moveoutright
-    pause (1.0)
-
+    show remy default at left
     show crow default at right
-    with moveinright
+    with slow_dissolve
     
     crow "Well, what did you expect to happen? She was demanding you piss off."
     
@@ -264,11 +263,10 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
     
     "Crow's smirking."
     
-    hide crow default
-    with slow_move_2outright
-    pause (1.0)
-
+    scene bg juno_closeup
     show juno costume at right
+    hide remy default
+    hide crow default
     with slow_dissolve
     
     jump juno_interactions_1
@@ -277,7 +275,7 @@ label go_to_pet_cat_1: # Remy tries to pet Juno and Juno no likey.
 label look_for_toy:
 
     "I almost forgot she was looking for something under one of the seats."
-    "Maybe if I give her {color=#16c75e}{i}whatever it is{/i}{/color} she'll trust me a little more."
+    "Maybe if I give her {color=#16c75e}whatever it is{/color} she'll trust me a little more."
     "As I stand back up-"
     
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
@@ -287,23 +285,19 @@ label look_for_toy:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "...grr?" # Is that... them? Only they called me a queen... But I don't recognize this ghost!"
 
-    show juno costume at center
-    with slow_move_1
-
+    scene bg carriage_1
+    hide juno costume
+    show remy default at left
     show crow default at right
-    with moveinright
-    
+    with slow_dissolve
+
     crow "...?"
     
     "We all exchange glances before I crouch down to check under the seats."
 
-    hide crow default
-    hide juno costume
-    with slow_dissolve
-
     hide remy default
     with moveoutbottom
-    pause (1.0)
+    pause (0.5)
 
     "It doesn't take long to find a cat toy somehow lodged under the seat."
 
@@ -319,13 +313,10 @@ label look_for_toy:
 
     show remy default at left
     with moveinbottom
-    pause (1.0)
+    pause (0.5)
     
     "I stand back up and turn to the cat and Crow."
-    
-    show crow default at right
-    with moveinright
-    
+      
     crow "Cats really play with shit like that?"
     remy "Yes, {i}cats really play with shit like this{/i}. They even like crumbled up plastic."
     crow "Did you people run out of mice or something?"
@@ -333,31 +324,26 @@ label look_for_toy:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrrr?" # Is that my toy?"
 
+    scene bg juno_closeup
+    show juno costume at right
     hide remy default
     hide crow default
-    with slow_dissolve
-    pause (1.0)
-
-    show juno costume
     with slow_dissolve
     
     "We both look at the cat, whose pupils are now dilated and body set to pounce."
     
+    scene bg carriage_1
     hide juno costume
-    with slow_dissolve
-    pause (0.5)
-
-    show remy default at left    
+    show remy default at left
     show crow default at right
     with slow_dissolve
         
     crow "Oh. My. Goodness. What a darling."
 
-    hide crow default
-    with slow_move_2outright
-    pause (1.0)
-
+    scene bg juno_closeup
     show juno costume at right
+    hide remy default
+    hide crow default
     with slow_dissolve
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
@@ -398,14 +384,14 @@ label give_juno_toy:
     
     hide juno costume
     with moveoutleft
-    
+
+    scene bg carriage_1
+    with dissolve
+
     "She leaps for it! Her paws barely miss it as it smacks an adjacent seat."
     play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     queue sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     "It rolls down the isle. Her collar jingles wildy as she gives chase!"
-
-    hide remy default
-    with slow_dissolve
     
     show juno costume
     with moveinleft
@@ -424,10 +410,14 @@ label give_juno_toy:
     show remy default at left
     with slow_dissolve
     
-    show juno costume at right
+    show juno default toy at right
     with moveinright
 
-    "After a bit, she comes to me with the ball in her mouth."
+    "After a bit, she comes to me with the ball in her mouth before dropping it."
+
+    show juno default at right
+    with dissolve
+
     "She knows how to play fetch? Who programmed that?"
    
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
@@ -436,20 +426,24 @@ label give_juno_toy:
     
     "And I do."
     
-    hide juno costume
+    hide juno default
     with moveoutleft
     
     "She bolts for it and comes right back."
     "We play fetch for a while until..."
 
-    show juno costume at right
+    show juno default toy at center
     with moveinleft
     pause (1.0)
 
-    show juno costume at center
+    show juno default toy at right
     with slow_move_1
 
     "...she slows down before laying on her side, exposing her belly." # switch to juno without the toy or hat
+
+    show juno default at right
+    with dissolve
+
     "The ball rolls down the carriage as she lets go of it."
   
     jump juno_interactions_3
@@ -459,10 +453,15 @@ label play_with_juno:
 
     $ play_with_cat = True
 
+    scene bg carriage_1
+    hide juno costume
+    show remy default at left
+    with slow_dissolve
+
     "I slowly walk over to her, leading with the ball."
     
-    show juno costume at center
-    with slow_move_1
+    show juno costume at right
+    with slow_dissolve
 
     "She lowers her body into a stronger pounce form and her fiberoptics light up."
     "And she wiggles. She's so ready to play."
@@ -476,6 +475,10 @@ label play_with_juno:
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     "She smacks it!"
 
+    hide juno costume
+    hide remy default
+    with dissolve
+
     "I don't jump back. I keep waving the ball around her while she swipes at it."
     "Her exicted mews and name tag's jingles fill the silence of the train."
     "She sneaks in a couple bites in attempt to it from me."
@@ -484,10 +487,14 @@ label play_with_juno:
     remy "Hahaha! Tough little girlie, aren't ya?"
     
     "She answers with another paw swipe, phantom-smacking my hand in the process." with hpunch
-    "And losing her witch hat. Guess it wasn't attached too well." # switch to Juno without the toy or hat
+    "And losing her witch hat. Guess it wasn't attached too well." # switch to Juno without the toy and without the hat
     "We keep playing without a care in the... underworld? Limbo? I'm not sure."
     "Anyways, we keep playing until..."
     "...she slows down before laying on her side, exposing her belly."
+
+    show juno default at right
+    show remy default at left
+    with dissolve
     
     jump juno_interactions_3
 
@@ -513,26 +520,19 @@ label juno_belly_rubs:
     "I go right for her belly for pets!"
     "Even if it's synthetic, her belly fur is so soft."
     
-
     play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     cat "{i}Purrrrrrr... purrrrrr.{/i}"
     
     "And oh my {i}god{/i} she'sacatthatlovesbellyrubs omigod."
     
-    show crow default at right
-    with moveinright
-    
     crow "Overwhelmed, are we?"
     remy "Yes, shut up. She's the softest kitty in the world."
     crow "'She's the softest kitty in the world,' HAHAHAHA!"
     
-    hide crow default
-    with moveoutright
-    
     "I ignore Crow and keep petting until-"
     
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
-    cat "Myak!" # Ok stop petting me! I'm good!
+    cat "Myak!" with vpunch # Ok stop petting me! I'm good!
     
     "She feigns a bite. She's clearly done with the pets."
     
@@ -561,12 +561,13 @@ label look_at_collar_2:
     "The cat remains relaxed as I reach for the name tag."
 
     hide remy default
-    hide juno costume
+    hide juno default
     with slow_dissolve
 
     if find_password == False:
         $ find_password = True
-        
+
+        play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
         "'Madge' is facing up. There's a phone number with it."
         "Nothing I can do with the number."
 
@@ -578,10 +579,11 @@ label look_at_collar_2:
         pass
         
     "I flip it around to check for another name."
+    play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
     "It reads {color=#16c75e}{i}Juno{/i}{/color}."
 
     show remy default at left
-    show juno costume at center
+    show juno default at center
     with slow_dissolve
         
     remy "{size=-5}...Juno...{/size}"
@@ -608,7 +610,7 @@ label look_at_collar_2:
         remy "Oh my GOD! Juno! {i}Juno{/i}!"
              
         "I swoop Juno up into my arms and smush our faces together {size=-5}(without hurting her){/size}." with vpunch
-        "I don't even realize that I can interact with her now. Maybe remembering her allowed this?"
+        "I hadn't even realized that I was physically interacting with her. Maybe remembering Juno allowed this?"
         "Hopefully I don't get ghost tears all over her. But..."
 
         remy "Juno! Juno! Juno!"
@@ -616,6 +618,7 @@ label look_at_collar_2:
         "...can't help myself from repeating Juno's name. It feels like everything is coming back."
 
         hide remy default
+        show juno default
         with slow_dissolve
 
         "She's always been a cat with confidence, so I gave her a name befitting a queen: Juno."
@@ -628,9 +631,10 @@ label look_at_collar_2:
         else:
             "The way she demands to play fetch like I owe it to her..."
             "The way she meows with authority..."
-            "Queen."
+            "{i}Queen{/i}."
 
         show remy default at left
+        show juno default
         with slow_dissolve
 
         "I place her on my lap and scratch under her chin. It's her favorite spot."
@@ -665,16 +669,15 @@ label look_at_collar_2:
 
 label leave_juno_1: # Note: leaves this carriage early
 
+    scene bg carriage_1
+    hide juno costume
+    show remy default at left
+    show crow default at right
+    with slow_dissolve
+
     "I stand still."
     
     remy "I'm... gonna leave you be. I scared you enough already."
-
-    hide juno costume
-    with slow_dissolve
-    pause (1.0)
-
-    show crow default at right
-    with moveinright
 
     crow "Giving up already? I thought you liked cats?"
     remy "Look I {i}do{/i}! I like cats enough to know when to leave them alone!"
@@ -692,53 +695,34 @@ label leave_juno_1: # Note: leaves this carriage early
     
     "Crow shrugs. We walk to the gangway door, trying to walk as far as possible from the cat to prevent scaring her further."
 
+    scene bg juno_closeup
+    show juno costume at right
+    hide remy default
     hide crow default
-    with slow_move_2outright
-
-    show remy default at center
-    with slow_move_1
-
-    show juno costume at left
     with slow_dissolve
     
     play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "Grrrrrrr..." # "Yeah... walk away you cowards."
     remy "I'm sorry, girlie..."
 
-    show remy default at right
-    with slow_move_1
-    pause (1.0)
-    hide remy default
-    with slow_move_2outright
+    scene bg carriage_1
+    hide juno costume
+    show remy default at left
+    show crow default at right
+    with slow_dissolve
     
     "As Crow opens the next gangway door, I hear her ears move. It's a familiar sound of plasteel rubbing together."
     $ renpy.play(audio.door_open_sound)
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrreow?" # "Wait... only they would call me that..."
-
-    hide juno costume
-    with slow_dissolve
-    pause (1.5)
-
-    show crow default at left
-    with slow_move_2inleft
-    pause (0.5)
-    show crow default at center
-    with slow_move_1
+    pause (1.0)
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "Mrrrrreow...?"
-
-    show remy default at left
-    with slow_move_2inleft
-    pause (0.5)
-
-    show crow default at right
-    with slow_move_1
+    pause (1.0)
 
     $ chosen_cat_sound = "<from 0.2>" + renpy.random.choice(cat_sounds)
-
     play sound chosen_cat_sound volume vol_cat_meow fadein 0.05
     cat "......eow?"
         
@@ -757,8 +741,8 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     "She looks so peaceful, tuckered out from that playtime."
     "Maybe I should leave her alone for now."
 
-    show remy default at left
-    with slow_move_1
+    hide juno default
+    with dissolve
     
     remy "Sweet dreams."
  
@@ -766,6 +750,10 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     cat "..mrrrrow?" # ...huh? Are you leaving already?
+
+    hide remy default
+    show juno default
+    with dissolve
     
     "...the tired cat looks up at me with a sad expression."
     
@@ -778,20 +766,24 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     "She makes an attempt to get up, but she ends up adjusting her position with a big yawn. She closes her eyes and falls sound asleep."
     
-    hide juno costume
+    hide juno default
     with slow_dissolve
     pause (2.0)
 
-    show crow default
-    with moveinright
+    show remy default at left
+    show crow default at right
+    with dissolve
     
     remy "{size=-5}Guess it's time to go now?{/size}"
-    crow "{size=-5}Certainly seems that way. Unless you want to sing a lullaby?{/size}"
-    remy "{size=+2}{i}Sigh.{/i}{/size}"
+    crow "{size=-5}Certainly seems that way.{/size}"
+    crow "{size=-5Unless you want to sing a lullaby?{/size}"
+    remy "{i}Siiigh.{/i}"
+
+    hide crow default
+    with dissolve
     
-    "With a quiet chuckle, Crow opens the next gangway door."
-    $ renpy.play(audio.door_open_sound)
-    
+    "With a quiet chuckle, Crow walks to the next gangway door."
+        
     show remy default at center
     with move
 
@@ -803,10 +795,12 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
         pass
 
     "As I follow, I hear her robotic snores. It's a familiar sound. But it's best to leave her be."
+
+    $ renpy.play(audio.door_open_sound)
+    "Crow opens the gangway door. It's time to go."
     "Her snores fade as we walk through the door."
 
     hide remy default
-    hide crow default
     with slow_dissolve
     pause (2.0)
        
@@ -817,9 +811,8 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     crow "Hey."
 
-    show juno costume at center
-    with move
-    pause (1.0)
+    show juno default at center
+    with slow_move_1
 
     show crow default at right
     with slow_dissolve
@@ -853,27 +846,29 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "I look down at Juno. She looks back at me before jumping off my lap."
 
-    hide juno costume
+    hide juno default
     with moveoutbottom
     
     "She returns to her seat, kneading what little cushion there is."
+
+    scene bg juno_closeup
+    show juno default at right
+    hide remy default
+    with slow_dissolve
+
     "She yawns and sits to look at me."
 
-    show juno costume at right
-    with moveinright
-
     "One more for the road."
-
-    show remy default at center
-    with slow_move_1
 
     "I scratch her head for the last time."
 
     play sound (renpy.random.choice(cat_purr_sounds)) volume vol_cat_purr
     juno "{i}Purr.{/i}" # Purr.
 
+    scene bg carriage_1
+    hide juno default
     show remy default at left
-    with slow_move_1
+    with slow_dissolve
 
     "She walks in a circle before curling into a tight loaf. She yawns once more and her eyes slowly blink to a close."
 
@@ -884,17 +879,20 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     else:      
         "I lay her toy next to her."
 
+    scene bg juno_closeup
+    show juno default toy at right
+    hide remy default
+    with slow_dissolve
+    
     remy "Sweet dreams, Juno."
 
     play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     queue sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
     juno "...mrrr...mrr.." # ...thanks...Remy...
 
-    hide juno costume
-    with slow_dissolve
-    pause (1.5)
-
-    show crow default at right
+    scene bg carriage_1
+    hide juno default toy
+    show remy default at left
     with slow_dissolve
 
     "I stand up and look to Crow, who's already at the end of the carriage."
@@ -903,7 +901,6 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
     "Her snores fade as we walk through the door."
 
     hide remy default
-    hide crow default
     with slow_dissolve
     pause (2.0)
 
@@ -913,7 +910,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 label carriage_1_end: # This is a space for the player to stop the story (going right to the bad ending, ignoring any built trust scores) here or continue to Carriage #2.
     
     "In the gangway connection, Crow stops and turns to me."
-    
+
     show remy default at left
     show crow default at right
     with slow_dissolve
