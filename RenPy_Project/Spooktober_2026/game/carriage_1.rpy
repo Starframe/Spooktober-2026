@@ -776,7 +776,7 @@ label leave_juno_2: # Note: leaves this carriage before Remy learns Juno's name.
     
     remy "{size=-5}Guess it's time to go now?{/size}"
     crow "{size=-5}Certainly seems that way.{/size}"
-    crow "{size=-5Unless you want to sing a lullaby?{/size}"
+    crow "{size=-5}Unless you want to sing a lullaby?{/size}"
     remy "{i}Siiigh.{/i}"
 
     hide crow default
