@@ -462,7 +462,7 @@ screen main_menu():
     tag menu
 
     #manually starting the music instead of using the settings.
-    $ renpy.music.play("<volume %.2f>%s" % (carriage_0.loop_volume, carriage_0.music_loop), channel="music", loop=True)
+    on "show" action Function(renpy.music.play, "<volume %.2f>%s" % (carriage_0.loop_volume, carriage_0.music_loop), channel="music", loop=True)
 
     add gui.main_menu_background
 

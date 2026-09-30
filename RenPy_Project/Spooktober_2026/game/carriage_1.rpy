@@ -899,8 +899,7 @@ label leave_juno_3: # Note: Remy learned Juno's name and doesn't have more to do
 
     "I stand up and look to Crow, who's already at the end of the carriage."
     "As Crow opens the next gangway door, I hear her robotic snores. It's a familiar sound."
-    $ renpy.play(audio.door_open_sound)
-
+    
     "Her snores fade as we walk through the door."
 
     hide remy default

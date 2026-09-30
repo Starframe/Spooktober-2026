@@ -1,11 +1,15 @@
+init offset = -2
+
 #-----------------------------------------------------------------------------------------------------------------------------------
 # AUDIO ZONE
 #-----------------------------------------------------------------------------------------------------------------------------------
 # Music catgroy volumes
-define vol_c0 = 0.125
+define vol_c0 = 1
 define vol_c1 = 0.125
 define vol_c2 = 0.125
-define vol_c3 = 0.5
+define vol_c3 = 1
+
+define carriage_3_full_mix_volume = 1.0
 
 # SFX category volumes
 default vol_cat_meow = 3.0
@@ -17,6 +21,23 @@ default vol_door = 5.0
 default vol_phone = 1.0
 default vol_ui_stinger = 1.0
 default vol_ghostly_laughter = 1.8
+
+define audio.hover_sound = "<volume 0.75>audio/ui_hover.ogg"
+define audio.activate_sound = "<volume 1.0>audio/ui_select_generic.ogg"
+define audio.game_start_sound = "<volume 1.0>audio/ui_select_start.ogg"
+define audio.dialogue_advance_sound = "<volume 1.0>audio/ui_select_generic.ogg"
+
+define carriage_3_full_mix = "audio/c3_full_mix.ogg"
+define audio.door_open_sound = "<volume 1.0>audio/sfx_door_open.ogg"
+define audio.door_close_sound = "<volume 1.0>audio/sfx_door_close.ogg"
+
+define carriage_3_music_tiers = [
+    (0, "audio/c3_music_l0.ogg", vol_c3),
+    (6, "audio/c3_music_l1.ogg", vol_c3), #the 6 is the twins trust value to set to
+]
+
+define carriage_3_switch_beats = 1     # 1 = switch on the next beat, 4 = on the next bar
+define carriage_3_switch_lead = 0.0 
 
 init python:
     class Carriage():
@@ -30,14 +51,13 @@ init python:
             self.loop_volume = loop_volume
             self.transition_volume = transition_volume
 
-
 define carriage_0 = Carriage(0, 85, "audio/c0_music.ogg", "audio/transition1_c0-c1.ogg", 0.01, 0.01, loop_volume=vol_c0, transition_volume=1.0)
 define carriage_1 = Carriage(1, 85, "audio/c1_music.ogg", "audio/transition2_c1-c2.ogg", 0.01, 0.01, loop_volume=vol_c1, transition_volume=1.0)
 define carriage_2 = Carriage(2, 100, "audio/c2_music.ogg", "audio/transition3_c2-c3.ogg", 0.01, 0.01, loop_volume=vol_c2, transition_volume=1.0)
 define carriage_3 = Carriage(3, 125, "audio/c3_music_l0.ogg", "audio/transition3_c2-c3.ogg", 0.01, 0.01, loop_volume=vol_c3, transition_volume=1.0)
+
 #overriding the main menu music by manually defining it in the screens page
 #define config.main_menu_music = "<volume %.2f>%s" % (carriage_0.loop_volume, carriage_0.music_loop)
-
 
 init python:
     class EndingMusic():
@@ -47,29 +67,15 @@ init python:
             self.transition = transition
             self.volume = volume
 
-#TODO - fill in with proper audio files once we have them
 define ending_bad_from_c1           = EndingMusic(85,  "audio/end_c1_bad_looped.ogg",  "audio/transition4_c1-end_bad.ogg")
 define ending_bad_from_c2           = EndingMusic(100, "audio/end_c2_bad_looped.ogg", "audio/transition4_c2-end_bad.ogg")
 define ending_bad_from_c3           = EndingMusic(125, "audio/end_c3_bad_looped.ogg", "audio/transition4_c3-end_bad.ogg")
-define ending_neutral_from_c3       = EndingMusic(125, None,                      "audio/end_trans_neutral.ogg")
-define ending_good                  = EndingMusic(125, None,                      "audio/end_trans_good.ogg")
+define ending_neutral_from_c3       = EndingMusic(125, "audio/transition4_c3-end_neutral_5sec.ogg", "audio/end_trans_neutral.ogg")
+define ending_good                  = EndingMusic(125, "audio/transition4_c3-end_good_5sec.ogg", "audio/end_trans_good.ogg")
 
 default current_carriage_num = 0
 default came_from_ending = False
 default ending = None
-
-define audio.door_open_sound = "<volume 1.0>audio/sfx_door_open.ogg"
-define audio.door_close_sound = "<volume 1.0>audio/sfx_door_close.ogg"
-
-define carriage_3_music_tiers = [
-    (0, "audio/c3_music_l0.ogg", vol_c3),
-    (6, "audio/c3_music_l1.ogg", vol_c3), #the 6 is the twins trust value to set to
-]
-define carriage_3_full_mix = "audio/c3_full_mix.ogg"
-define carriage_3_switch_beats = 1     # 1 = switch on the next beat, 4 = on the next bar
-define carriage_3_switch_lead = 0.0 
-
-
 
 #used specifically for adding a low pass filter and a phone category to allow filtering on that
 init python:
@@ -261,6 +267,7 @@ default ambrose_shock_dx_done = False
 default ambrose_drop_done = False
 default couch_reward_done = False
 default reach_through_done = False
+default carriage_3_actions_since_alana_denial = 0
 
 
 # ENDINGS

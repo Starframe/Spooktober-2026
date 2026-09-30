@@ -284,7 +284,7 @@ label go_to_light:
     remy "There's better ways to hit up your friends."
     remy "Hmm... there's one missed call."
 
-    play sound "audio/sfx_phone_vibrate.ogg" volume 3.0
+    play sound "audio/sfx_phone_vibrate.ogg" volume vol_phone
     with hpunch 
     pause(0.5)
 
