@@ -61,7 +61,7 @@ label carriage_3_start:
     
     crow "Nothing, nothing. Do you smell that?"
 
-    "I take a deep breath, the smell of stale pizza, mixed with fresh flowers emanate from across the space"
+    "I take a deep breath, the smell of stale pizza, mixed with fresh flowers emanate from across the space."
 
     crow "The scent of unresolved business."
 
@@ -98,6 +98,10 @@ label carriage_3_start:
 label carriage_3_actions:
     hide remy default
     with Dissolve(0.3)
+
+    show ambrose default at left
+    show alana default at right
+    with Dissolve(0.3)
     
     menu:
         "Investigate the keyboard, something sings to me about it." if not visited_keyboard:
@@ -125,11 +129,15 @@ label carriage_3_actions:
             jump go_to_alana
 
         "Leave the studio." if visited_keyboard:
-            "The studio suddenly grows quiet."
+            
+            show crow default at right
+            crow "Ready?"
+
             "Ambient tracks humming perfectly in sync." 
             "There's nothing left to uncover here."
 
-            crow "Interesting, interesting..."
+            hide crow default
+            with Dissolve(0.3)
 
             jump go_to_determine_outcome
 
@@ -220,10 +228,11 @@ label go_to_keyboard:
     "The keyboard no longer looks in disarray"
     "Wires are neatly packed away, and the connection port glistens as if fresh off the sales floor."
 
-    show ambrose default at right
-    show alana default at center
+    hide ambrose default at right
+    hide alana default at center
     with Dissolve(0.3)
 
+    show crow default at right
     crow "Welcome back Remy. Seems like the cyber world is able to interface with those left here."
 
     remy "Interface?"
@@ -236,6 +245,12 @@ label go_to_keyboard:
 
     crow "A ghost in the machine, what a novel idea."
 
+    hide crow default
+    with Dissolve(0.3)
+
+    show ambrose default at right
+    show alana default at center
+    with Dissolve(0.3)
     alana "{b}{size=+5}No, it can't be.{/size}{/b}"
 
     "... the note sustains a moment longer before I release the" 
@@ -289,15 +304,18 @@ label go_to_couch:
         $ holds_lucky_object = True
 
         "Warmth grazes the back of my head while I stare up at the ceiling, soaking in the memories locked in the couch."
+
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Meow."
-        show juno default at right # this can be juno with no hat and no toy OR juno with the hat and no toy
+        show juno costume at right # this can be juno with no hat and no toy OR juno with the hat and no toy
         "Juno hops from the back of the couch with a gentle thup."
         "Executing a beautiful cat-cow stretch, Juno immediately starts pawing at a tear in the cushion."
 
         "{color=#36CDD4}{b}Item Acquired:{/b} You found your lucky Nonctothrom.{/color} The weighty, cool metallic object feels peacefully at home."
 
         remy "Juno, you saucy cat. You always did love digging into this couch. Thank you for hiding this for me."
-        hide juno default
+        play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
+        hide juno costume
 
     else:
         "The faint scent of old fabric and dust fills the air, but nothing immediately jumps out at me."

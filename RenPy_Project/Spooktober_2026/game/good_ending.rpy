@@ -16,6 +16,9 @@ label good_ending:
     show remy face fullbody at center
     with slow_dissolve
 
+    play music "audio/c3_train_stop.ogg"
+    queue music "audio/c3_end_build.ogg"
+    queue music "audio/c3_end_loop.ogg" loop 
     "The train slowly comes to a halt."
     "Looks like I made it to my next stop after all."
     "I stretch my arms out and yawn."

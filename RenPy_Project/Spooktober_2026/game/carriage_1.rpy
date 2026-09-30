@@ -112,6 +112,7 @@ label carriage_1_start: # assume all characters present are set to hidden at loa
     show remy default at center
     with slow_move_1
 
+    play sound (renpy.random.choice(cat_growl_sounds)) volume vol_cat_growl
     cat "{size=+5}HIIISS!{/size}" # "WHO IS THIS? WHO ARE YOU?? GET AWAY FROM ME! FUCK OFF!" (either sees or senses Remy)
 
     play sound (renpy.random.choice(cat_collar_sounds)) volume vol_cat_collar
