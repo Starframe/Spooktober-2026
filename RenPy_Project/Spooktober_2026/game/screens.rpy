@@ -100,81 +100,79 @@ style frame:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
- 
+
     # Play sound when advancing dialogue
     python:
 
         def dismiss_callback():
 
             renpy.play(audio.dialogue_advance_sound)
-
             return True
 
         config.say_allow_dismiss = dismiss_callback 
-
-    window: 
-
-        # dialogue window alignment / placement
-        if who != thoughts.name and who != remy.name and who != remy_message.name and who is not None:
-
+    if what: 
+        window: 
             id "window"
-            xalign 1.0
-            yalign 0.5
 
-        else:
+            # dialogue window alignment / placement
+            if who != thoughts.name and who != remy.name and who != remy_message.name and who is not None:
 
-            id "window"
-            yalign 0.9
-            xalign 0.05
-        
-        # dialogue window content and style
-        if who is not None:
-
-            window:
-            
-                id "namebox"
-                style "namebox"
-                text who id "who"
-
-            text what:
-
-                id "what"
-                xmaximum 700
-                ypos 56
-
-            if len(what) > 49:
-
-                ysize 158
-
-                if who == "Remy (thinking)":
-                    background Image ("gui/textbox_large_thought.png")
-                else:
-                    background Image("gui/textbox_large.png")  
-            else: 
-                if who == "Remy (thinking)":
-                    background Image ("gui/textbox_thought.png")                         
-        else: 
-
-            # if no speaker, format like narration
-
-            text what:
-
-                id "what"
-                xmaximum 700
+                xalign 1.0
                 yalign 0.5
-            
-            if len(what) > 96:
 
-                ysize 158
-                background Image("gui/textbox_large_narration.png")
             else:
-                background Image("gui/textbox_narration.png")
+
+                yalign 0.9
+                xalign 0.05
+            
+            # dialogue window content and style
+            if who is not None:
+
+                window:
+                
+                    id "namebox"
+                    style "namebox"
+                    text who id "who"
+
+                text what:
+
+                    id "what"
+                    xmaximum 700
+                    ypos 56
+
+                if len(what) > 49:
+
+                    ysize 158
+
+                    if who == "Remy (thinking)":
+                        background Image ("gui/textbox_large_thought.png")
+                    else:
+                        background Image("gui/textbox_large.png")  
+                else: 
+                    if who == "Remy (thinking)":
+                        background Image ("gui/textbox_thought.png")                         
+            else: 
+
+                # if no speaker, format like narration
+
+                text what:
+
+                    id "what"
+                    xmaximum 700
+                    yalign 0.5
+                
+                if len(what) > 96:
+
+                    ysize 158
+                    background Image("gui/textbox_large_narration.png")
+                else:
+                    background Image("gui/textbox_narration.png")
 
 
-    ## If there's a side image, display it above the text. Do not display on the
-    ## phone variant - there's no room.
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+        ## If there's a side image, display it above the text. Do not display on the
+        ## phone variant - there's no room.
+        if not renpy.variant("small"):
+            add SideImage() xalign 0.0 yalign 1.0
 
 
 ## Make the namebox available for styling through the Character object.
