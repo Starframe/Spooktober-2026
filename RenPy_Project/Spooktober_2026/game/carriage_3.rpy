@@ -57,7 +57,7 @@ transform carriage_glitch_loop:
 
 
 label carriage_3_start:
-
+    $ level_index = "carriage_3"
     $ wait_time = time_until_next_beat(carriage_2)
     $ renpy.pause(wait_time, hard=True)
 

@@ -1,4 +1,5 @@
 label neutral_ending:
+    $ level_index = "neutral_ending"
     $ ending = ending_neutral_from_c3
     $ renpy.hide_screen("studio_layer_timer")
 

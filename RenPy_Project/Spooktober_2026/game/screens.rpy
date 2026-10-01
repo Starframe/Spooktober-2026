@@ -304,15 +304,43 @@ style choice_button_text:
 ##
 ## The quick menu is displayed in-game to provide easy access to the out-of-game
 ## menus.
+define menu_label_carriage = "Unknown - Int. Night?"
 
 screen quick_menu():
 
     ## Ensure this appears on top of other screens.
     zorder 100
+    window:
+        xalign 0.0
+        yalign 0.0        
+        background Image("gui/hud.png")
 
     if quick_menu:
+        python:
+            match level_index:
+                case "script":
+                    menu_label_carriage = "Unknown - Int. Night?"
 
-        label _("Train - Int. Night. Halloween"):
+                case "bad_ending":
+                    menu_label_carriage = "Unknown - Int. Night?"
+
+                case "carriage_1":
+                    menu_label_carriage = "Train > Carriage 1 - Int. Day."
+
+                case "carriage_2":
+                    menu_label_carriage = "Train > Carriage 2 - Int. Night."
+
+                case "carriage_3":
+                    menu_label_carriage = "Train > Carriage 3 - Int. Night."    
+
+                case "good_ending":
+                    menu_label_carriage = "Train > Unknown - Int. Night."
+                
+                case "neutral_ending":
+                    menu_label_carriage = "Train > Unknown - Int. Night."
+            
+
+        label _(menu_label_carriage):
             text_size 33
             yalign 0.05
             xalign 0.09

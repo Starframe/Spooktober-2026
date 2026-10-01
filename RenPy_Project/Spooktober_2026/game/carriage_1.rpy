@@ -27,9 +27,8 @@ init python:
         "audio/sfx_cat_collar-004.ogg"
     ]
 
-
 label carriage_1_start: # assume all characters present are set to hidden at load
-
+    $ level_index = "carriage_1"
     $ wait_time = time_until_next_beat(carriage_0)
     $ renpy.pause(wait_time, hard=True)
 

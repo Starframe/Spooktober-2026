@@ -1,6 +1,7 @@
 # Bad Ending can trigger early from Intro, Carriage 1 & 2 if Remy quits. Otherwise the calculation of points will trigger it at the end of Carriage 3.
 
 label bad_ending:
+    $ level_index = "bad_ending"
     $ ending = pick_bad_ending()
     $ renpy.hide_screen("studio_layer_timer")
 

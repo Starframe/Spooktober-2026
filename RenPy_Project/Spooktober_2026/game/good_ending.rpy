@@ -1,5 +1,5 @@
 label good_ending:
-
+    $ level_index = "good_ending"
     $ ending = ending_good
     $ renpy.hide_screen("studio_layer_timer")
 

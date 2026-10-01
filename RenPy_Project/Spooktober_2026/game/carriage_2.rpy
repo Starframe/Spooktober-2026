@@ -8,7 +8,7 @@ init python:
 
 
 label carriage_2_start:
-
+    $ level_index = "carriage_2"
     $ wait_time = time_until_next_beat(carriage_1)
     $ renpy.pause(wait_time, hard=True)
 

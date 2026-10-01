@@ -23,6 +23,8 @@
 
 label start:
 
+    $ level_index = "script" 
+
     # Play tutorial music
     play music carriage_0.music_loop fadein 0.05 volume vol_c0
     
