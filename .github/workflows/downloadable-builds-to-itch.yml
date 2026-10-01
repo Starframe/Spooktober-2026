@@ -40,8 +40,8 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: release-build
-        path: './downloadable_build'
-    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/downloadable_build'
+        path: './build'
+    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/build'
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
@@ -49,4 +49,4 @@ jobs:
         itch_user: Starframe
         itch_game: lost-tracks
         version: ${{github.ref_name}}
-        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/downloadable_build:win-linux'
+        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/build'
