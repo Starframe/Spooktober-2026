@@ -41,7 +41,7 @@ jobs:
       with:
         name: release-build
         path: './build'
-    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/build'
+    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/build
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
