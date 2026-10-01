@@ -1,0 +1,52 @@
+name: Release build to itch.io
+
+on: 
+ push:
+  branches:
+    - release
+            
+jobs:
+  delete-runs:
+   runs-on: ubuntu-latest
+   permissions:
+     actions: write
+     contents: read
+   steps:
+     - name: Delete workflow runs
+       uses: Mattraks/delete-workflow-runs@v2
+       with:
+         token: ${{ github.token }}
+         repository: ${{ github.repository }}
+         retain_days: 0
+         keep_minimum_runs: 0
+         use_daily_retention: false
+         delete_workflow_by_state_pattern: "ALL"
+         delete_run_by_conclusion_pattern: "ALL"
+         dry_run: false
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install RenPy
+      uses: PaxlavaGames/renpy-install@main
+      with:
+        version: "8.5.3"
+        download_web: "yes"
+    - name: Build RenPy
+      uses: PaxlavaGames/renpy-web-build@main
+      with:
+       path: ./RenPy_Project/Spooktober_2026
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-build
+        path: './web_build'
+    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/web_build
+    - name: Butler to Itch
+      uses: Ayowel/butler-to-itch@v2.0.0
+      with:
+        butler_key: ${{secrets.BUTLER_CREDENTIALS}}
+        itch_user: Starframe
+        itch_game: lost-tracks
+        version: ${{github.ref_name}}
+        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/web_build'
