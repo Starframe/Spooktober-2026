@@ -57,4 +57,6 @@ jobs:
         itch_user: Starframe
         itch_game: lost-tracks
         version: ${{github.ref_name}}
-        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/build'
+        files: |
+              linux /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-linux.tar.bz2
+              pc-linux /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-pc.zip
