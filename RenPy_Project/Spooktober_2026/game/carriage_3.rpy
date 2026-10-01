@@ -282,7 +282,8 @@ label go_to_keyboard:
     alana "Ambrose, did you hear that?"
 
     "The girl at the window turns directly to face the keyboard."
-    "Bleary, tear stained eyes focused directly at me, her dark eyes tear stained and heavy with grief."
+    "Bleary, tear stained eyes focused directly at me..." 
+    "Her dark eyes tear stained and heavy with grief."
 
     alana "Ambrose! Do you see this?"
 
@@ -345,9 +346,10 @@ label go_to_couch:
         play sound (renpy.random.choice(cat_sounds)) volume vol_cat_meow
         juno "Meow."
 
-        show juno costume at right # this can be juno with no hat and no toy OR juno with the hat and no toy
+        show juno costume at juno_reveal
         "Juno hops from the back of the couch with a gentle thup."
-        "Executing a beautiful cat-cow stretch, Juno immediately starts pawing at a tear in the cushion."
+        "Executing a beautiful cat-cow stretch." 
+        "Juno immediately starts pawing at a tear in the cushion."
 
         "{color=#36CDD4}{b}Item Acquired:{/b} You found your lucky Nonctothrom.{/color} The weighty, cool metallic object feels peacefully at home."
 
@@ -379,8 +381,10 @@ label go_to_couch:
             $ check_studio_music()
 
     elif remembers_alana:
-        "The texture of the couch brings back a vivid memory of Alana, sitting cross-legged right where I'm sitting."
-        "She had a sucker in her mouth and she was lost in her cybernetic vision, plotting and planning the next virtual integration of the show."
+        "The texture of the couch brings back a vivid memory of Alana..." 
+        "...sitting cross-legged right where I'm sitting."
+        "She had a sucker in her mouth and she was lost in her cybernetic vision..." 
+        "...plotting and planning the next virtual integration of the show."
 
         "I remember her smile clearly, seeing her work invisible shapes and structures into animatics and visual effects."
         "Her sketches loose-leaf on the table were merely decoration to the artwork that was evolving in her mind."
@@ -394,7 +398,8 @@ label go_to_couch:
         with Fade(0.3, 0.1, 0.3, color="#36CDD4")
 
         "...Alana..."
-        "The fearless, smart, and creative girl who stole my heart, while simultaneously nicking my wallet at that fateful club three years ago."
+        "The fearless, smart, and creative girl who stole my heart..." 
+        "...while simultaneously nicking my wallet at that fateful club three years ago."
 
         show crow default at right
         with slow_dissolve
@@ -413,7 +418,9 @@ label go_to_couch:
         "A specific image flashes behind my eyes, glitching sporadically, but clear enough to feel alive."
         "Ambrose sitting right here aggressively pounding on a beat pad and handing me a pair of headphones."
 
-        "I can almost hear his voice telling me he's pretty sure this beat is the one, but maybe needs some space in the 4-5k range."
+        "I can almost hear his voice telling me he's pretty sure this beat is the one..." 
+        "...but maybe needs some space in the 4-5k range."
+        "..."
         "The memory of the guy at the desk feels completely real now even if the woman by the window remains a shadow."
 
         if not couch_reward_done:
@@ -422,7 +429,9 @@ label go_to_couch:
             $ check_studio_music()
     else:
         "A heavy weight presses down on my chest as I sit in silence."
-        "I get the distinct feeling that I spent countless hours in a space just like this, surrounded by people who cared about me."
+        "I get the distinct feeling that I spent countless hours in a space just like this..." 
+        "surrounded by people who cared about me."
+        "..."
         "But their faces and names are trapped behind a wall of thick static."
 
         remy "Why does a piece of junk couch make me feel so incredibly lonely?"
@@ -474,7 +483,8 @@ label go_to_ambrose:
         jump proceed_to_ambrose_mixing
 
     if holds_lucky_object and not ambrose_drop_done:
-        "A rather weighty thud surprises Ambrose as I drop the Nonctothrom, right on top of a day-old pizza slice sitting on his desk."
+        "A rather weighty thud surprises Ambrose as I drop the Nonctothrom..."
+        "Right on top of a day-old pizza slice sitting on his desk."
 
         ambrose "{color=#36CDD4}{b}{size=+5}What the actual...?!{/size}{/b}{/color}"
 
@@ -488,18 +498,22 @@ label go_to_ambrose:
 
         ambrose "Where the heck did this come from?"
 
-        "As he turns the Nonctothrom over in his hand he holds it up, staring briefly at it only to focus slowly on the glitching spectral form behind it."
+        "As he turns the Nonctothrom over in his hand he holds it up." 
+        "Staring briefly at it only to focus slowly on the glitching spectral form behind it."
 
         ambrose "I can't believe it, I must have my tuning off."
         ambrose "Alana, did you make any changes to our shared tune drive recently?"
 
-        "Ambrose seems to fidget with his hand and tries to calibrate his synapses waving sporadically and adjusting invisible knobs."
+        "Ambrose seems to fidget with his hand and tries to calibrate..." 
+        "His synapses waving sporadically and adjusting invisible knobs."
 
         ambrose "No, no... Remy? No way, that can't be you."
         ambrose "It must be a hiccup in the rendering synapse, crossed with a damaged memory matrix."
 
-        "He slumps back into his chair, a deep sadness etched across his face as he tries to work out the bugged code."
-        "He palms the toy in his hand, rolling it between his fingers while he furrows his eyebrows, intent on adjusting the tuning."
+        "He slumps back into his chair..." 
+        "A deep sadness etched across his face as he tries to work out the bugged code."
+        "He palms the toy in his hand..." 
+        "Rolling it between his fingers while he furrows his eyebrows, intent on adjusting the tuning."
 
         ambrose "Hmm, what the heck... it's all set correctly."
 
@@ -513,7 +527,8 @@ label go_to_ambrose:
 label ambrose_after_rant:
         ambrose "What the heck, Alana?! You trying to fry the whole deck?!"
 
-        "Ambrose rubs his eyes as he swivels around and stands from his chair. Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
+        "Ambrose rubs his eyes as he swivels around and stands from his chair." 
+        "Bending to pick up the remnants of the broken journal, a sigh escapes his lips."
 
         ambrose "Hey man, let her be. You know how she gets. She just needs more time."
         ambrose "She is right, though. You really left us in a bad spot."
@@ -618,12 +633,18 @@ label go_to_alana:
 
 
     if not visited_keyboard:
-        "I approach the girl at the window, but she doesn't even blink. Her eyes are fixed entirely on the rain outside. Her cybernetic implants gently pulsing a dull, rhythmic blue."
+        "I approach the girl at the window, but she doesn't even blink." 
+        "Her eyes are fixed entirely on the rain outside." 
+        "Her cybernetic implants gently pulsing a dull, rhythmic blue."
         "I reach my hand out toward her shoulder, but it passes right through her jacket like cold mist."
 
         remy "Alana... can you hear me?"
 
-        "She shivers slightly rubbing her arms as if a sudden draft swept through the studio she remains completely oblivious to my presence."
+        "She shivers slightly rubbing her arms as if a sudden draft swept through the studio..." 
+        "...she remains completely oblivious to my presence."
+
+        "..."
+        "..."
 
         crow "Save your breath, kiddo."
         crow "You're just background radiation to her right now."
@@ -642,7 +663,9 @@ label go_to_alana:
         jump carriage_3_actions
 
     if alana_angry and carriage_3_actions_since_alana_denial >= 2:
-        "Alana glares directly at me, her ocular implants flashing a sharp, volatile crimson. The thin techno journals sitting near her shimmer violently twisting like jagged shapes oriented directly at me."
+        "Alana glares directly at me, her ocular implants flashing a sharp, volatile crimson." 
+        "The thin techno journals sitting near her shimmer violently..." 
+        "...twisting like jagged shapes oriented directly at me."
 
         if alana_stage == 2 and not alana_heard_mix:
             alana "{b}{size=+5}You proved it's you, and that just makes this worse.{/size}{/b}"
@@ -653,7 +676,8 @@ label go_to_alana:
         alana "You were never supposed to come back!"
         alana "You were supposed to just go and leave us alone with more work than we could manage"
         alana "And now we have to deal with this shit as well!"
-        alana "{b}{size=+5}I hate you! I hate what you did to us!{/size}{/b} We can't pay rent, we are eating stale pizza, and Ambrose hasn't finished a track in three days! THREE DAYS!" with hpunch
+        alana "{b}{size=+5}I hate you! I hate what you did to us!{/size}{/b}" with hpunch
+        alana "We can't pay rent, we are eating stale pizza, and Ambrose hasn't finished a track in three days! THREE DAYS!" 
 
         "..."
         pause(1.0)
@@ -668,19 +692,25 @@ label go_to_alana:
         "..."
 
         "Suddenly, her shoulders slump."
-        "The journal lights fade out completely, and she collapses against the window sill mindlessly toying with an empty can. A tear slides painfully down her crystalline face."
+        "The journal lights fade out completely..." 
+        "She collapses against the window sill mindlessly toying with an empty can." 
+        "A tear slides painfully down her crystalline face."
 
         alana "{i}I..I miss you, Remy.{/i}"
 
-        "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories"
-        "Late nights setting up shows,"
+        "Tears errupt, following the loney soldier that first marched toward her chin, carrying smudged makeup and memories..."
+        "Late nights setting up shows..."
         "Walks in nearby parks waiting for a set."
         "..."
         pause(1.0)
 
         "Sitting in green rooms and laughing at Ambrose together or sharing a quick kiss before walking out to the decks."
 
-        "Longing shatters my heart. My glitches become grayscale and erratic as warmth, anger, and fear all smash together in a digital ocean swirling around me."
+        "Longing shatters my heart..." 
+        "My glitches become grayscale and erratic as warmth, anger, and fear all smash together..."
+        "A digital ocean swirling around me."
+        "..."
+
         "I reach out to comfort her, to hold her close and tell her everything will be okay."
         "She turns away and stares back out the window. As my hand passes through her shoulder."
         "..."
@@ -730,7 +760,8 @@ label alana_denial:
     alana "It's a glitch. My implants are just ghosting."
     alana "You aren't real, Remy. You're just... a projection."
 
-    "I can see the processes executing in her chipped eye set. Little ants of light flicker up and down her arm and fingers."
+    "I can see the processes executing in her chipped eye set." 
+    "Little ants of light flicker up and down her arm and fingers."
 
     alana "If you're really here, prove it."
     alana "The lead synth melody for the bridge..."

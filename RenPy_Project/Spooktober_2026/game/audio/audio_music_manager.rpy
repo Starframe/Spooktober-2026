@@ -29,7 +29,11 @@ init python:
             return
         wait = time_until_next_beat(carriage_3, carriage_3_switch_beats)
         wait = max(wait - carriage_3_switch_lead, 0.0)
-        renpy.show_screen("studio_layer_timer", delay=wait, target=target, volume=volume)
+        if wait <= 0:
+            renpy.hide_screen("studio_layer_timer")
+            switch_studio_track(target, volume)
+        else:
+            renpy.show_screen("studio_layer_timer", delay=wait, target=target, volume=volume)
 
     def check_studio_music():
         current = renpy.music.get_playing(channel="music") or ""
