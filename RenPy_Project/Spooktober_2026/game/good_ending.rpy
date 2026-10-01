@@ -109,5 +109,5 @@ label good_ending:
     $ renpy.music.stop(channel="music", fadeout=2.0)
     pause 2.0
 
-    call reset_run
+    call reset_run from _call_reset_run_1
     return

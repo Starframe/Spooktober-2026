@@ -350,12 +350,12 @@ screen quick_menu():
             style "quick_menu"
             yalign 0.04
 
-            textbutton _("   "):
-                action Rollback()
-                style "quick_button"
-                background "gui/quick_back.png"
-                hover_background "gui/quick_back_hover.png"
-                padding(15,10)
+            #textbutton _("   "):
+            #    action Rollback()
+            #    style "quick_button"
+            #    background "gui/quick_back.png"
+            #    hover_background "gui/quick_back_hover.png"
+            #    padding(15,10)
             textbutton _("   "):
                 action ShowMenu('save')
                 background "gui/quick_save.png"
