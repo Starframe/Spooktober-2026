@@ -744,7 +744,7 @@ label alana_shock:
     $ alana_stage = 1
 
 
-    alana "Ambrose... he's still here. Tell me you see him too."
+    alana "Ambrose... they are still here. Tell me you see them too."
 
     "Alana steps back, her eyes wide as she looks at my glitching hand."
     "I can sense a pool of emotions bubbling up within her."
