@@ -58,5 +58,5 @@ jobs:
         itch_game: lost-tracks
         version: ${{github.ref_name}}
         files: |
-              linux /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-linux.tar.bz2
-              pc-linux /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-pc.zip
+              mac /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-mac.zip
+              pc /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-pc.zip
