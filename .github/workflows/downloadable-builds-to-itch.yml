@@ -28,20 +28,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    
     - name: Install RenPy
       uses: PaxlavaGames/renpy-install@main
       with:
         version: "8.5.3"
+    
     - name: Build RenPy
       uses: PaxlavaGames/renpy-build@main
       with:
        path: ./RenPy_Project/Spooktober_2026
+    
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
       with:
         name: release-build
         path: './build'
-    - run: ls -la /home/runner/work/Spooktober-2026/Spooktober-2026/build
+        
+    - name: Inspect Ren'Py builds
+      run: |
+       echo "Build directory:"
+       find ./build -maxdepth 3 -type f -o -type d | sort
+       
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
