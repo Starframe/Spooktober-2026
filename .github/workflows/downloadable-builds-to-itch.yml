@@ -32,7 +32,6 @@ jobs:
       uses: PaxlavaGames/renpy-install@main
       with:
         version: "8.5.3"
-        download_web: "yes"
     - name: Build RenPy
       uses: PaxlavaGames/renpy-build@main
       with:
@@ -50,4 +49,4 @@ jobs:
         itch_user: Starframe
         itch_game: lost-tracks
         version: ${{github.ref_name}}
-        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/downloadable_build''
+        files: '/home/runner/work/Spooktober-2026/Spooktober-2026/downloadable_build:win-linux'
