@@ -14,6 +14,49 @@
 
 define config.name = _("Lost_Tracks")
 
+## Storage and screenshots
+
+init python:
+    import os
+    import renpy.exports as renpy
+    # Ermittelt den Ordner, in dem die .exe des PC-Builds liegt
+    pc_screenshot_dir = os.path.join(renpy.config.gamedir, "..", "Screenshots").replace("\\", "/")
+    
+    config.screenshot_pattern = pc_screenshot_dir + "/screenshot%04d.png"
+
+    def web_screenshot_download():
+        # Only execute this behavior if the game is running on the Web/HTML5 platform
+        if renpy.emscripten:
+            
+            png_bytes = renpy.screenshot_to_bytes(None)
+            
+            if png_bytes:
+                import base64
+                # Encode to base64, so JavaScript can process it
+                b64_data = base64.b64encode(png_bytes).decode('utf-8')
+                
+                # Use js for creating hidden download link and click it
+                renpy.emscripten.run_script("""
+                    var link = document.createElement('a');
+                    link.download = 'screenshot.png';
+                    link.href = 'data:image/png;base64,{}';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                """.format(b64_data))
+        else:
+            # Fallback for desktop versions so they still take a standard screenshot
+            ## Storage and screenshots    
+            renpy.run(Screenshot())
+
+    # Create a Ren'Py Action out of it so it can be assigned to buttons/keys
+    DownloadScreenshot = Function(web_screenshot_download)
+
+    # Overwrite the default "S" key behavior
+    config.keymap['screenshot'] = [] # Clear default desktop screenshot
+    # pass the function directly to the keymap
+    config.underlay.append(renpy.Keymap(s=web_screenshot_download))
+    
 ## Controls
 define config.rollback_enabled = False
 define config.allow_skipping = False
