@@ -595,6 +595,16 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                         vbox:
 
                             spacing gui.navigation_spacing
+
+                            if renpy.get_screen("help"):
+                                textbutton _("Preferences"):
+                                    action ShowMenu("preferences")
+                                    style "return_button"    
+                            if renpy.get_screen("preferences"):
+                                textbutton _("Help"):
+                                    action ShowMenu("help")
+                                    style "return_button"
+
                             textbutton _("Report Bug"):
                                 style "return_button"
                                 action OpenURL("https://oasis-tellurium-521.notion.site/3e8bcc929c9280dbb725ccee523a187f?pvs=105")
