@@ -16,6 +16,10 @@ define config.name = _("Lost_Tracks")
 
 ## Controls
 define config.rollback_enabled = False
+define config.allow_skipping = False
+screen _accessibility():
+    # Leaving this blank replaces the original menu with an empty, non-functional screen
+    pass
 
 
 ## Determines if the title given above is shown on the main menu screen. Set
@@ -76,6 +80,8 @@ define config.web_input = False
 define config.has_sound = True
 define config.has_music = True
 define config.has_voice = False
+default preferences.force_mono = False
+default preferences.high_contrast_text = False
 
 
 ## To allow the user to play a test sound on the sound or voice channel,

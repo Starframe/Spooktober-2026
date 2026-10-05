@@ -22,6 +22,7 @@
     return
 
 label start:
+    $ _game_menu_screen = "preferences"
 
     $ level_index = "script" 
 
