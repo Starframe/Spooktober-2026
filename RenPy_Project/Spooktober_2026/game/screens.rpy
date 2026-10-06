@@ -310,12 +310,16 @@ screen quick_menu():
 
     ## Ensure this appears on top of other screens.
     zorder 100
+
+    ## Image bg only
     window:
         xalign 0.0
         yalign 0.0        
         background Image("gui/hud.png")
 
+    ## What carriage are we in
     if quick_menu:
+
         python:
             match level_index:
                 case "script":
@@ -338,34 +342,31 @@ screen quick_menu():
                 
                 case "neutral_ending":
                     menu_label_carriage = "Train > Unknown - Int. Night."
-            
+        
 
-        label _(menu_label_carriage):
-            text_size 33
-            yalign 0.05
-            xalign 0.09
+    label _(menu_label_carriage):
+        text_size 33
+        yalign 0.05
+        xalign 0.09
 
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
-            yalign 0.04
+    hbox:
+        style_prefix "quick"
+        style "quick_menu"
+        yalign 0.04
 
-            #textbutton _("   "):
-            #    action Rollback()
-            #    style "quick_button"
-            #    background "gui/quick_back.png"
-            #    hover_background "gui/quick_back_hover.png"
-            #    padding(15,10)
-            textbutton _("   "):
-                action ShowMenu('save')
-                background "gui/quick_save.png"
-                hover_background "gui/quick_save_hover.png"
-                padding(15,10)
-            textbutton _("   "):
-                action ShowMenu('preferences')
-                background "gui/quick_hamburger_menu.png"
-                hover_background "gui/quick_hamburger_menu_hover.png"
-                padding(15,10)
+        textbutton (""):
+            action ShowMenu('save')
+            background "gui/quick_save.png"
+            hover_background "gui/quick_save_hover.png"
+            padding(15,10)
+            xsize 60
+        
+        textbutton _(""):
+            action ShowMenu('preferences')
+            background "gui/quick_hamburger_menu.png"
+            hover_background "gui/quick_hamburger_menu_hover.png"
+            padding(15,10)
+            xsize 70
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -413,7 +414,7 @@ screen navigation():
             vbox:
                 add logo_menu:
                     xalign 0.0
-                    #xysize (500,500)
+                    xysize (508,320)
 
         vbox:
             style_prefix "navigation" 
@@ -594,6 +595,16 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                         vbox:
 
                             spacing gui.navigation_spacing
+
+                            if renpy.get_screen("help"):
+                                textbutton _("Preferences"):
+                                    action ShowMenu("preferences")
+                                    style "return_button"    
+                            if renpy.get_screen("preferences"):
+                                textbutton _("Help"):
+                                    action ShowMenu("help")
+                                    style "return_button"
+
                             textbutton _("Report Bug"):
                                 style "return_button"
                                 action OpenURL("https://oasis-tellurium-521.notion.site/3e8bcc929c9280dbb725ccee523a187f?pvs=105")
@@ -855,62 +866,75 @@ screen preferences():
     use game_menu(_("Menu / Preferences"), scroll="viewport"):
 
         vbox:
-
+            
+            ## Display
             hbox:
                 box_wrap True
 
                 if renpy.variant("pc") or renpy.variant("web"):
 
                     vbox:
-                        style_prefix "radio"
                         label _("Display")
-                        
-                        textbutton _("Window"):
-                            action Preference("display", "window")
 
-                        textbutton _("Fullscreen"):
-                            action Preference("display", "fullscreen")
+                        null height (0.5*gui.pref_spacing)
 
-                vbox:
-                    style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+                        if preferences.fullscreen == True:
+
+                            textbutton _("Windowed"):
+                                action Preference("display", "window")
+
+                        else:
+                            
+                            textbutton _("Fullscreen"):
+                                action Preference("display", "fullscreen")
+
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
 
             null height (4 * gui.pref_spacing)
 
+            ## Text
             hbox:
-                style_prefix "slider"
+
                 box_wrap True
 
                 vbox:
+                    label _("Text")
 
-                    label _("Text Speed")
+                    null height (0.5*gui.pref_spacing)
 
-                    bar value Preference("text speed")
+                    text _("Text Speed"):
+                        size gui.label_text_size
 
-                    label _("Auto-Forward Time")
+                    bar value Preference("text speed"):
+                        style_prefix "slider"
 
-                    bar value Preference("auto-forward time")
-
+            null height (4 * gui.pref_spacing)
+            
+            hbox:
+                box_wrap True
                 vbox:
+                    label _("Audio")
+
+                    null height (0.5*gui.pref_spacing)
 
                     if config.has_music:
-                        label _("Music Volume")
+                        text _("Music Volume"):
+                            size gui.label_text_size
 
                         hbox:
-                            bar value Preference("music volume")
+                            bar value Preference("music volume"):
+                                style_prefix "slider"
 
                     if config.has_sound:
 
-                        label _("Sound Volume")
+                        text _("Sound Volume"):
+                            size gui.label_text_size
 
                         hbox:
-                            bar value Preference("sound volume")
+                            bar value Preference("sound volume"):
+                                style_prefix "slider"
 
                             if config.sample_sound:
                                 textbutton _("Test") action Play("sound", config.sample_sound)
@@ -920,7 +944,9 @@ screen preferences():
                         label _("Voice Volume")
 
                         hbox:
-                            bar value Preference("voice volume")
+                            
+                            bar value Preference("voice volume"):
+                                style_prefix "slider"
 
                             if config.sample_voice:
                                 textbutton _("Test") action Play("voice", config.sample_voice)
@@ -930,7 +956,38 @@ screen preferences():
 
                         textbutton _("Mute All"):
                             action Preference("all mute", "toggle")
-                            style "mute_all_button"
+                            style_prefix "check"
+            
+            null height (4 * gui.pref_spacing)        
+            
+            ## Accessibility
+            hbox:
+
+                box_wrap True
+                    
+                vbox:
+                    label _("Accessibility")
+
+                    null height (0.5*gui.pref_spacing)
+
+                    textbutton _("High contrast text"):
+                        action Preference("high contrast text", "toggle")
+                        style_prefix "check"
+
+                    textbutton _("Text to speech"):
+                        action Preference("self voicing", "toggle")
+                        style_prefix "check"
+                    textbutton _("Dyslexic Font"):
+                        if preferences.font_transform == "opendyslexic":
+                            action Preference("font transform", None)
+                        else:
+                            action Preference("font transform", "opendyslexic"), 
+                        style_prefix "check"
+                        selected preferences.font_transform == "opendyslexic"
+
+                    textbutton _("Force Mono Audio"):
+                        action ToggleField(_preferences, "force_mono")
+                        style_prefix "check"
 
 
 style pref_label is gui_label
@@ -990,7 +1047,7 @@ style check_button_text:
     properties gui.text_properties("check_button")
 
 style slider_slider:
-    xsize 525
+    xsize 507
 
 style slider_button:
     properties gui.button_properties("slider_button")
@@ -1123,102 +1180,80 @@ screen help():
 screen keyboard_help():
 
     hbox:
-        label _("Enter")
-        text _("Advances dialogue and activates the interface.")
+        vbox:
+            label _("Enter")
+            text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("Space")
-        text _("Advances dialogue without selecting choices.")
+        vbox:
+            label _("Space")
+            text _("Advances dialogue without selecting choices.")
 
     hbox:
-        label _("Arrow Keys")
-        text _("Navigate the interface.")
+        vbox:
+            label _("Arrow Keys")
+            text _("Navigate the interface.")
 
     hbox:
-        label _("Escape")
-        text _("Accesses the game menu.")
+        vbox:
+            label _("Escape")
+            text _("Accesses the game menu.")
 
     hbox:
-        label _("Ctrl")
-        text _("Skips dialogue while held down.")
+        vbox:
+            label "H"
+            text _("Hides the user interface.")
 
     hbox:
-        label _("Tab")
-        text _("Toggles dialogue skipping.")
+        vbox:
+            label "S"
+            text _("Takes a screenshot.")
 
     hbox:
-        label _("Page Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Page Down")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label "H"
-        text _("Hides the user interface.")
-
-    hbox:
-        label "S"
-        text _("Takes a screenshot.")
-
-    hbox:
-        label "V"
-        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
-
-    hbox:
-        label "Shift+A"
-        text _("Opens the accessibility menu.")
+        vbox: 
+            label "V"
+            text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
 
 
 screen mouse_help():
 
     hbox:
-        label _("Left Click")
-        text _("Advances dialogue and activates the interface.")
+        vbox:
+            label _("Left Click")
+            text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("Middle Click")
-        text _("Hides the user interface.")
+        vbox:
+            label _("Middle Click")
+            text _("Hides the user interface.")
 
     hbox:
-        label _("Right Click")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Mouse Wheel Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Mouse Wheel Down")
-        text _("Rolls forward to later dialogue.")
+        vbox:
+            label _("Right Click")
+            text _("Accesses the game menu.")
 
 
 screen gamepad_help():
 
     hbox:
-        label _("Right Trigger\nA/Bottom Button")
-        text _("Advances dialogue and activates the interface.")
+        vbox: 
+            label _("Right Trigger, A/Bottom Button")
+            text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("Left Trigger\nLeft Shoulder")
-        text _("Rolls back to earlier dialogue.")
+        vbox:
+            label _("D-Pad, Sticks")
+            text _("Navigate the interface.")
 
     hbox:
-        label _("Right Shoulder")
-        text _("Rolls forward to later dialogue.")
+        vbox:
+            label _("Start, Guide, B/Right Button")
+            text _("Accesses the game menu.")
 
     hbox:
-        label _("D-Pad, Sticks")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Start, Guide, B/Right Button")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Y/Top Button")
-        text _("Hides the user interface.")
+        vbox:
+            label _("Y/Top Button")
+            text _("Hides the user interface.")
 
     textbutton _("Calibrate") action GamepadCalibrate()
 
@@ -1237,7 +1272,7 @@ style help_button_text:
     properties gui.text_properties("help_button")
 
 style help_label:
-    xsize 250
+    xsize 800
 
 style help_label_text:
     size gui.interface_text_size

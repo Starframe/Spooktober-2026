@@ -104,7 +104,77 @@ image splash logo:
 image grey:
     "#2B2B2B"
 
-define logo_menu = Image("gui/logo_main_menu.png")
+image logo_menu_turning:
+    "gui/logo_main_menu_turning.png"
+    anchor (0.5,0.5)
+    subpixel True
+    rotate 0
+    linear 10 rotate 360*4 
+    pause 1.0
+    linear 10 rotate -360*4
+    pause 1.0
+    repeat
+
+image logo_menu_turning_tape_left:
+    "gui/logo_main_menu_turning_tape.png"
+    anchor (0.5,0.5)
+    subpixel True
+    rotate 0
+    parallel:
+        linear 10 rotate 360*2 
+        pause 1.0
+        linear 10 rotate -360*2
+        pause 1.0
+
+    parallel:
+        linear 10 zoom .5
+        pause 1.0
+        linear 10 zoom 1.0
+        pause 1.0
+    repeat
+
+image logo_menu_turning_tape_right:
+    "gui/logo_main_menu_turning_tape.png"
+    anchor (0.5,0.5)
+    subpixel True
+    rotate 0
+    zoom 0.5
+    parallel:
+        linear 10 rotate -360*2
+        pause 1.0
+        linear 5 rotate 360*2
+        pause 1.0
+
+    parallel:
+        linear 10 zoom 1.0
+        pause 1.0
+        linear 10 zoom 0.5
+        pause 1.0
+    repeat
+
+image logo_menu_animated:
+    
+    contains:
+        "logo_menu_turning_tape_left"
+        pos (147,129)
+    contains:
+        "logo_menu_turning_tape_right"
+        pos (361,129)
+    contains:
+        "gui/logo_main_menu_base.png" 
+        pos (0,0)
+
+    contains:
+        "logo_menu_turning" 
+        pos (147,129)
+    
+    contains:
+        "logo_menu_turning" 
+        pos (361,129)
+
+define logo_menu = "logo_menu_animated" #Image("gui/logo_main_menu.png")
+
+
 
 # track, what carriage we are in
 ## set to file name to use

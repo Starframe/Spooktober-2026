@@ -302,33 +302,37 @@ label go_to_light:
 
     menu investigate_phone_1:
         "Swipe open the phone.":
-            scene bg phone_locked_mid with slow_dissolve
-            
-            $ phone_pass = renpy.input("Password?", length=5)
-            $ phone_pass = phone_pass.strip().lower()
+            scene bg phone_locked_mid with slow_dissolve # Should be changed to unlocked screen when bg art is done.
+            pause(1.0)
+            $ madge_trust += 2
 
-            if phone_pass == "madge":
-                $ madge_trust += 2
-
-                jump open_phone
+            jump open_phone
             
-            else:
-                scene bg phone_locked_closeup with slow_dissolve
+            #$ phone_pass = renpy.input("Password?", length=5)
+            #$ phone_pass = phone_pass.strip().lower()
+
+            #if phone_pass == "madge":
+                #$ madge_trust += 2
+
+                #jump open_phone
+            
+            #else:
+                #scene bg phone_locked_closeup with slow_dissolve
                 
-                "Incorrect password."
+                #"Incorrect password."
 
-                menu investigate_phone_2:
-                    "Try again.":
-                        jump investigate_phone_1
+                #menu investigate_phone_2:
+                    #"Try again.":
+                        #jump investigate_phone_1
                     
-                    "Give up.":
-                        $ madge_trust -= 1
+                    #"Give up.":
+                        #$ madge_trust -= 1
 
-                        remy "Well, I guess that's enough fun for tonight."
+                        #remy "Well, I guess that's enough fun for tonight."
                         
-                        with slow_dissolve
+                        #with slow_dissolve
 
-                        jump go_to_carriage_2_interlude
+                        #jump go_to_carriage_2_interlude
 
         "Leave the phone alone.":
             $ madge_trust -= 1
@@ -342,17 +346,16 @@ label go_to_light:
 
 
 label open_phone:
+    "Phone unlocked."
 
     scene bg phone_wide with slow_dissolve
-
-    "Phone unlocked."
 
     show remy default at left
     with slow_dissolve
 
-    remy "Hey, that did it."
-    remy "Thanks, {i}Madge{/i}."
-    remy "Whoever you are."
+    #remy "Hey, that did it."
+    #remy "Thanks, {i}Madge{/i}."
+    #remy "Whoever you are."
 
     play sound "audio/sfx_phone_vibrate.ogg" volume 2.0
     with hpunch
