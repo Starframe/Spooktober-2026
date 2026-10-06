@@ -48,7 +48,12 @@ jobs:
       run: |
        echo "Build directory:"
        find ./build -maxdepth 3 -type f -o -type d | sort
-       
+    
+    - name: Get Exact Zip Filenames
+      run: |
+        echo "MAC_ZIP=$(ls ./build/*-mac.zip | head -n 1)" >> $GITHUB_ENV
+        echo "PC_ZIP=$(ls ./build/*-pc.zip | head -n 1)" >> $GITHUB_ENV   
+        
     - name: Butler to Itch
       uses: Ayowel/butler-to-itch@v2.0.0
       with:
@@ -57,5 +62,5 @@ jobs:
         itch_game: lost-tracks
         version: ${{github.ref_name}}
         files: |
-              mac /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-mac.zip
-              pc /home/runner/work/Spooktober-2026/Spooktober-2026/build/Lost_Tracks-1.0-pc.zip
+          mac ${{ env.MAC_ZIP }}
+          pc ${{ env.PC_ZIP }}
