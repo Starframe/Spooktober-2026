@@ -414,7 +414,7 @@ screen navigation():
             vbox:
                 add logo_menu:
                     xalign 0.0
-                    #xysize (500,500)
+                    xysize (508,320)
 
         vbox:
             style_prefix "navigation" 
