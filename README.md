@@ -40,5 +40,7 @@ This is a short game developed for the Spooktober 8th Annual Visual Novel Jam.
 ## MADE WITH 
 <a href="https://www.renpy.org/"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Ren%E2%80%99Py_Logo_6-13-6_200x307px.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled" width="125" alt="Ren Py ORG" align="center"></a>
 
+## AI DISCLOSURE
+No AI was used to create this game and its assets.
 ---
 ---
